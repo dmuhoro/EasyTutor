@@ -7,8 +7,11 @@ connection message instead of promising queued delivery. No new locale string
 was added: the CI web entry had only 14 bytes of gzip headroom and adding three
 strings pushed it over, so the budget gate was not raised. Study-tab queue copy
 and behaviour are unchanged. A real-route test was red before and green after.
-README, STATUS and CHANGELOG moved with the behaviour. No matcher, timeout,
-threshold, cap or budget changed; no readiness row promoted.
+Local gate: typecheck 0, lint 0 errors, 119 files / 637 tests, boundaries 0
+violations, QA verified, web export OK, `e2e:full` 5/5. Green PR-head run
+`46171875879` and green `main` run `46172287545`. README, STATUS and CHANGELOG
+moved with the behaviour. No matcher, timeout, threshold, cap or budget changed;
+no readiness row promoted.
 
 ## [Unreleased] — 2026-11-28 — Sprint 94 daily-limit refusal
 

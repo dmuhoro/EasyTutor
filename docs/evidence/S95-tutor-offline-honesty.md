@@ -53,6 +53,16 @@ Typecheck 0 errors, lint 0 errors, `npm test` 119 files / 637 tests, boundaries
 0 violations, QA verified, readiness unchanged, web export OK, `e2e:full` 5/5
 against the real local Supabase stack.
 
+## CI proof
+
+- The first PR head with three new locale strings failed only the `build` job's
+  `Web entry size budget` step: gzip 450,026 B against 450,000 B. The threshold
+  was **not** raised. The new strings were removed and the existing honest key
+  reused instead.
+- Final PR head `5b8c605`: CI `46171875879` fully green; web entry gzip
+  449,985 B (15 B under budget).
+- Merge on `main` `4bc7916`: CI `46172287545` fully green on the same three jobs.
+
 ## Governance
 
 - No readiness row promoted; no gate file fabricated.
