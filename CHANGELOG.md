@@ -1,3 +1,17 @@
+## [Unreleased] — 2026-11-28 — Sprint 96 core-loop Stitch tokens
+
+The live quiz engine used the off-palette blue `#4f7cff` for its progress fill,
+subject chip, selection state, icons and primary buttons. The downloaded Stitch
+dark-quiz reference uses `#4edea3`, already declared as `brand-300` in the token
+mirror. The accent now comes from that token. Teal fills carry `text-brand-900`
+labels and `COLORS.brand[900]` icons (white on bright teal is about 1.7:1);
+icons inside the white `Card` use `COLORS.brand[500]`. A real-route test was red
+before and green after, including the contrast assertions. Local gate: typecheck
+0, lint 0 errors, 120 files / 639 tests, boundaries 0 violations, raw-hex gate
+PASS, QA verified, web export OK, perf budget PASS, `e2e:full` 5/5. README,
+STATUS and CHANGELOG moved with the behaviour. No matcher, timeout, threshold,
+cap or budget changed; no readiness row promoted.
+
 ## [Unreleased] — 2026-11-28 — Sprint 95 tutor offline honesty
 
 The tutor session reused the study tab's offline banner, which promises that
