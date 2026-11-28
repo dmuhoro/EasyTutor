@@ -1,3 +1,15 @@
+## [Unreleased] — 2026-11-28 — Sprint 95 tutor offline honesty
+
+The tutor session reused the study tab's offline banner, which promises that
+messages will send on reconnect. That promise was false on this route: input is
+disabled offline and no queue is kept. The route now reuses the existing honest
+connection message instead of promising queued delivery. No new locale string
+was added: the CI web entry had only 14 bytes of gzip headroom and adding three
+strings pushed it over, so the budget gate was not raised. Study-tab queue copy
+and behaviour are unchanged. A real-route test was red before and green after.
+README, STATUS and CHANGELOG moved with the behaviour. No matcher, timeout,
+threshold, cap or budget changed; no readiness row promoted.
+
 ## [Unreleased] — 2026-11-28 — Sprint 94 daily-limit refusal
 
 A daily-cap 429 from the real proxy was thrown away by the client, retried
