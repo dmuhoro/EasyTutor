@@ -40,14 +40,14 @@ Production browser Lighthouse on this host was **below 80** (`/` 65→71, `/logi
 
 ## Current state at a glance
 
-**Latest verification (2026-11-28):** `main` `4bc7916` full CI run `46172287545`
-success on `build`, `RLS matrix` and `Real stack`; the Sprint 95 PR head
-`5b8c605` was green on run `46171875879` (web entry 449,985 B gzip against a
-450,000 B budget). The Sprint 94 runs `46168011369` / `46168398065`, Sprint 93
-runs `46165299017` / `46165672554`, Sprint 92 runs `46163014903` / `46163381101`
-and Sprint 91 runs `46160249574` / `46160621570` remain green on their exact
-SHAs. Local gate: typecheck 0,
-lint 0 errors, **119 files / 637 tests**, boundaries 0 violations, QA all systems
+**Latest verification (2026-11-28):** `main` `af53868` full CI run `46180196822`
+success on `build`, `RLS matrix` and `Real stack`; the Sprint 96 PR head
+`051cc22` was green on run `46179825843`. The Sprint 95 runs
+`46171875879` / `46172287545`, Sprint 94 runs `46168011369` / `46168398065`,
+Sprint 93 runs `46165299017` / `46165672554`, Sprint 92 runs
+`46163014903` / `46163381101` and Sprint 91 runs `46160249574` / `46160621570`
+remain green on their exact SHAs. Local gate: typecheck 0,
+lint 0 errors, **120 files / 639 tests**, boundaries 0 violations, QA all systems
 verified, web export OK, perf budget and login route PASS. Promotion proof remains
 green `main` run `46129002216` and green dispatched `flake-proof` run
 `46129273576`, both pinned to the earlier `main` SHA `5d643f0`. Nine Sprint 86
@@ -57,7 +57,7 @@ owner's exact `TAG v1.17.0` instruction is still required.
 
 | Area | State | Evidence |
 |---|---|---|
-| Sprint 96 core-loop Stitch tokens | **LOCAL RED/GREEN PROVEN, CI RE-PROOF PENDING** — the live quiz engine used off-palette blue `#4f7cff` where the downloaded Stitch dark-quiz spec uses `#4edea3` (already `brand-300` in the token mirror). Real-route test red then green; teal fills carry ink labels and white cards use deep teal icons so contrast stays safe. No layout, copy, cap, budget or backend change; README updated. No row promoted. | `sprints/sprint_96_core_loop_stitch_tokens.md`, `docs/evidence/S96-core-loop-stitch-tokens.md` |
+| Sprint 96 core-loop Stitch tokens | **VERIFIED IN CI** — the live quiz engine used off-palette blue `#4f7cff` where the downloaded Stitch dark-quiz spec uses `#4edea3` (already `brand-300` in the token mirror). Real-route test red then green; teal fills carry ink labels and white cards use deep teal icons so contrast stays safe. No layout, copy, cap, budget or backend change; README updated. Green PR-head run `46179825843` and green `main` run `46180196822`. No row promoted. | `sprints/sprint_96_core_loop_stitch_tokens.md`, `docs/evidence/S96-core-loop-stitch-tokens.md` |
 | Sprint 95 tutor offline honesty | **VERIFIED IN CI** — the real tutor route reused the study tab's "messages will send when you reconnect" banner while disabling input and keeping no queue; it now uses the existing honest connection message, with no new bundle weight (CI entry 449,985 B of gzip against 450,000 B; the gate was not raised). Real-route test red then green; study tab copy and behaviour byte-identical; README updated. Green PR-head run `46171875879` and green `main` run `46172287545`. No row promoted. | `sprints/sprint_95_tutor_offline_honesty.md`, `docs/evidence/S95-tutor-offline-honesty.md` |
 | Sprint 94 daily-limit refusal | **VERIFIED IN CI** — the proxy's 429 daily cap was discarded by the client, retried against the capped RPC, then shown as an assistant answer. Real boundary now throws a typed non-retryable refusal (`DAILY_LIMIT`, one proxy call), propagates the code, and the real route shows an honest state with an offline-practice handoff and no fabricated answer/source. Two real-path tests red then green; transient 429/503 retry tests unchanged; README updated. Green PR-head run `46168011369` and green `main` run `46168398065`. No row promoted. | `sprints/sprint_94_daily_limit_honest_state.md`, `docs/evidence/S94-daily-limit-honest-state.md` |
 | Sprint 93 tutor back affordance | **VERIFIED IN CI** — the real `/tutor/session` route had no visible way back because the root stack hides native headers; added a 44×44 accessible control using the existing `t('back')` key. Real-route test red (undefined) then green; cited-answer and not-in-notes tests unchanged; README updated. Green PR-head run `46165299017` and green `main` run `46165672554`. No row promoted. | `sprints/sprint_93_tutor_back_affordance.md`, `docs/evidence/S93-tutor-back-affordance.md` |

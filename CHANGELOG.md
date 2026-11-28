@@ -8,7 +8,8 @@ labels and `COLORS.brand[900]` icons (white on bright teal is about 1.7:1);
 icons inside the white `Card` use `COLORS.brand[500]`. A real-route test was red
 before and green after, including the contrast assertions. Local gate: typecheck
 0, lint 0 errors, 120 files / 639 tests, boundaries 0 violations, raw-hex gate
-PASS, QA verified, web export OK, perf budget PASS, `e2e:full` 5/5. README,
+PASS, QA verified, web export OK, perf budget PASS, `e2e:full` 5/5. Green PR-head
+run `46179825843` and green `main` run `46180196822`. README,
 STATUS and CHANGELOG moved with the behaviour. No matcher, timeout, threshold,
 cap or budget changed; no readiness row promoted.
 
