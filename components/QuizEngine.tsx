@@ -1,4 +1,5 @@
 import { LEGACY_COLORS } from '../src/design/legacyPalette';
+import { COLORS } from '../src/design/tokens';
 import React, { useState, useEffect, useRef } from "react";
 import { View, Text, TouchableOpacity, ScrollView, ActivityIndicator, ViewStyle } from "react-native";
 import Ionicons from '@expo/vector-icons/Ionicons';
@@ -435,7 +436,7 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
 
           {/* XP Badge */}
           <View className="bg-brand-500/10 px-6 py-3 rounded-2xl border border-brand-500/30 mb-8 flex-row items-center">
-             <Ionicons name="sparkles" size={20} color={LEGACY_COLORS.blueRibbon} />
+             <Ionicons name="sparkles" size={20} color={COLORS.brand[500]} />
              <Text className="text-white font-bold font-syne text-xl ml-2">
                +{earnedXP} XP
              </Text>
@@ -472,13 +473,13 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
           <Text className="text-legacy-night-text-muted font-dmsans font-bold">
             Question {questionIndex + 1} of {totalQuestions}
           </Text>
-          <View className="bg-legacy-blue-ribbon/10 px-3 py-1 rounded-full">
-            <Text className="text-legacy-blue-ribbon font-bold font-syne text-[10px] uppercase">{subjectName}</Text>
+          <View className="bg-brand-300/10 px-3 py-1 rounded-full">
+            <Text className="text-brand-300 font-bold font-syne text-[10px] uppercase">{subjectName}</Text>
           </View>
         </View>
         <View className="w-full bg-legacy-night-surface h-1.5 rounded-full overflow-hidden border border-legacy-night-border">
           <View
-            className="bg-legacy-blue-ribbon h-full rounded-full"
+            className="bg-brand-300 h-full rounded-full"
             style={{ width: `${((questionIndex + 1) / totalQuestions) * 100}%` }}
           />
         </View>
@@ -486,7 +487,7 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
 
       {loading ? (
         <View className="flex-1 items-center justify-center">
-          <ActivityIndicator size="large" color={LEGACY_COLORS.blueRibbon} />
+          <ActivityIndicator size="large" color={COLORS.brand[300]} />
           <Text className="text-legacy-night-text-muted mt-4 text-center font-dmsans">
             Designing a challenging question for you...
           </Text>
@@ -495,9 +496,9 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
         <View className="flex-1 items-center justify-center">
           <Ionicons name="warning-outline" size={48} color={LEGACY_COLORS.red500} />
           <Text className="text-white mt-4 text-center font-bold text-lg mb-6">{error}</Text>
-          <TouchableOpacity onPress={startQuiz} className="bg-legacy-blue-ribbon py-3 px-8 rounded-xl flex-row items-center">
-            <Ionicons name="refresh" size={18} color={LEGACY_COLORS.white} />
-            <Text className="text-white font-bold ml-2">Retry</Text>
+          <TouchableOpacity onPress={startQuiz} className="bg-brand-300 py-3 px-8 rounded-xl flex-row items-center">
+            <Ionicons name="refresh" size={18} color={COLORS.brand[900]} />
+            <Text className="text-brand-900 font-bold ml-2">Retry</Text>
           </TouchableOpacity>
         </View>
       ) : questionData && (
@@ -512,8 +513,8 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
               const isCorrect = showExplanation && idx === questionData.correct;
               const isWrong = showExplanation && isSelected && !isCorrect;
 
-              const borderColor = isCorrect ? 'border-green-500' : isWrong ? 'border-red-500' : isSelected ? 'border-legacy-blue-ribbon' : 'border-legacy-night-border';
-              const bgColor = isCorrect ? 'bg-green-500/10' : isWrong ? 'bg-red-500/10' : isSelected ? 'bg-legacy-blue-ribbon/10' : 'bg-legacy-night-surface';
+              const borderColor = isCorrect ? 'border-green-500' : isWrong ? 'border-red-500' : isSelected ? 'border-brand-300' : 'border-legacy-night-border';
+              const bgColor = isCorrect ? 'bg-green-500/10' : isWrong ? 'bg-red-500/10' : isSelected ? 'bg-brand-300/10' : 'bg-legacy-night-surface';
 
               return (
                 <TouchableOpacity
@@ -536,7 +537,7 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
           {showExplanation && (
             <Card className="mb-8">
               <View className="flex-row items-center mb-2">
-                <Ionicons name="information-circle" size={20} color={LEGACY_COLORS.blueRibbon} />
+                <Ionicons name="information-circle" size={20} color={COLORS.brand[500]} />
                 <CardTitle className="text-lg ml-2">Explanation</CardTitle>
               </View>
               <CardDescription className="text-base leading-6">
@@ -566,12 +567,12 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
           {showExplanation && (
             <TouchableOpacity
               onPress={handleNextQuestion}
-              className="bg-legacy-blue-ribbon py-4 rounded-2xl flex-row items-center justify-center mb-10 shadow-lg shadow-legacy-blue-ribbon/30"
+              className="bg-brand-300 py-4 rounded-2xl flex-row items-center justify-center mb-10 shadow-lg shadow-brand-300/30"
             >
-              <Text className="text-white font-bold text-lg font-syne mr-2">
+              <Text className="text-brand-900 font-bold text-lg font-syne mr-2">
                 {questionIndex + 1 >= totalQuestions ? "Finish Quiz" : "Next Question"}
               </Text>
-              <Ionicons name="arrow-forward" size={20} color={LEGACY_COLORS.white} />
+              <Ionicons name="arrow-forward" size={20} color={COLORS.brand[900]} />
             </TouchableOpacity>
           )}
         </ScrollView>
