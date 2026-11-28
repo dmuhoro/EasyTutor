@@ -69,6 +69,19 @@ shipped source files), QA all systems verified, readiness unchanged at PILOT
 PASS (gzip 448,788 B against 450,000 B; unchanged), `e2e:full` 5/5 against the
 real local Supabase stack.
 
+## CI proof
+
+- PR head `051cc22`: CI `46179825843` fully green on `build`, `RLS matrix` and
+  `Real stack`.
+- Merge on `main` `af53868`: CI `46180196822` fully green on the same three jobs.
+- The docs-only proof PR's first two CI attempts (`46180923669` on head
+  `644d886`, and `46181819898` on head `489741b`) failed only in `Real stack`
+  with `address already in use` on ports 54322/54324/54325. None of those PRs
+  changed runtime code. The cause was a local Supabase stack left running on the
+  same host as the runner, not the change. After `supabase stop`, the failed job
+  was re-run without any file change and CI `46181819898` completed fully green
+  on `build`, `RLS matrix` and `Real stack`.
+
 ## Governance
 
 - No readiness row promoted; no gate file fabricated.
