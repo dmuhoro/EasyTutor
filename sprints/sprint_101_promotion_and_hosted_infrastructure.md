@@ -50,8 +50,12 @@ spec-driven product layer. Evidence: `docs/evidence/S101-owner-task-triage.md`.
 
 ## Layer 6 — worktree/branch cleanup
 
-Cleanup is recorded in `docs/evidence/S101-worktree-cleanup.md` after the proof
-branch is merged; the original worktree is never used as the execution target.
+Cleanup is an operational handover step after this proof is merged: remove the
+temporary `easytutor-german` worktree and the merged `feat/daily-german-learning`,
+`docs/s101-promotion-proof` and `docs/s101-final-closure` branch refs. The
+original `/home/daniel-muhoro/workspace/projects/easytutor` worktree is never used
+as an execution target and remains on `main`. No product or evidence file is
+created for cleanup itself; the final handover records the observed result.
 
 ## Non-negotiables preserved
 
