@@ -91,7 +91,11 @@ server-side daily tutor allocation is exhausted, the session stops retrying the
 capped call and shows an explicit refusal with an offline-practice handoff; it
 never presents a refused call as an answered, sourced message. Offline, the
 tutor session reports a connection problem instead of promising queued delivery
-(the offline queue belongs to the study tab). Import notes and Practice keep their existing library
+(the offline queue belongs to the study tab). The tutor session also has a
+learner-controlled **Socratic Guidance** toggle (off by default) that selects
+the guided-question strategy in the same prompt sent to the tutor rail; the
+study tab's "Teach & Quiz" mode continues to select it there as well. This is a
+prompt-strategy control, not a claim of measured pedagogical improvement. Import notes and Practice keep their existing library
 and quiz destinations
 (`docs/evidence/S92-tutor-handoff-red-green.md`,
 `docs/evidence/S93-tutor-back-affordance.md`,
