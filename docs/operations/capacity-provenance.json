@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "callsPerUserDay": 200,
+  "outputTokensPerCall": 1000,
+  "recordedDailyTokens": 200000,
+  "tierConfirmed": false,
+  "sources": {
+    "callsPerUserDay": "docs/evidence/DEC-05.md",
+    "outputTokensPerCall": "docs/evidence/DEC-05.md",
+    "recordedDailyTokens": "docs/evidence/daniel-D07.md"
+  },
+  "signOff": "docs/evidence/blocked/daniel-D16.md"
+}

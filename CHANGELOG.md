@@ -1,3 +1,13 @@
+## [Unreleased] — 2026-11-29 — Sprint 101 W3: capacity model (RED by design)
+
+Added a versioned capacity provenance file and a fail-closed integer CLI. Real
+`--learners 100` demand is 20,000,000 output tokens/day against the recorded
+200,000/day, and the gate also refuses to pass while D16 sign-off is blocked;
+no argument can override the provenance. Four fixture tests prove the arithmetic
+and input rejection. `capacity:check` is not in blocking CI, no floor or number
+was tuned, and no capacity row was promoted. Ratchet moved to 125 files / 664
+tests.
+
 ## [Unreleased] — 2026-11-29 — Sprint 101 W2: state coverage and mobile Lighthouse
 
 Added `tests/design/states.test.ts`: all nine state-bearing Stitch references map
