@@ -1,3 +1,11 @@
+## [Unreleased] — 2026-11-29 — prepare source version 1.18.0
+
+Bumped `package.json`, `package-lock.json` and `app.json` from 1.17.0 to 1.18.0.
+`v1.17.0` remains the owner-tagged and released baseline on `3940b4e`; the merged
+`main` line adds the opt-in Socratic tutor mode and the German track integration,
+so its source version advances. This is preparation only: no tag, GitHub release,
+APK or readiness promotion is claimed without the owner's exact commands.
+
 ## [Unreleased] — 2026-11-29 — integrate v1.17.0 German track into main
 
 Merged `feat/daily-german-learning` (the owner-tagged v1.17.0 line) into `main`
