@@ -17,7 +17,7 @@
 
 This is a signed `preview` build from `main` at Sprint 100 (`98d6bac`), after the Stitch check-email screen and lazy login route landed. The two public Supabase config values are inlined and no local secret is in the bundle. It is **not** a Play Store release, not the `v1.17.0` tag, and no physical-device walkthrough has been performed. See `docs/evidence/S100-final-apk.md`.
 
-The live web host was observed `READY` for merged `main` commits `485bd79` and `71b388f` with HTTP `200` on `/` and `/login`; no browser performance, device or live-user proof is claimed. See `docs/evidence/S101-promotion-ci-deployment.md`.
+The live web host was observed `READY` for merged `main` commits `485bd79`, `71b388f` and `1bab683` with HTTP `200` on `/` and `/login`; no browser performance, device or live-user proof is claimed. See `docs/evidence/S101-promotion-ci-deployment.md`.
 
 ---
 
