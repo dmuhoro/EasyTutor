@@ -119,18 +119,25 @@ One pair fails AA for small text and must not be used that way: `#6e4600` on the
 
 ## Coverage map (design → product)
 
-| Design area | Folders | Live route today |
-|---|---|---|
-| Today (Home) + empty + dark | `today/`, `today-empty-state/`, `today-dark-mode/` | `/` → `screens/tabs/index.tsx` |
-| Tutor session + citation + dark | `tutor-session-*`, `desktop-tutor-session-friction/` | no route (dead `screens/tutor/session.tsx`) |
-| Practice + result + dark | `practice*`, `practice-quiz-*` | `/quiz` → `screens/tabs/quiz.tsx` |
-| Library + import modal + importing | `library*` | `/roadmap` → `screens/tabs/roadmap.tsx` |
-| Onboarding steps 3–6 | `onboarding-step-*` | `/setup` (wizard exists) |
-| Sign in + check email | `sign-in/`, `check-your-email/` | `/login`, auth routes |
-| You (profile + settings) | `you-profile-and-settings/` | `/progress` + `/profile` (two tabs) |
-| States | `state-*` | scattered empty/error components |
-| Desktop | `desktop-*` | no desktop layout |
-| Localisation variants | `*-kiswahili/`, `*-francais/` | `src/locales` |
+The authoritative, machine-readable map is [`coverage.json`](./coverage.json), checked by
+`tests/design/stitchCoverage.test.ts`. It classifies all 35 references as **17
+`WIRED-LIVE`** (a shipped route or real in-screen state) and **18 `WIRED-PARTIAL`**
+(a counterpart exists but the reference is not fully realised). No visual or pixel
+parity is claimed: these remain reference assets, not runtime code.
 
-Not produced: a Sign-up screen, an "Add to weak spots" confirmation state, and a desktop
-Library/You. Recorded as gaps, not claimed as done.
+| Design area | Product path |
+|---|---|
+| Today / Home + empty state | `/` → `screens/tabs/index.tsx` (`today-dark-mode` is tokens/chrome only) |
+| Learn + Practice + result | `/study`, `/quiz`, `/practice` → `screens/practice/index.tsx` |
+| Tutor + not-in-notes + daily cap | `/tutor/session` → `screens/tutor/session.tsx` (citation expansion is inline, not a modal) |
+| Library + import modal + importing | `/library` → `screens/tabs/library.tsx` (no study-packs renderer yet) |
+| Onboarding steps 3–6 | `/setup-wizard` → `screens/setup-wizard/index.tsx` (runtime numbering differs) |
+| Sign in + check email | `/(auth)/login` → `screens/auth/login.tsx`; `/(auth)/check-email` is wired to successful sign-up |
+| You (profile + settings) | `/you` → `screens/tabs/you.tsx` (settings is a separate deep link) |
+| Offline / connection / tutor-limit states | root layout and tutor route, driven by real connectivity and the server cap |
+| Desktop variants | responsive rail in `app/(tabs)/_layout.tsx`; no dedicated desktop tutor/practice route |
+| Français / Kiswahili variants | locale packs in `src/locales`; no screen-level locale selector yet |
+
+Still not produced: a dedicated sign-up screen, an "Add to weak spots" confirmation
+state, a citation modal, per-screen dark variants, a dedicated desktop tutor/practice
+route, and a study-packs collection. They are recorded as gaps, not claimed as done.

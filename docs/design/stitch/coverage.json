@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "source": "docs/design/stitch/manifest.json",
+  "claim": "Design-reference coverage only. WIRED-LIVE means a shipped route or real in-screen state implements the named behaviour; WIRED-PARTIAL means some counterpart exists but the reference is not fully realised. No visual/pixel parity, device walk or readiness promotion is claimed by this ledger.",
+  "statuses": ["WIRED-LIVE", "WIRED-PARTIAL", "UNWIRED", "DEAD"],
+  "screens": [
+    {
+      "slug": "desktop-tutor-session-friction",
+      "status": "WIRED-PARTIAL",
+      "target": "app/(tabs)/_layout.tsx",
+      "note": "Responsive desktop rail exists; no dedicated desktop tutor route or breadcrumb shell."
+    },
+    {
+      "slug": "state-connection-error",
+      "status": "WIRED-LIVE",
+      "target": "app/_layout.tsx",
+      "note": "Profile sync error banner with retry; quiz and tutor errors fail closed with visible copy."
+    },
+    {
+      "slug": "tutor-session-citation-modal",
+      "status": "WIRED-PARTIAL",
+      "target": "components/ui/ChatBubble.tsx",
+      "note": "Citation chips expand an inline excerpt; a dedicated tutor citation modal does not exist."
+    },
+    {
+      "slug": "onboarding-step-3-what-are-you-studying",
+      "status": "WIRED-PARTIAL",
+      "target": "screens/setup-wizard/index.tsx",
+      "note": "Study-level step exists in the wizard; runtime step numbering differs from the reference."
+    },
+    {
+      "slug": "you-profile-and-settings",
+      "status": "WIRED-PARTIAL",
+      "target": "app/(tabs)/you.tsx",
+      "note": "Merged You tab is shipped; settings is a separate deep link rather than one combined screen."
+    },
+    {
+      "slug": "home",
+      "status": "WIRED-LIVE",
+      "target": "app/(tabs)/index.tsx",
+      "note": "Home/Today route renders governed learner data with no plan fallback."
+    },
+    {
+      "slug": "library-and-study-packs",
+      "status": "WIRED-PARTIAL",
+      "target": "screens/tabs/library.tsx",
+      "note": "Private documents are listed; there is no study-packs collection renderer."
+    },
+    {
+      "slug": "library",
+      "status": "WIRED-LIVE",
+      "target": "app/(tabs)/library.tsx",
+      "note": "Library route with governed private/public/empty states."
+    },
+    {
+      "slug": "quiz-d-entrainement-question-3-francais",
+      "status": "WIRED-PARTIAL",
+      "target": "screens/practice/index.tsx",
+      "note": "Question UI is live; the French locale pack exists but no screen selects it."
+    },
+    {
+      "slug": "practice-quiz-result-and-working",
+      "status": "WIRED-LIVE",
+      "target": "screens/practice/index.tsx",
+      "note": "Result and missed-question working render from real governed answers."
+    },
+    {
+      "slug": "jaribio-la-mazoezi-swali-la-3-kiswahili",
+      "status": "WIRED-PARTIAL",
+      "target": "screens/practice/index.tsx",
+      "note": "Question UI is live; the Kiswahili locale pack exists but no screen selects it."
+    },
+    {
+      "slug": "tutor-session-friction-dark-mode",
+      "status": "WIRED-PARTIAL",
+      "target": "src/design/tokens.ts",
+      "note": "Dark tokens and chrome exist; no dedicated per-screen dark tutor variant."
+    },
+    {
+      "slug": "state-not-in-your-notes",
+      "status": "WIRED-LIVE",
+      "target": "screens/tutor/session.tsx",
+      "note": "No citable notes produces an explicit refusal, never a fabricated answer."
+    },
+    {
+      "slug": "onboarding-step-5-when-is-your-exam",
+      "status": "WIRED-PARTIAL",
+      "target": "screens/setup-wizard/index.tsx",
+      "note": "Goal and exam-date step exists; runtime label differs from the reference."
+    },
+    {
+      "slug": "seance-de-tutorat-frottement-francais",
+      "status": "WIRED-PARTIAL",
+      "target": "screens/tutor/session.tsx",
+      "note": "Tutor route is live; the French pack exists but no screen selects it."
+    },
+    {
+      "slug": "onboarding-step-6-daily-study-time",
+      "status": "WIRED-PARTIAL",
+      "target": "screens/setup-wizard/index.tsx",
+      "note": "Daily study-time step exists; runtime label differs from the reference."
+    },
+    {
+      "slug": "practice-quiz-question-3",
+      "status": "WIRED-LIVE",
+      "target": "screens/practice/index.tsx",
+      "note": "Question, options, explanation and next/finish are real governed states."
+    },
+    {
+      "slug": "learn",
+      "status": "WIRED-LIVE",
+      "target": "app/(tabs)/study.tsx",
+      "note": "Learn tab route is shipped and named in the live tab navigator."
+    },
+    {
+      "slug": "kipindi-cha-mkufunzi-msuguano-kiswahili",
+      "status": "WIRED-PARTIAL",
+      "target": "screens/tutor/session.tsx",
+      "note": "Tutor route is live; the Kiswahili pack exists but no screen selects it."
+    },
+    {
+      "slug": "today-dark-mode",
+      "status": "WIRED-PARTIAL",
+      "target": "src/design/tokens.ts",
+      "note": "Dark chrome/tokens exist; the Today screen is explicitly light-referenced."
+    },
+    {
+      "slug": "library-importing-state",
+      "status": "WIRED-LIVE",
+      "target": "screens/tabs/library.tsx",
+      "note": "Real import progress counter and bar render from import state."
+    },
+    {
+      "slug": "sign-in",
+      "status": "WIRED-LIVE",
+      "target": "app/(auth)/login.tsx",
+      "note": "Live sign-in route with password and Google paths."
+    },
+    {
+      "slug": "state-tutor-limit-reached",
+      "status": "WIRED-LIVE",
+      "target": "screens/tutor/session.tsx",
+      "note": "Visible refusal wired to the real server-side daily cap; no silent retry."
+    },
+    {
+      "slug": "desktop-practice-quiz-and-working",
+      "status": "WIRED-PARTIAL",
+      "target": "app/(tabs)/_layout.tsx",
+      "note": "Responsive desktop rail exists; no dedicated desktop practice route."
+    },
+    {
+      "slug": "today",
+      "status": "WIRED-LIVE",
+      "target": "app/(tabs)/index.tsx",
+      "note": "Home/Today route explicitly references the Stitch today reference."
+    },
+    {
+      "slug": "today-empty-state",
+      "status": "WIRED-LIVE",
+      "target": "screens/tabs/index.tsx",
+      "note": "No-plan hero and no-activity text render from empty governed data."
+    },
+    {
+      "slug": "practice",
+      "status": "WIRED-LIVE",
+      "target": "app/practice/index.tsx",
+      "note": "Practice deep link and tab route are shipped with a governed contract."
+    },
+    {
+      "slug": "onboarding-step-4-pick-your-track",
+      "status": "WIRED-PARTIAL",
+      "target": "screens/setup-wizard/index.tsx",
+      "note": "Curriculum-track step exists; runtime label differs from the reference."
+    },
+    {
+      "slug": "state-offline-banner",
+      "status": "WIRED-LIVE",
+      "target": "app/_layout.tsx",
+      "note": "Global offline banner is driven by real connectivity state."
+    },
+    {
+      "slug": "check-your-email",
+      "status": "WIRED-LIVE",
+      "target": "app/(auth)/check-email.tsx",
+      "note": "Successful sign-up now opens this confirmation screen; no verified-session claim."
+    },
+    {
+      "slug": "aujourd-hui-francais",
+      "status": "WIRED-PARTIAL",
+      "target": "screens/tabs/index.tsx",
+      "note": "Today route is live; the French pack exists but no screen selects it."
+    },
+    {
+      "slug": "leo-kiswahili",
+      "status": "WIRED-PARTIAL",
+      "target": "screens/tabs/index.tsx",
+      "note": "Today route is live; the Kiswahili pack exists but no screen selects it."
+    },
+    {
+      "slug": "tutor-session-friction",
+      "status": "WIRED-LIVE",
+      "target": "app/tutor/session.tsx",
+      "note": "Tutor route with back affordance, composer and fail-closed answer path."
+    },
+    {
+      "slug": "practice-quiz-question-3-dark-mode",
+      "status": "WIRED-PARTIAL",
+      "target": "src/design/tokens.ts",
+      "note": "Dark tokens exist and live quiz uses Stitch teal; no dedicated dark question screen."
+    },
+    {
+      "slug": "library-import-notes-modal",
+      "status": "WIRED-LIVE",
+      "target": "screens/tabs/library.tsx",
+      "note": "Import sheet is backed by real library import state."
+    }
+  ]
+}
