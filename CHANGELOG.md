@@ -1,3 +1,17 @@
+## [Unreleased] — 2026-11-29 — Sprint 101 L3 lazy German drill
+
+Added the lazy `/language/drill` route and real drill screen for word-bank, article-cloze and
+context-MCQ cards from the validated COMMUNITY pack. Home now has a German quick action; due reviews
+come from the one SRS engine and queued cloud writes are labelled, never silently dropped. Speech
+requests use `de-DE` with an explicit text fallback and no offline-voice claim. "Explain in Tutor"
+passes the learner's own answer and pack grammar note as an editable composer prefill, now consumed
+by the real tutor route. Three red controls were observed (removed prefill, wrong voice language,
+removed Home action) before the green run. Full local gate: typecheck 0, lint 0 errors, 124 files /
+666 tests, boundaries 0 violations, i18n 87 screens, no-raw-hex 328 files, QA all systems verified,
+web export, entry gzip 447,154 / 450,000 B, login 676,431 / 733,000 B, e2e 5/5 against the real
+local Supabase harness. No offline voice, hosted AI, device reminder, CI URL, tag or release is
+claimed.
+
 ## [Unreleased] — 2026-11-29 — Sprint 101 L2 governed German daily review
 
 Added a local-first daily-review adapter that reuses the shipped spaced-repetition engine and the

@@ -660,5 +660,19 @@
   "yourProgress": "Maendeleo Yako",
   "fu": "Your progress stays on this device and syncs when you are online.",
   "ga": "Your Recent Missions",
-  "ke": "Your Saved Courses"
+  "ke": "Your Saved Courses",
+  "germanDrill": "Kijerumani",
+  "germanDrillTitle": "Kijerumani cha leo",
+  "germanDrillDue": "Mapitio yanayostahili",
+  "germanDrillNoDue": "Hakuna mapitio leo — anza kadi mpya.",
+  "germanDrillCheck": "Angalia",
+  "germanDrillCorrect": "Sahihi",
+  "germanDrillIncorrect": "Si sahihi",
+  "germanDrillListen": "Sikiliza",
+  "germanDrillTtsUnavailable": "Sauti ya kifaa haipatikani; maandishi yanaonyeshwa.",
+  "germanDrillExplain": "Eleza kwa Mwalimu",
+  "germanDrillSyncPending": "Usawazishaji unasubiri: {{count}}",
+  "germanDrillSignInRequired": "Ingia ili kuhifadhi maendeleo ya Kijerumani.",
+  "germanDrillCommunity": "Pakiti ya jamii — si rasmi",
+  "germanDrillAnswered": "Ilijibiwa"
 }

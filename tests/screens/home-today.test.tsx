@@ -207,14 +207,14 @@ describe('Home / Today — real store data, reference structure', () => {
     ).toHaveLength(0);
   });
 
-  it('shows exactly three quick actions and seven real week cells', async () => {
+  it('shows exactly four quick actions and seven real week cells', async () => {
     const tree = await mount();
 
     const actionLabels = tree.root
       .findAll((node) => node.props?.accessibilityRole === 'button')
       .map((node) => textUnder(node))
-      .filter((label) => ['Import Notes', 'Ask a question', 'Practice'].includes(label));
-    expect(new Set(actionLabels)).toEqual(new Set(['Import Notes', 'Ask a question', 'Practice']));
+      .filter((label) => ['Import Notes', 'Ask a question', 'Practice', 'German'].includes(label));
+    expect(new Set(actionLabels)).toEqual(new Set(['Import Notes', 'Ask a question', 'Practice', 'German']));
 
     const weekCells = tree.root.findAll(
       (node) =>
@@ -235,6 +235,17 @@ describe('Home / Today — real store data, reference structure', () => {
     expect(action).toBeDefined();
     act(() => action!.props.onPress());
     expect(push).toHaveBeenCalledWith('/tutor/session');
+  });
+
+  it('opens the lazy German drill from the Home quick action', async () => {
+    const tree = await mount();
+    const action = tree.root
+      .findAll((node) => node.props?.accessibilityRole === 'button')
+      .find((node) => textUnder(node).trim() === 'German');
+
+    expect(action).toBeDefined();
+    act(() => action!.props.onPress());
+    expect(push).toHaveBeenCalledWith('/language/drill');
   });
 
   it('drives the hero CTA to the roadmap behind the next task', async () => {

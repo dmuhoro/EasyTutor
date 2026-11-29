@@ -660,5 +660,19 @@
   "yourProgress": "Your Progress",
   "fu": "Your progress stays on this device and syncs when you are online.",
   "ga": "Your Recent Missions",
-  "ke": "Your Saved Courses"
+  "ke": "Your Saved Courses",
+  "germanDrill": "German",
+  "germanDrillTitle": "Today's German",
+  "germanDrillDue": "Due reviews",
+  "germanDrillNoDue": "No reviews due — start a new card.",
+  "germanDrillCheck": "Check",
+  "germanDrillCorrect": "Correct",
+  "germanDrillIncorrect": "Not quite",
+  "germanDrillListen": "Listen",
+  "germanDrillTtsUnavailable": "Device voice unavailable; text shown.",
+  "germanDrillExplain": "Explain in Tutor",
+  "germanDrillSyncPending": "Sync pending: {{count}}",
+  "germanDrillSignInRequired": "Sign in to save German progress.",
+  "germanDrillCommunity": "Community pack — not official",
+  "germanDrillAnswered": "Answered"
 }

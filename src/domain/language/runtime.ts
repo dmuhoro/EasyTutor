@@ -44,6 +44,12 @@ export const getChallengeIdForLexeme = (lexemeId: string): string | undefined =>
     .flatMap((unit) => unit.challenges)
     .find((challenge) => challenge.lexemeId === lexemeId)?.id;
 
+/** Pack-backed challenge for a lexeme. Unknown lexeme fails closed with undefined. */
+export const getChallengeByLexeme = (lexemeId: string): Challenge | undefined =>
+  PACK.units
+    .flatMap((unit) => unit.challenges)
+    .find((challenge) => challenge.lexemeId === lexemeId);
+
 /** All lexeme ids in deterministic pack order, for the daily review adapter. */
 export const getAllLexemeIds = (): readonly string[] =>
   PACK.units.flatMap((unit) => unit.challenges.map((challenge) => challenge.lexemeId));
