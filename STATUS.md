@@ -40,23 +40,25 @@ Production browser Lighthouse on this host was **below 80** (`/` 65→71, `/logi
 
 ## Current state at a glance
 
-**Latest verification (2026-11-28):** `main` `af53868` full CI run `46180196822`
-success on `build`, `RLS matrix` and `Real stack`; the Sprint 96 PR head
-`051cc22` was green on run `46179825843`. The Sprint 95 runs
-`46171875879` / `46172287545`, Sprint 94 runs `46168011369` / `46168398065`,
-Sprint 93 runs `46165299017` / `46165672554`, Sprint 92 runs
-`46163014903` / `46163381101` and Sprint 91 runs `46160249574` / `46160621570`
-remain green on their exact SHAs. Local gate: typecheck 0,
+**Latest verification (2026-11-29):** `main` `95be46e` full CI run `46238807176`
+success on `build`, `RLS matrix` and `Real stack`; the Sprint 97 PR head
+`60cc5fd` was green on run `46238486580`. The Sprint 96 runs
+`46179825843` / `46180196822`, Sprint 95 runs `46171875879` / `46172287545`,
+Sprint 94 runs `46168011369` / `46168398065`, Sprint 93 runs
+`46165299017` / `46165672554`, Sprint 92 runs `46163014903` / `46163381101`
+and Sprint 91 runs `46160249574` / `46160621570` remain green on their exact
+SHAs. Local gate: typecheck 0,
 lint 0 errors, **120 files / 639 tests**, boundaries 0 violations, QA all systems
 verified, web export OK, perf budget and login route PASS. Promotion proof remains
 green `main` run `46129002216` and green dispatched `flake-proof` run
 `46129273576`, both pinned to the earlier `main` SHA `5d643f0`. Nine Sprint 86
-rows promoted plus `D07` at `VERIFIED-LOCAL`; generated PILOT 77.1% /
-`openP0=5` / `criticalNotCI=6` / `READY=NO`. No `v1.17.0` tag exists; the
+rows promoted plus `D07` at `VERIFIED-LOCAL`; generated PILOT 77.6% /
+`openP0=5` / `criticalNotCI=5` / `READY=NO`. No `v1.17.0` tag exists; the
 owner's exact `TAG v1.17.0` instruction is still required.
 
 | Area | State | Evidence |
 |---|---|---|
+| Sprint 97 CI-provable register rows | **VERIFIED IN CI (2 rows promoted; blanket promotion refused)** — `proof_migration_chain.sh` exited 0 despite `FAILED_COUNT=1`, so it was a false gate; it now fails closed and is documented as a diagnostic only. The real gate, `supabase db reset --no-seed`, was red with an invalid migration and green on the committed tree, and passed on green PR-head run `46238486580` and green `main` run `46238807176`. `C46` is now `VERIFIED-IN-CI` (PILOT `criticalNotCI` 6→5); `E15-T1` is now `VERIFIED-IN-CI` on the CI-executed authenticated axe gate (WORLD-CLASS open P0 4→3). `E2-T4` stays `VERIFIED-LOCAL` because its trace-upload step is conditional and was not exercised on a green run. The other 45 non-CI rows were **not** promoted: hosted/owner rows are not CI-observable, several acceptance commands point to files that do not exist, and F-row `readiness:check` is too weak to prove capability. Green head `46238486580` / green `main` `46238807176`. | `sprints/sprint_97_ci_provable_rows.md`, `docs/evidence/S97-migration-chain-red-green.md` |
 | Sprint 96 core-loop Stitch tokens | **VERIFIED IN CI** — the live quiz engine used off-palette blue `#4f7cff` where the downloaded Stitch dark-quiz spec uses `#4edea3` (already `brand-300` in the token mirror). Real-route test red then green; teal fills carry ink labels and white cards use deep teal icons so contrast stays safe. No layout, copy, cap, budget or backend change; README updated. Green PR-head run `46179825843` and green `main` run `46180196822`. No row promoted. | `sprints/sprint_96_core_loop_stitch_tokens.md`, `docs/evidence/S96-core-loop-stitch-tokens.md` |
 | Sprint 95 tutor offline honesty | **VERIFIED IN CI** — the real tutor route reused the study tab's "messages will send when you reconnect" banner while disabling input and keeping no queue; it now uses the existing honest connection message, with no new bundle weight (CI entry 449,985 B of gzip against 450,000 B; the gate was not raised). Real-route test red then green; study tab copy and behaviour byte-identical; README updated. Green PR-head run `46171875879` and green `main` run `46172287545`. No row promoted. | `sprints/sprint_95_tutor_offline_honesty.md`, `docs/evidence/S95-tutor-offline-honesty.md` |
 | Sprint 94 daily-limit refusal | **VERIFIED IN CI** — the proxy's 429 daily cap was discarded by the client, retried against the capped RPC, then shown as an assistant answer. Real boundary now throws a typed non-retryable refusal (`DAILY_LIMIT`, one proxy call), propagates the code, and the real route shows an honest state with an offline-practice handoff and no fabricated answer/source. Two real-path tests red then green; transient 429/503 retry tests unchanged; README updated. Green PR-head run `46168011369` and green `main` run `46168398065`. No row promoted. | `sprints/sprint_94_daily_limit_honest_state.md`, `docs/evidence/S94-daily-limit-honest-state.md` |

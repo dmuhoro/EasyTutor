@@ -1171,11 +1171,14 @@
         "PILOT"
       ],
       "priority": "P0",
-      "status": "VERIFIED-LOCAL",
+      "status": "VERIFIED-IN-CI",
       "evidence": [
-        "file:scripts/db/"
+        "file:scripts/db/",
+        "file:docs/evidence/S97-migration-chain-red-green.md",
+        "run:https://github.com/dmuhoro/EasyTutor/actions/runs/46238486580",
+        "run:https://github.com/dmuhoro/EasyTutor/actions/runs/46238807176"
       ],
-      "acceptance": "bash scripts/security/proof_migration_chain.sh",
+      "acceptance": "supabase db reset --no-seed",
       "owner": "agent",
       "epic": "E5",
       "wave": "W1",
@@ -1183,7 +1186,8 @@
       "f_items": [
         "F5"
       ],
-      "critical_path": true
+      "critical_path": true,
+      "note": "Promoted on green CI runs 46238486580 (head) and 46238807176 (main), where `supabase db reset --no-seed` replayed all committed migrations from zero. Red/green proof: docs/evidence/S97-migration-chain-red-green.md. The old proof_migration_chain.sh diagnostic was a false gate and is no longer the acceptance command."
     },
     {
       "id": "C47",
@@ -3247,9 +3251,12 @@
         "WORLD-CLASS"
       ],
       "priority": "P0",
-      "status": "MISSING",
+      "status": "VERIFIED-IN-CI",
       "evidence": [
-        "file:docs/ROADMAP-TO-FINAL.md"
+        "file:docs/ROADMAP-TO-FINAL.md",
+        "test:tests/e2e/coreLoop.demo.spec.ts",
+        "run:https://github.com/dmuhoro/EasyTutor/actions/runs/46238486580",
+        "run:https://github.com/dmuhoro/EasyTutor/actions/runs/46238807176"
       ],
       "acceptance": "npm run test:e2e:a11y",
       "owner": "agent",
@@ -3261,7 +3268,8 @@
       ],
       "f_items": [
         "F8"
-      ]
+      ],
+      "note": "Promoted on green CI runs 46238486580 (head) and 46238807176 (main), where the real-stack job executed `npm run test:e2e:a11y` (authenticated axe, fail closed) successfully."
     },
     {
       "id": "E15-T2",
