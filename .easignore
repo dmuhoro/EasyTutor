@@ -1,3 +1,7 @@
+# EAS uploads only what the native build needs. Dependencies are installed by
+# EAS from package-lock.json; native build outputs are regenerated on the
+# builder. The previous archive was 417 MB because android/build and .gradle
+# were not excluded (Sprint 99).
 **/node_modules
 **/.git
 **/.expo
@@ -7,7 +11,17 @@
 **/.vercel
 **/*.log
 **/.env*
-! .env.local
+# Never re-include local env files: they can carry credentials.
+
+# Native build outputs (not needed on the builder).
+**/android/.gradle
+**/android/build
+**/android/app/build
+**/android/local.properties
+**/ios/Pods
+**/ios/build
+
+# Repository/process material not part of the app bundle.
 **/supabase/migrations
 **/supabase/.temp
 **/assets/unused
@@ -15,7 +29,8 @@
 **/tests
 **/examples
 **/docs
+**/sprints
+**/coverage
 ./docker-compose.yml
 ./Dockerfile
 ./README.md
-
