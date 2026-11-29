@@ -1,3 +1,16 @@
+## [Unreleased] — 2026-11-29 — Sprint 100 Stitch UI + staging smoke (spec)
+
+Wrote the Sprint 100 spec and a corrected, self-contained executive prompt.
+Corrections: current `main` is `7e2838d`; the published preview APK
+`093a6494` predates the UI upgrade and is superseded by a final rebuild after
+the UI merges; `staging-smoke.yml` does not exist yet and is a deliverable;
+staging ref/URL are known but no Supabase token is available or requested;
+capacity check stays red and out of blocking CI; Lighthouse floor 60 is never
+lowered; no GitHub release or tag without the owner's exact commands. Added the
+owner's new request to wire the 35 Stitch screens into the product and ship
+them in the latest version, without claiming visual parity. No code, no
+promotion, no tag.
+
 ## [Unreleased] — 2026-11-29 — Sprint 99 web-downloadable preview APK
 
 Published a signed Android preview APK on the web: build `093a6494`, direct
