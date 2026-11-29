@@ -17,7 +17,11 @@ Every layer has observed red controls and a green full local gate: typecheck 0, 
 systems verified, web export, entry gzip 447,244 / 450,000 B, login 676,800 / 733,000 B, e2e 5/5
 against the real local Supabase harness. Local RLS matrix 247/247 with a deliberately unhardened
 control failing 177 checks. No hosted-model live call, device proof, offline voice, CI URL,
-merged-SHA promotion, tag or release was claimed in the local layers.
+merged-SHA promotion, tag or release was claimed in the local layers. After the owner's exact
+`TAG v1.17.0` instruction, the annotated tag was pushed and verified (tag object
+`96815a1f81825527392f2a912ef42e0afe78074d`, peeled commit
+`3940b4e1fc494d7d98b9bc9da0d81d923c15bb72`) and the GitHub release was created at
+`https://github.com/dmuhoro/EasyTutor/releases/tag/v1.17.0`. CI did not run on this branch push.
 
 ## [Unreleased] — 2026-11-29 — Sprint 101 L5 reminders recorded BLOCKED
 

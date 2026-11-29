@@ -59,9 +59,11 @@ green `main` run `46129002216` and green dispatched `flake-proof` run
 `46129273576`, both pinned to the earlier `main` SHA `5d643f0`. Nine Sprint 86
 rows promoted plus `D07` at `VERIFIED-LOCAL`; generated PILOT 77.6% /
 `openP0=5` / `criticalNotCI=5` / `READY=NO`. The owner's exact `TAG v1.17.0`
-instruction has been received; the release commit is prepared at version 1.17.0 and the
-tag/release are created from it after this gate. No CI URL or merged-SHA promotion is
-claimed for this branch.
+instruction was executed: release commit `3940b4e1fc494d7d98b9bc9da0d81d923c15bb72`,
+annotated tag object `96815a1f81825527392f2a912ef42e0afe78074d` peeled to that same commit,
+and release `https://github.com/dmuhoro/EasyTutor/releases/tag/v1.17.0` verified on the
+remote. CI did not trigger on this branch push (workflow runs on `main` pushes and PRs only);
+no CI URL or merged-SHA promotion is claimed for this branch.
 
 > **Stale-reference note (Sprint 101, 2026-11-29):** `git rev-parse` now reports both
 > local `main` and `origin/main` at `98d6bac`; the `7e2838d` figure above predates three
@@ -71,7 +73,7 @@ claimed for this branch.
 
 | Area | State | Evidence |
 |---|---|---|
-| Sprint 101 L6 — docs and release | **PREPARED** — version bumped to 1.17.0 in `package.json`, `package-lock.json` and `app.json`; README quality gates and named German proof commands updated; CHANGELOG `[1.17.0]` entry and STATUS current gate recorded. Inherits the L4 full local gate; no CI URL or merged-SHA promotion claimed for this branch. | `docs/evidence/S101-L6-release.md` |
+| Sprint 101 L6 — docs and release | **RELEASED** — version bumped to 1.17.0 in `package.json`, `package-lock.json` and `app.json`; README quality gates and named German proof commands updated; CHANGELOG `[1.17.0]` entry and STATUS current gate recorded. Inherits the full local gate; annotated tag and GitHub release verified on the remote. No CI URL or merged-SHA promotion claimed for this branch. | `docs/evidence/S101-L6-release.md` |
 | Sprint 101 L5 — native reminders | **BLOCKED (device + owner)** — no notification package, toggle, permission prompt, schedule or delivery receipt in shipped source; no stub or capability claim added. Owner must supply a device proof and approve reminder copy/cadence/opt-out in a new spec before a separate implementation layer. | `docs/evidence/S101-L5-reminders-blocked.md` |
 | Sprint 101 L4 — optional German AI explanation | **LOCAL-GREEN** — opt-in button appears only after a check; one `executeWithReliability` call with grounded prompt and pack-note fallback; every refusal returns `grammarNote` with an explicit source/code, no raw provider detail; successful answers labelled by the actual rail. Two red controls observed (fail-open fallback, hidden source label). Fresh local gate: typecheck 0, lint 0 errors, 125 files / 672 tests, boundaries 0 violations, i18n 87 screens, no-raw-hex 329 files, QA all systems verified, web export, entry gzip 447,244 / 450,000 B, login 676,800 / 733,000 B, e2e 5/5. Hosted-model live call remains owner/setup-blocked; no CI URL or release claimed. | `docs/evidence/S101-L4-optional-german-ai-explanation.md` |
 | Sprint 101 L3 — lazy German drill | **LOCAL-GREEN** — lazy `/language/drill` route and real screen for all three pack exercise types; Home quick action; due reviews from the one SRS engine; explicit queued-sync state; `de-DE` speech request with labelled text fallback; tutor handoff consumed as an editable composer draft, not a citation. Three red controls observed (prefill removed, wrong voice language, Home action removed). Fresh local gate: typecheck 0, lint 0 errors, 124 files / 666 tests, boundaries 0 violations, i18n 87 screens, no-raw-hex 328 files, QA all systems verified, web export, entry gzip 447,154 / 450,000 B, login 676,431 / 733,000 B, e2e 5/5 against real local Supabase. No offline voice, hosted AI, device proof, CI URL or release claimed; reminders remain blocked. | `docs/evidence/S101-L3-lazy-german-drill.md` |

@@ -35,6 +35,21 @@
 Docs-only changes in this layer do not alter product behaviour; the inherited gate above is
 re-run locally before tagging.
 
+## Release verification (observed after tagging)
+
+- Pushed branch ref: `refs/heads/feat/daily-german-learning` →
+  `3940b4e1fc494d7d98b9bc9da0d81d923c15bb72`.
+- Pushed annotated tag ref: `refs/tags/v1.17.0` →
+  `96815a1f81825527392f2a912ef42e0afe78074d` (type `tag`), peeled commit
+  `3940b4e1fc494d7d98b9bc9da0d81d923c15bb72`, matching the branch ref exactly.
+- GitHub release: `https://github.com/dmuhoro/EasyTutor/releases/tag/v1.17.0` —
+  `tag_name=v1.17.0`, `draft=false`, `prerelease=false`. The API's `target_commitish`
+  field defaults to `main`; the release is attached to the pushed `v1.17.0` tag object above,
+  not to a new tag on `main`.
+- CI did not trigger on this branch push: `.github/workflows/ci.yml` runs pushes only for
+  `main`/`master` and pull requests targeting them. No PR was opened in this scope, so no CI
+  URL or merged-SHA promotion is claimed.
+
 ## SAFE NOW / BLOCKED / NOT CLAIMED
 
 - **SAFE NOW:** the documented commands reproduce the wired German path locally.
