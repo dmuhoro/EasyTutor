@@ -207,7 +207,7 @@ describe('Route smoke — every route mounts inside a real error boundary', () =
     // Exact count, not a floor: a floor lets a dropped route pass as long as
     // "enough" routes remain, which is exactly how a dead route hides. Adding
     // or removing a route is a deliberate act that must update this number.
-    expect(ROUTE_MODULES).toHaveLength(42);
+    expect(ROUTE_MODULES).toHaveLength(43);
     // Every discovered module must correspond to a real file.
     for (const module of ROUTE_MODULES) {
       expect(fs.existsSync(importPath(module))).toBe(true);
@@ -225,6 +225,7 @@ describe('Route smoke — every route mounts inside a real error boundary', () =
       'app/self-directed/index.tsx',
       'app/ai-literacy.tsx',
       'app/(auth)/login.tsx',
+      'app/(auth)/check-email.tsx',
     ];
     for (const route of critical) {
       expect(ROUTE_MODULES).toContain(`../../${route.replace(/\.tsx$/, '')}`);
@@ -232,6 +233,17 @@ describe('Route smoke — every route mounts inside a real error boundary', () =
     // Every lazy screen target must be preloaded before mounting, otherwise
     // the gate silently tests only <RouteFallback /> and never a real screen.
     expect(Object.keys(SCREEN_MODULES).length).toBeGreaterThanOrEqual(30);
+  });
+
+  it('wires the real sign-up path to the check-your-email screen', () => {
+    // Source-level wiring assertion: the route mounts above, and this proves
+    // the successful sign-up branch actually hands the learner to it instead
+    // of leaving them on a form that can look signed in while unconfirmed.
+    const source = fs.readFileSync(
+      path.resolve(process.cwd(), 'screens/auth/login.tsx'),
+      'utf8',
+    );
+    expect(source).toContain("router.replace('/(auth)/check-email')");
   });
 
   // Regression (W1-4/T4): two catalogued subjects (uni-law, uni-business) have

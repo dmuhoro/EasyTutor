@@ -1,3 +1,16 @@
+## [Unreleased] — 2026-11-29 — Sprint 100 Stitch check-email screen
+
+Wired the previously unwired Stitch `check-your-email` screen into the real
+sign-up path: a successful confirmation-email request now opens the new
+`/(auth)/check-email` route instead of leaving the learner on a form that could
+look signed in while unverified. Built from shipped primitives and design
+tokens only. Route smoke now asserts 43 routes including the named critical
+route and the sign-up wiring; both controls were observed red before the fix.
+The login screen moved into a lazy route module after CI measured a 349 B
+overrun of the unchanged 450,000 B gzip entry budget; no budget was raised and
+local gzip is now 446,877 B. Test ratchet updated to 120 files / 641 tests.
+No visual-parity claim, no readiness promotion, no APK rebuild from this change.
+
 ## [Unreleased] — 2026-11-29 — Sprint 100 staging smoke gate
 
 Added the missing `.github/workflows/staging-smoke.yml` and a fail-closed
