@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
-# Local-only proof: apply the committed schema + migrations in order to a
+# Local-only diagnostic: apply the committed schema + migrations in order to a
 # throwaway Supabase Postgres container. Never targets a remote database.
+# Not the C46 gate: the raw image lacks parts of the Supabase extension setup,
+# so this script can report FAILED_COUNT>0 on a healthy checkout. The fail-closed
+# gate used by CI is `supabase db reset --no-seed` (Sprint 97 red/green proof).
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 C="${PROOF_CONTAINER:-easytutor-migration-proof}"
@@ -36,3 +39,5 @@ for f in "$ROOT"/supabase/migrations/*.sql; do
 done
 apply "run-all.sql" "$ROOT/supabase/migrations/run-all.sql" || FAILED=1
 echo "FAILED_COUNT=$FAILED"
+# Fail closed: a reported failure must never return success to a caller.
+exit "$FAILED"
