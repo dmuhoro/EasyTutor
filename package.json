@@ -27,6 +27,7 @@
     "perf:budget": "node scripts/perf/check-entry-budget.js",
     "perf:login-route": "node scripts/perf/measure-login-route.js",
     "perf:lighthouse": "node scripts/perf/lighthouse_desktop.mjs",
+    "capacity:check": "node scripts/ops/capacity_model.mjs",
     "qa:live-preflight": "node scripts/qa/live_proof_harness.mjs",
     "e2e:full": "playwright test -c playwright.demo.config.js",
     "test:e2e:a11y": "playwright test -c playwright.demo.config.js",

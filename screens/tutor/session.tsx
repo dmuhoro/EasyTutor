@@ -62,6 +62,9 @@ export function TutorScreen({ className }: TutorScreenProps) {
   const [noSources, setNoSources] = useState(false);
   const [limitReached, setLimitReached] = useState(false);
   const [mockExam, setMockExam] = useState<MockExam | null>(null);
+  // C13: the learner opts into Socratic guidance on this surface; the selected
+  // strategy reaches the prompt builder below. Defaults to off (fail closed).
+  const [socraticMode, setSocraticMode] = useState(false);
 
   // A handoff from the German drill is a composer draft, never a retrieved
   // citation or an answer. The learner can edit or send it through the same
@@ -151,7 +154,7 @@ export function TutorScreen({ className }: TutorScreenProps) {
         mode: learningMode,
         subject,
         topic,
-        isSocratic: false,
+        isSocratic: socraticMode,
         curriculumText: buildCurriculumPrompt(localeCountry, subject),
       }) + ragContext
         + '\nCITE YOUR SOURCES: When you use the document context above, support claims with the source in brackets, e.g. [Bird Ch15 p.171].';
@@ -234,6 +237,22 @@ export function TutorScreen({ className }: TutorScreenProps) {
             </Text>
             <Badge variant="neutral" size="sm">{topic}</Badge>
           </View>
+
+          <TouchableOpacity
+            onPress={() => setSocraticMode((enabled) => !enabled)}
+            accessibilityRole="button"
+            accessibilityLabel={t('bc')}
+            accessibilityState={{ selected: socraticMode }}
+            className={`self-start rounded-full border px-3 py-2 mb-4 ${
+              socraticMode ? 'border-brand-400 bg-brand-400/10' : 'border-surface-border bg-surface-card'
+            }`}
+          >
+            <Text className={`font-dmsans text-xs font-medium ${
+              socraticMode ? 'text-brand-400' : 'text-text-secondary'
+            }`}>
+              {t('bc')}
+            </Text>
+          </TouchableOpacity>
 
           <StageStepper steps={STAGES} />
 

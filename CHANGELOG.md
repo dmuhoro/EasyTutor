@@ -97,6 +97,56 @@ no second streak or SRS table. External blueprint claims were triaged with file 
 in `docs/evidence/S101-blueprint-triage.md` and rejected where they were stale or would
 create dead data / false capability. `node_modules` is absent, so no gate was run; no code,
 promotion, APK, tag or release is claimed.
+## [Unreleased] — 2026-11-29 — Sprint 101 W3: capacity model (RED by design)
+
+Added a versioned capacity provenance file and a fail-closed integer CLI. Real
+`--learners 100` demand is 20,000,000 output tokens/day against the recorded
+200,000/day, and the gate also refuses to pass while D16 sign-off is blocked;
+no argument can override the provenance. Four fixture tests prove the arithmetic
+and input rejection. `capacity:check` is not in blocking CI, no floor or number
+was tuned, and no capacity row was promoted. Ratchet moved to 125 files / 664
+tests.
+
+## [Unreleased] — 2026-11-29 — Sprint 101 W2: state coverage and mobile Lighthouse
+
+Added `tests/design/states.test.ts`: all nine state-bearing Stitch references map
+to exact handler strings in shipped product files. The first draft used a loose
+matcher that stayed green when a handler was renamed; it was rejected as a false
+gate, tightened to exact source strings, and the red control was then observed.
+Added a versioned Lighthouse floor config (desktop 80, mobile 60 with median-of-3
+provenance), pure fail-closed helpers and seven fixture tests. `npm run
+perf:lighthouse -- --preset=mobile` runs three Lighthouse passes per route and
+takes the median; the real local run is RED (`/` 45, `/login` 45 against floor
+60) and is recorded, not hidden. No floor was lowered and the gate is not in
+blocking CI. Ratchet moved to 124 files / 660 tests. No row promoted.
+
+## [Unreleased] — 2026-11-29 — Sprint 101 W1: Socratic wiring and diagram scope truth
+
+Wired C13 on the real tutor-session boundary: the learner-facing `bc` toggle now
+feeds `isSocratic` into `buildSystemPrompt` (default off) on the prompt that
+`askTutor` sends, instead of a fixed `false`. The study screen's `Teach & Quiz`
+wiring was preserved. `tests/flows/tutorSession.test.ts` failed on the old
+literal and passed after the fix; typecheck and i18n boundaries stayed green.
+C16/GT-22 were recorded as NOT IN SCOPE with grep proof and left MISSING — no
+diagram primitive was invented. Ratchet moved to 122 files / 649 tests.
+No readiness promotion, APK rebuild, live call or device claim.
+
+## [Unreleased] — 2026-11-29 — Sprint 101 plan
+
+Added `sprints/sprint_101_pilot_to_90.md`: owner-unblock checklist, the
+CI-provable implementation queue, APK-after-code rule, staging verification and
+promotion/release gate. 90% is explicitly unreachable without owner rows; no
+score is fabricated.
+
+## [Unreleased] — 2026-11-29 — Sprint 100 final preview APK
+
+Rebuilt the signed Android preview APK from `main` `98d6bac` after the
+check-email screen and coverage ledger merged, replacing the superseded Sprint
+99 artefact. Build `cf7a5ffe-9c6b-4705-bf32-3250f57750e1`, 111,885,479 bytes,
+direct link and SHA-256 in `README.md`. Config-name proof and name-only bundle
+counts recorded; no secret value printed. No device walk, readiness promotion,
+release or tag. Green PR-head runs `46267087977` / `46268420560` and green
+`main` run `46268874832` after a runner-only retry.
 
 ## [Unreleased] — 2026-11-29 — Sprint 100 honest Stitch coverage ledger
 

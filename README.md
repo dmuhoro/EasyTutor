@@ -7,15 +7,15 @@
 [![Supabase](https://img.shields.io/badge/Backend-Supabase%20%2B%20pgvector-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com)
 [![Ollama](https://img.shields.io/badge/Local%20AI-Ollama-000000?style=for-the-badge&logo=ollama&logoColor=white)](https://ollama.com)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![Tests](https://img.shields.io/badge/tests-639%20passing-emerald)](https://github.com/dmuhoro/easytutor)
+[![Tests](https://img.shields.io/badge/tests-646%20passing-emerald)](https://github.com/dmuhoro/easytutor)
 [![Constitution](https://img.shields.io/badge/constitution-Article%20I--VII-purple)](CONSTITUTION.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
 
 **Live web build:** https://easytutor-ten.vercel.app
 
-**Android preview build (web download):** [Download APK](https://expo.dev/artifacts/eas/NmZOBGaACgtnn4jjBAR9U4Pvu96em_Ko83kQ-ASm6To.apk) · [build page](https://expo.dev/accounts/dmuhoro/projects/easytutor/builds/093a6494-fdf6-4b80-ae42-c32ca1433460) · 111,883,295 bytes · SHA-256 `6407d9a7863329fc5815faeadffa9c7a8c78dfb14313690049b3ea078f1ae624`.
+**Android preview build (web download):** [Download APK](https://expo.dev/artifacts/eas/8HCBppmCpsy-Ffou890VtCbtDcrvYKPoOQM41bjSVaY.apk) · [build page](https://expo.dev/accounts/dmuhoro/projects/easytutor/builds/cf7a5ffe-9c6b-4705-bf32-3250f57750e1) · 111,885,479 bytes · SHA-256 `d2937302a21d7eceeafb1857cb8f4b06d7ecb3d9d371d4cbe18f9534f5403f1d`.
 
-This is a signed `preview` build from `main` at Sprint 99, with the two public Supabase config values inlined and no local secret in the bundle. It is **not** a Play Store release, not the `v1.17.0` tag, and no physical-device walkthrough has been performed. See `docs/evidence/S99-apk-web-download.md`.
+This is a signed `preview` build from `main` at Sprint 100 (`98d6bac`), after the Stitch check-email screen and lazy login route landed. The two public Supabase config values are inlined and no local secret is in the bundle. It is **not** a Play Store release, not the `v1.17.0` tag, and no physical-device walkthrough has been performed. See `docs/evidence/S100-final-apk.md`.
 
 ---
 
@@ -91,7 +91,11 @@ server-side daily tutor allocation is exhausted, the session stops retrying the
 capped call and shows an explicit refusal with an offline-practice handoff; it
 never presents a refused call as an answered, sourced message. Offline, the
 tutor session reports a connection problem instead of promising queued delivery
-(the offline queue belongs to the study tab). Import notes and Practice keep their existing library
+(the offline queue belongs to the study tab). The tutor session also has a
+learner-controlled **Socratic Guidance** toggle (off by default) that selects
+the guided-question strategy in the same prompt sent to the tutor rail; the
+study tab's "Teach & Quiz" mode continues to select it there as well. This is a
+prompt-strategy control, not a claim of measured pedagogical improvement. Import notes and Practice keep their existing library
 and quiz destinations
 (`docs/evidence/S92-tutor-handoff-red-green.md`,
 `docs/evidence/S93-tutor-back-affordance.md`,
@@ -195,7 +199,7 @@ All must be green before a push:
 ```bash
 npm run typecheck   # tsc --noEmit, 0 errors
 npm run lint        # eslint, 0 errors
-npm test            # vitest, 125 files / 672 tests (real-screen route smoke, one-home tab-nav, quiz reliability, Mathematics evidence gates, M1 routing/retrieval/citation proofs, answer-source + excerpt-on-tap, wired practice/tutor route truth, German pack/review/explanation/drill path, locale coverage, desktop shell + orientation, idle-startup scheduling)
+npm test            # vitest, 129 files / 690 tests (real-screen route smoke, one-home tab-nav, quiz reliability, Mathematics evidence gates, M1 routing/retrieval/citation proofs, answer-source + excerpt-on-tap, wired practice/tutor route truth, German pack/review/explanation/drill path, C13 Socratic wiring, C37 state handlers, Lighthouse and capacity controls, locale coverage, desktop shell + orientation, idle-startup scheduling)
 npm run test:auth-flow  # live local Supabase Auth + Mailpit proof (needs local Supabase running)
 npm run e2e:smoke       # no-backend 390px route/PWA smoke (9 tests; also runs in CI)
 npm run e2e:full        # real 390px app + local Supabase (5 tests; needs local stack)
@@ -207,6 +211,8 @@ npm run build       # npx expo export --platform web
 npm run perf:budget       # entry-size budget, fails closed after build
 npm run perf:login-route  # login-route JS transfer ratchet @ 390px, fails closed after build
 npm run perf:lighthouse    # desktop Lighthouse gate on the local export (≥80 on / and /login)
+npm run perf:lighthouse -- --preset=mobile  # mobile floor 60, median of 3; report-only until the real score passes (currently RED)
+npm run capacity:check -- --learners 100  # integer demand vs recorded tier; RED until D16 sign-off (not in CI)
 npm run qa:live-preflight  # live-proof prerequisites by name; never claims a live flow
 node scripts/architecture/validate_boundaries.js
 npm run check:ai-boundary  # no disabled direct rail or direct Groq/Anthropic endpoint

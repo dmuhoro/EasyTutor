@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "desktop": {
+    "floor": 80,
+    "source": "docs/evidence/2026-11-23-lighthouse-80.md",
+    "requiresMedianOf3": false
+  },
+  "mobile": {
+    "floor": 60,
+    "source": "docs/evidence/daniel-D12.md",
+    "requiresMedianOf3": true
+  }
+}
