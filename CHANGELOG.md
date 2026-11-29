@@ -1,3 +1,16 @@
+## [Unreleased] — 2026-11-29 — Sprint 101 W2: state coverage and mobile Lighthouse
+
+Added `tests/design/states.test.ts`: all nine state-bearing Stitch references map
+to exact handler strings in shipped product files. The first draft used a loose
+matcher that stayed green when a handler was renamed; it was rejected as a false
+gate, tightened to exact source strings, and the red control was then observed.
+Added a versioned Lighthouse floor config (desktop 80, mobile 60 with median-of-3
+provenance), pure fail-closed helpers and seven fixture tests. `npm run
+perf:lighthouse -- --preset=mobile` runs three Lighthouse passes per route and
+takes the median; the real local run is RED (`/` 45, `/login` 45 against floor
+60) and is recorded, not hidden. No floor was lowered and the gate is not in
+blocking CI. Ratchet moved to 124 files / 660 tests. No row promoted.
+
 ## [Unreleased] — 2026-11-29 — Sprint 101 W1: Socratic wiring and diagram scope truth
 
 Wired C13 on the real tutor-session boundary: the learner-facing `bc` toggle now
