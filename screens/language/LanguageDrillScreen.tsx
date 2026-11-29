@@ -13,6 +13,10 @@ import {
 } from '../../lib/germanReview';
 import { speakText, stopSpeaking } from '../../lib/tts';
 import {
+  requestGermanExplanation,
+  type GermanExplanationResult,
+} from '../../lib/germanExplanation';
+import {
   getChallengeByLexeme,
   getGermanPack,
 } from '../../src/domain/language/runtime';
@@ -47,6 +51,8 @@ export function LanguageDrillScreen() {
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [result, setResult] = useState<{ correct: boolean; note: string } | null>(null);
   const [ttsUnavailable, setTtsUnavailable] = useState(false);
+  const [aiExplanation, setAiExplanation] = useState<GermanExplanationResult | null>(null);
+  const [aiLoading, setAiLoading] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -94,6 +100,8 @@ export function LanguageDrillScreen() {
     setSelectedOption(null);
     setResult(null);
     setTtsUnavailable(false);
+    setAiExplanation(null);
+    setAiLoading(false);
   }, []);
 
   const advance = useCallback(() => {
@@ -124,6 +132,30 @@ export function LanguageDrillScreen() {
         prefill: `${t('germanDrillExplain')}: ${sentence}. ${t('germanDrillAnswered')}: ${mine}. ${challenge.grammarNote}`,
       },
     });
+  };
+
+  const handleAskAi = async () => {
+    if (!challenge || aiLoading) return;
+    setAiLoading(true);
+    try {
+      const explanation = await requestGermanExplanation(
+        challenge,
+        answer.split('|').join(' '),
+        user?.id,
+      );
+      setAiExplanation(explanation);
+    } finally {
+      setAiLoading(false);
+    }
+  };
+
+  const explanationLabel = (explanation: GermanExplanationResult): string => {
+    switch (explanation.source) {
+      case 'ai_hosted': return t('germanDrillAiHosted');
+      case 'ai_local': return t('germanDrillAiLocal');
+      case 'ai_cache': return t('germanDrillAiCache');
+      case 'pack': return t('germanDrillAiPack', { reason: explanation.errorCode ?? 'UNAVAILABLE' });
+    }
   };
 
   if (loading) {
@@ -257,6 +289,22 @@ export function LanguageDrillScreen() {
               {result.correct ? t('germanDrillCorrect') : t('germanDrillIncorrect')}
             </Text>
             <Text className="text-text-secondary">{result.note}</Text>
+            {aiLoading ? (
+              <Text className="text-text-secondary text-xs">{t('germanDrillAiWorking')}</Text>
+            ) : null}
+            {aiExplanation ? (
+              <View className="gap-1 rounded-xl border border-surface-border p-3">
+                <Text className="text-text-secondary text-xs">{explanationLabel(aiExplanation)}</Text>
+                <Text className="text-text-primary">{aiExplanation.text}</Text>
+              </View>
+            ) : null}
+            <Button
+              variant="ghost"
+              disabled={aiLoading}
+              onPress={() => { void handleAskAi(); }}
+            >
+              {t('germanDrillAskAi')}
+            </Button>
             <Button variant="secondary" onPress={handleExplain}>
               {t('germanDrillExplain')}
             </Button>

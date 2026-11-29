@@ -674,5 +674,11 @@
   "germanDrillSyncPending": "Sync pending: {{count}}",
   "germanDrillSignInRequired": "Sign in to save German progress.",
   "germanDrillCommunity": "Community pack — not official",
-  "germanDrillAnswered": "Answered"
+  "germanDrillAnswered": "Answered",
+  "germanDrillAskAi": "Explain with AI (optional)",
+  "germanDrillAiWorking": "Requesting explanation…",
+  "germanDrillAiHosted": "AI explanation: hosted tutor",
+  "germanDrillAiLocal": "AI explanation: on-device model",
+  "germanDrillAiCache": "AI explanation: cached",
+  "germanDrillAiPack": "Pack grammar note: AI unavailable ({{reason}})"
 }

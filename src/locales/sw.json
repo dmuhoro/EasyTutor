@@ -674,5 +674,11 @@
   "germanDrillSyncPending": "Usawazishaji unasubiri: {{count}}",
   "germanDrillSignInRequired": "Ingia ili kuhifadhi maendeleo ya Kijerumani.",
   "germanDrillCommunity": "Pakiti ya jamii — si rasmi",
-  "germanDrillAnswered": "Ilijibiwa"
+  "germanDrillAnswered": "Ilijibiwa",
+  "germanDrillAskAi": "Eleza kwa AI (si lazima)",
+  "germanDrillAiWorking": "Inaomba maelezo…",
+  "germanDrillAiHosted": "Maelezo ya AI: mwalimu wa mtandao",
+  "germanDrillAiLocal": "Maelezo ya AI: mfano wa kifaa",
+  "germanDrillAiCache": "Maelezo ya AI: yaliyohifadhiwa",
+  "germanDrillAiPack": "Dokezo la pakiti: AI haipatikani ({{reason}})"
 }

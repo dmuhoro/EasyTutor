@@ -674,5 +674,11 @@
   "germanDrillSyncPending": "Synchronisation en attente : {{count}}",
   "germanDrillSignInRequired": "Connectez-vous pour enregistrer votre progression en allemand.",
   "germanDrillCommunity": "Paquet communautaire — non officiel",
-  "germanDrillAnswered": "Répondu"
+  "germanDrillAnswered": "Répondu",
+  "germanDrillAskAi": "Expliquer avec l’IA (facultatif)",
+  "germanDrillAiWorking": "Demande d’explication…",
+  "germanDrillAiHosted": "Explication IA : tuteur en ligne",
+  "germanDrillAiLocal": "Explication IA : modèle de l’appareil",
+  "germanDrillAiCache": "Explication IA : mise en cache",
+  "germanDrillAiPack": "Note de grammaire du paquet : IA indisponible ({{reason}})"
 }

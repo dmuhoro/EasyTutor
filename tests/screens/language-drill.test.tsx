@@ -13,6 +13,7 @@ const fx = vi.hoisted(() => ({
   load: vi.fn((..._args: unknown[]) => Promise.resolve({} as unknown)),
   submit: vi.fn((..._args: unknown[]) => Promise.resolve({} as unknown)),
   flush: vi.fn((..._args: unknown[]) => Promise.resolve({} as unknown)),
+  explain: vi.fn((..._args: unknown[]) => Promise.resolve({} as unknown)),
 }));
 
 vi.mock('expo-router', () => ({
@@ -35,6 +36,10 @@ vi.mock('../../lib/tts', () => ({
     options?: { language?: string; onUnavailable?: () => void },
   ) => fx.speak(text, options),
   stopSpeaking: (...args: unknown[]) => fx.stop(...args),
+}));
+
+vi.mock('../../lib/germanExplanation', () => ({
+  requestGermanExplanation: (...args: unknown[]) => fx.explain(...args),
 }));
 
 import { LanguageDrillScreen } from '../../screens/language/LanguageDrillScreen';
@@ -101,6 +106,13 @@ beforeEach(() => {
   fx.load.mockReset();
   fx.submit.mockReset();
   fx.flush.mockReset();
+  fx.explain.mockReset();
+  fx.explain.mockResolvedValue({
+    text: 'Grounded explanation.',
+    source: 'ai_hosted',
+    provider: 'hosted_proxy',
+    success: true,
+  });
   fx.load.mockResolvedValue({
     profiles: [profile],
     due: [profile],
@@ -163,5 +175,40 @@ describe('Language drill — real lazy screen on the German review path', () => 
     }));
     const call = fx.push.mock.calls[0]?.[0] as { params?: { prefill?: string } } | undefined;
     expect(call?.params?.prefill).not.toContain('[Bird');
+  });
+
+  it('only asks the optional AI rail after a check, and labels its real source', async () => {
+    await mount();
+    expect(buttons().some((node) => label(node) === 'Explain with AI (optional)')).toBe(false);
+
+    act(() => button('Guten').props.onPress());
+    act(() => button('Tag.').props.onPress());
+    await act(async () => { await button('Check').props.onPress(); });
+    await act(async () => { await button('Explain with AI (optional)').props.onPress(); });
+
+    const call = fx.explain.mock.calls[0] as unknown[] | undefined;
+    expect(call?.[0]).toEqual(expect.objectContaining({ id: 'de-a1-001' }));
+    expect(call?.[1]).toBe('Guten Tag.');
+    expect(call?.[2]).toBe(USER);
+    expect(screenText()).toContain('AI explanation: hosted tutor');
+    expect(screenText()).toContain('Grounded explanation.');
+  });
+
+  it('labels a refused AI answer as the pack note, never as AI', async () => {
+    fx.explain.mockResolvedValueOnce({
+      text: 'adjective ending is fixed',
+      source: 'pack',
+      provider: 'placeholder',
+      success: false,
+      errorCode: 'DAILY_LIMIT',
+    });
+    await mount();
+    act(() => button('Guten').props.onPress());
+    act(() => button('Tag.').props.onPress());
+    await act(async () => { await button('Check').props.onPress(); });
+    await act(async () => { await button('Explain with AI (optional)').props.onPress(); });
+
+    expect(screenText()).toContain('Pack grammar note: AI unavailable (DAILY_LIMIT)');
+    expect(screenText()).not.toContain('AI explanation: hosted tutor');
   });
 });

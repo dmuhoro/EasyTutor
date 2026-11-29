@@ -1,3 +1,16 @@
+## [Unreleased] — 2026-11-29 — Sprint 101 L4 optional German AI explanation
+
+Added an opt-in explanation button that appears only after a checked answer. It calls the governed
+reliability wrapper with a prompt grounded in the pack grammar note and the learner's answer, then
+labels the result by the rail that actually answered (`ai_hosted`, `ai_local`, `ai_cache`). Quota,
+rate-limit, offline, empty and thrown failures return the pack note with an explicit
+`AI unavailable (code)` label; no raw provider detail is shown and core practice never waits on AI.
+Two red controls were observed (fail-open fallback, hidden source label) before the green run.
+Full local gate: typecheck 0, lint 0 errors, 125 files / 672 tests, boundaries 0 violations, i18n
+87 screens, no-raw-hex 329 files, QA all systems verified, web export, entry gzip 447,244 / 450,000
+B, login 676,800 / 733,000 B, e2e 5/5 against the real local Supabase harness. No hosted-model
+live call, device proof, CI URL, tag or release is claimed.
+
 ## [Unreleased] — 2026-11-29 — Sprint 101 L3 lazy German drill
 
 Added the lazy `/language/drill` route and real drill screen for word-bank, article-cloze and
