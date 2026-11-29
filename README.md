@@ -199,7 +199,7 @@ All must be green before a push:
 ```bash
 npm run typecheck   # tsc --noEmit, 0 errors
 npm run lint        # eslint, 0 errors
-npm test            # vitest, 120 files / 639 tests (real-screen route smoke, one-home tab-nav, quiz reliability, Mathematics evidence gates, M1 routing/retrieval/citation proofs, answer-source + excerpt-on-tap, wired practice/tutor route truth, locale coverage, desktop shell + orientation, idle-startup scheduling)
+npm test            # vitest, 124 files / 660 tests (real-screen route smoke, one-home tab-nav, quiz reliability, Mathematics evidence gates, M1 routing/retrieval/citation proofs, answer-source + excerpt-on-tap, wired practice/tutor route truth, locale coverage, desktop shell + orientation, idle-startup scheduling, C13 Socratic wiring, C37 state handlers, Lighthouse floor/median controls)
 npm run test:auth-flow  # live local Supabase Auth + Mailpit proof (needs local Supabase running)
 npm run e2e:smoke       # no-backend 390px route/PWA smoke (9 tests; also runs in CI)
 npm run e2e:full        # real 390px app + local Supabase (4 tests; needs local stack)
@@ -211,6 +211,7 @@ npm run build       # npx expo export --platform web
 npm run perf:budget       # entry-size budget, fails closed after build
 npm run perf:login-route  # login-route JS transfer ratchet @ 390px, fails closed after build
 npm run perf:lighthouse    # desktop Lighthouse gate on the local export (≥80 on / and /login)
+npm run perf:lighthouse -- --preset=mobile  # mobile floor 60, median of 3; report-only until the real score passes (currently RED)
 npm run qa:live-preflight  # live-proof prerequisites by name; never claims a live flow
 node scripts/architecture/validate_boundaries.js
 npm run check:ai-boundary  # no disabled direct rail or direct Groq/Anthropic endpoint
