@@ -1,3 +1,21 @@
+## [Unreleased] — 2026-11-29 — Sprint 101 W1: Socratic wiring and diagram scope truth
+
+Wired C13 on the real tutor-session boundary: the learner-facing `bc` toggle now
+feeds `isSocratic` into `buildSystemPrompt` (default off) on the prompt that
+`askTutor` sends, instead of a fixed `false`. The study screen's `Teach & Quiz`
+wiring was preserved. `tests/flows/tutorSession.test.ts` failed on the old
+literal and passed after the fix; typecheck and i18n boundaries stayed green.
+C16/GT-22 were recorded as NOT IN SCOPE with grep proof and left MISSING — no
+diagram primitive was invented. Ratchet moved to 122 files / 649 tests.
+No readiness promotion, APK rebuild, live call or device claim.
+
+## [Unreleased] — 2026-11-29 — Sprint 101 plan
+
+Added `sprints/sprint_101_pilot_to_90.md`: owner-unblock checklist, the
+CI-provable implementation queue, APK-after-code rule, staging verification and
+promotion/release gate. 90% is explicitly unreachable without owner rows; no
+score is fabricated.
+
 ## [Unreleased] — 2026-11-29 — Sprint 100 final preview APK
 
 Rebuilt the signed Android preview APK from `main` `98d6bac` after the
