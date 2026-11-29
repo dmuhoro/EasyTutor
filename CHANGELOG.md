@@ -1,3 +1,16 @@
+## [Unreleased] — 2026-11-29 — Sprint 101 German daily-learning spec (governance only)
+
+Opened an isolated branch/worktree (`feat/daily-german-learning`) off verified `main`
+`98d6bac` and wrote the spec before any code. Owner scope: German as a learnable subject +
+pack (not a UI locale), a daily loop with reminders in stages, and deterministic pack
+practice with optional AI tutor explanation. ADR-011 records the real insertion points:
+`self_directed` → `knowledge_explorer`, reuse of the shipped spaced-repetition engine and
+Home due-review surface, governed writes only, DRAFT/COMMUNITY content provenance, and
+no second streak or SRS table. External blueprint claims were triaged with file citations
+in `docs/evidence/S101-blueprint-triage.md` and rejected where they were stale or would
+create dead data / false capability. `node_modules` is absent, so no gate was run; no code,
+promotion, APK, tag or release is claimed.
+
 ## [Unreleased] — 2026-11-29 — Sprint 100 honest Stitch coverage ledger
 
 Replaced the rejected manifest-parity idea with a machine-readable coverage
