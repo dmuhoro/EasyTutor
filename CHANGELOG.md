@@ -12,6 +12,16 @@ hosted AI live call, reminder toggle, APK rebuild, readiness promotion or
 `v1.18.0` tag/release was performed. Updated README, STATUS and sprint/evidence
 files in the same change.
 
+## [Unreleased] — 2026-11-29 — final preview APK after app code landed
+
+Rebuilt the signed Android `preview` APK from clean `main` `71b388f` (CI
+`46294311104` success), replacing the pre-C13 `cf7a5ffe…` artefact. Build
+`2bc96cd4-60fb-4f7b-ab50-7881785d29af`, 111,927,323 bytes, direct link and
+SHA-256 in `README.md`; HTTP 200. EAS reported `appVersion 1.0.0` (remote app
+version source) while the source version is 1.18.0 — both recorded, neither
+presented as a release version. Name-only bundle counts: public URL 1, anon key
+1, `STITCH_API_KEY` 0. No device walk, tag, release or readiness promotion.
+
 ## [Unreleased] — 2026-11-29 — prepare source version 1.18.0
 
 Bumped `package.json`, `package-lock.json` and `app.json` from 1.17.0 to 1.18.0.
