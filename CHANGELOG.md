@@ -1,3 +1,17 @@
+## [Unreleased] — 2026-11-29 — promotion proof and hosted infrastructure verification
+
+Recorded observed CI and production deployment state for the merged German track:
+green `main` run `46292889285` on `485bd79` and green `main` run `46294311104` on
+`71b388f`; both production Vercel deployments are `READY` and aliased to
+`easytutor-ten.vercel.app`, with HTTP `200` on `/` and `/login`. Verified hosted
+migration `20261129` and the real `uq_learning_retention_natural_key` constraint
+with RLS enabled, without printing or committing any credential or learner datum.
+Closed the duplicate PR #106 without treating its failed preview check as a
+production failure. No 100-card generation, DW/Goethe import, KINAP registration,
+hosted AI live call, reminder toggle, APK rebuild, readiness promotion or
+`v1.18.0` tag/release was performed. Updated README, STATUS and sprint/evidence
+files in the same change.
+
 ## [Unreleased] — 2026-11-29 — prepare source version 1.18.0
 
 Bumped `package.json`, `package-lock.json` and `app.json` from 1.17.0 to 1.18.0.

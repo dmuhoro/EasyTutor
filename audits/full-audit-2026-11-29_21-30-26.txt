@@ -1,0 +1,522 @@
+===================================
+EASYTUTOR FULL SYSTEM AUDIT
+Generated: Sun Nov 29 09:30:26 PM EAT 2026
+===================================
+
+
+## GIT STATUS (informational) ##
+
+On branch docs/s101-promotion-proof
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   CHANGELOG.md
+	modified:   README.md
+	modified:   STATUS.md
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	audits/full-audit-2026-11-29_21-30-26.txt
+	docs/evidence/S101-hosted-supabase-migration.md
+	docs/evidence/S101-owner-task-triage.md
+	docs/evidence/S101-promotion-ci-deployment.md
+	sprints/sprint_101_promotion_and_hosted_infrastructure.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+INFORMATIONAL PASS: GIT STATUS (exit 0)
+
+
+## TYPESCRIPT CHECK ##
+
+
+> easytutor@1.18.0 typecheck
+> tsc --noEmit
+
+VERIFICATION PASS: TYPESCRIPT CHECK
+
+
+## ESLINT ##
+
+
+> easytutor@1.18.0 lint
+> npx eslint .
+
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/.tmp-analytics-scripts/ai_cost_report.js
+  3:1  warning  Unused eslint-disable directive (no problems were reported from 'no-console')
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/.tmp-analytics-scripts/retention_report.js
+  3:1  warning  Unused eslint-disable directive (no problems were reported from 'no-console')
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/app/_layout.tsx
+  128:30  warning  'userId' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/components/AgeGate.tsx
+  11:59  warning  'Alert' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  32:14  warning  'err' is defined but never used                                          @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/components/LowDataBanner.tsx
+  19:51  warning  'addDataUseKB' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/components/ProfileSwitcher.tsx
+   15:10  warning  'getActiveProfile' is defined but never used. Allowed unused vars must match /^_/u              @typescript-eslint/no-unused-vars
+   15:42  warning  'switchProfile' is defined but never used. Allowed unused vars must match /^_/u                 @typescript-eslint/no-unused-vars
+   21:23  warning  'setIsSwitching' is assigned a value but never used. Allowed unused vars must match /^_/u       @typescript-eslint/no-unused-vars
+   22:10  warning  'showPinPrompt' is assigned a value but never used. Allowed unused vars must match /^_/u        @typescript-eslint/no-unused-vars
+   24:10  warning  'createMode' is assigned a value but never used. Allowed unused vars must match /^_/u           @typescript-eslint/no-unused-vars
+   26:28  warning  'setNewProfileAvatar' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+   61:9   warning  'handlePinSubmit' is assigned a value but never used. Allowed unused vars must match /^_/u      @typescript-eslint/no-unused-vars
+   73:9   warning  'handleCreateProfile' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+   89:11  warning  'confirmed' is assigned a value but never used. Allowed unused vars must match /^_/u            @typescript-eslint/no-unused-vars
+  194:49  warning  'onClose' is defined but never used. Allowed unused args must match /^_/u                       @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/components/QuizEngine.tsx
+   87:24  warning  'setMasteryLevel' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  212:14  warning  'err' is defined but never used                                                             @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/components/TopicList.tsx
+  40:31  warning  'index' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/components/ui/PortalSwitcher.tsx
+  62:14  warning  'err' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/components/ui/text.tsx
+  7:35  warning  'variant' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/lib/adaptiveCurriculumEngine.ts
+  166:65  warning  'learnerId' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/lib/analytics.ts
+  171:11  warning  'user_id' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/lib/api.ts
+  335:12  warning  'error' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/lib/knowledgeGraphEngine.ts
+  218:16  warning  'error' is defined but never used                                                 @typescript-eslint/no-unused-vars
+  226:12  warning  'err' is defined but never used                                                   @typescript-eslint/no-unused-vars
+  244:19  warning  'error' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/lib/learningCoachEngine.ts
+   10:10  warning  'getRetentionStore' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+   80:60  warning  'masteryData' is defined but never used. Allowed unused args must match /^_/u        @typescript-eslint/no-unused-vars
+  199:15  warning  'nodeId' is assigned a value but never used. Allowed unused vars must match /^_/u    @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/lib/learningPlanEngine.ts
+   5:29  warning  'MasteryRecord' is defined but never used. Allowed unused vars must match /^_/u          @typescript-eslint/no-unused-vars
+   6:37  warning  'PerformanceProfile' is defined but never used. Allowed unused vars must match /^_/u     @typescript-eslint/no-unused-vars
+   7:41  warning  'LearningTrendSnapshot' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+   8:29  warning  'RetentionProfile' is defined but never used. Allowed unused vars must match /^_/u       @typescript-eslint/no-unused-vars
+   9:29  warning  'WeaknessPrediction' is defined but never used. Allowed unused vars must match /^_/u     @typescript-eslint/no-unused-vars
+  84:68  warning  'idx' is defined but never used. Allowed unused args must match /^_/u                    @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/lib/mastery.ts
+  27:7  warning  'STRONG_THRESHOLD' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/lib/privacy/consent.ts
+  109:45  warning  'age' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/lib/privacy/dataExport.ts
+   12:10  warning  'useActiveProfileStore' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  106:11  warning  'urlObj' is assigned a value but never used. Allowed unused vars must match /^_/u        @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/lib/questionBank.ts
+  48:12  warning  'err' is defined but never used  @typescript-eslint/no-unused-vars
+  75:12  warning  'err' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/lib/recommendations.ts
+  4:45  warning  'RetentionProfileStore' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/lib/streaks.ts
+  3:29  warning  'MasteryRecord' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/lib/trendEngine.ts
+  296:9  warning  'previousAverageResponseTime' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/lib/useConnectionStatus.ts
+  69:3  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-explicit-any')
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/screens/explore.tsx
+  4:33  warning  'ScrollView' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/screens/high_school/[subject]/roadmap.tsx
+   15:10  warning  'getAllProgress' is defined but never used. Allowed unused vars must match /^_/u       @typescript-eslint/no-unused-vars
+   15:26  warning  'getWeakTopics' is defined but never used. Allowed unused vars must match /^_/u        @typescript-eslint/no-unused-vars
+   27:10  warning  'saving' is assigned a value but never used. Allowed unused vars must match /^_/u      @typescript-eslint/no-unused-vars
+  121:9   warning  'handleSave' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  128:14  warning  'err' is defined but never used                                                        @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/screens/high_school/index.tsx
+  22:11  warning  'user' is assigned a value but never used. Allowed unused vars must match /^_/u         @typescript-eslint/no-unused-vars
+  23:11  warning  'studyStreak' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/screens/library/index.tsx
+  38:33  warning  'className' is defined but never used. Allowed unused args must match /^_/u        @typescript-eslint/no-unused-vars
+  39:9   warning  'router' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  40:11  warning  'user' is assigned a value but never used. Allowed unused vars must match /^_/u    @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/screens/onboarding.tsx
+  17:28  warning  'setOnboardingComplete' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  21:23  warning  'setShowSuccess' is assigned a value but never used. Allowed unused vars must match /^_/u         @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/screens/practice/index.tsx
+  11:10  warning  'Timer' is defined but never used. Allowed unused vars must match /^_/u      @typescript-eslint/no-unused-vars
+  47:34  warning  'className' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/screens/progress/index.tsx
+  11:10  warning  'Badge' is defined but never used. Allowed unused vars must match /^_/u       @typescript-eslint/no-unused-vars
+  12:10  warning  'EmptyState' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  13:10  warning  'Skeleton' is defined but never used. Allowed unused vars must match /^_/u    @typescript-eslint/no-unused-vars
+  29:34  warning  'className' is defined but never used. Allowed unused args must match /^_/u   @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/screens/roadmaps/[id].tsx
+  7:27  warning  'CustomRoadmap' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  7:42  warning  'RoadmapDay' is defined but never used. Allowed unused vars must match /^_/u     @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/screens/roadmaps/create.tsx
+  58:14  warning  'err' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/screens/self_directed/index.tsx
+   79:14  warning  'err' is defined but never used  @typescript-eslint/no-unused-vars
+  198:14  warning  'err' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/screens/self_directed/roadmap.tsx
+   22:10  warning  'saving' is assigned a value but never used. Allowed unused vars must match /^_/u      @typescript-eslint/no-unused-vars
+  129:9   warning  'handleSave' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/screens/settings.tsx
+  4:71  warning  'Platform' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/screens/settings/index.tsx
+  13:10  warning  'Button' is defined but never used. Allowed unused vars must match /^_/u     @typescript-eslint/no-unused-vars
+  14:10  warning  'Input' is defined but never used. Allowed unused vars must match /^_/u      @typescript-eslint/no-unused-vars
+  52:33  warning  'className' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/screens/setup-wizard/index.tsx
+  85:9  warning  'router' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/screens/setup/index.tsx
+  43:31  warning  'className' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/screens/shared/mastery.tsx
+  5:29  warning  'getWeakTopics' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/screens/tabs/roadmap.tsx
+  4:22  warning  'ScrollView' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/screens/tutor/session.tsx
+   47:31  warning  'className' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+  190:14  warning  'err' is defined but never used                                              @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/screens/university/[course]/roadmap.tsx
+   20:10  warning  'saving' is assigned a value but never used. Allowed unused vars must match /^_/u      @typescript-eslint/no-unused-vars
+  106:9   warning  'handleSave' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  113:14  warning  'err' is defined but never used                                                        @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/screens/university/index.tsx
+   7:23  warning  'SubjectData' is defined but never used. Allowed unused vars must match /^_/u            @typescript-eslint/no-unused-vars
+  15:11  warning  'setSubjectId' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/services/syncEngine.ts
+  3:78  warning  'isUuid' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/src/domain/learning/prerequisites.ts
+  45:54  warning  'current' is assigned a value but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/src/intelligence/memory/learningHistoryGraph.ts
+  1:10  warning  'PortalType' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/src/intelligence/memory/masteryMemory.ts
+  2:25  warning  'PortalType' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/src/intelligence/memory/recommendationMemory.ts
+  1:10  warning  'MasteryRecord' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/src/intelligence/memory/weakPointMemory.ts
+  1:10  warning  'MasteryRecord' is defined but never used. Allowed unused vars must match /^_/u          @typescript-eslint/no-unused-vars
+  1:25  warning  'PortalType' is defined but never used. Allowed unused vars must match /^_/u             @typescript-eslint/no-unused-vars
+  3:10  warning  'PortalContextResolver' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/src/intelligence/reasoning/adaptiveTutorReasoner.ts
+  17:11  warning  'gaps' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/src/intelligence/reasoning/prerequisiteReasoner.ts
+  1:28  warning  'PortalType' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/src/intelligence/retrieval/governedRetriever.ts
+  1:10  warning  'Database' is defined but never used. Allowed unused vars must match /^_/u    @typescript-eslint/no-unused-vars
+  2:50  warning  'PortalType' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/src/intelligence/retrieval/retrievalTelemetry.ts
+  1:28  warning  'TelemetryEventType' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/src/observability/telemetry.ts
+  29:14  warning  'err' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/src/runtime/cognitiveExecutionGraph.ts
+  175:16  warning  'error' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/src/runtime/executionBudgetManager.ts
+  139:5  warning  'usage' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/src/runtime/hybridRuntime.ts
+  10:10  warning  'PortalType' is defined but never used. Allowed unused vars must match /^_/u        @typescript-eslint/no-unused-vars
+  18:3   warning  'RuntimeExecution' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/src/runtime/local/localInferenceEngine.ts
+  12:10  warning  'RuntimeExecution' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/src/runtime/local/localInferenceRouter.ts
+  160:11  warning  'analytics' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  191:14  warning  'error' is defined but never used                                                     @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/src/runtime/offline/offlineLessonCache.ts
+  105:14  warning  'error' is defined but never used                                              @typescript-eslint/no-unused-vars
+  110:18  warning  'canonicalId' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/src/runtime/offline/offlineQuizCache.ts
+  100:14  warning  'err' is defined but never used                                                @typescript-eslint/no-unused-vars
+  105:18  warning  'canonicalId' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/src/runtime/offline/offlineReasoningCache.ts
+  122:14  warning  'err' is defined but never used                                                @typescript-eslint/no-unused-vars
+  127:18  warning  'canonicalId' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/src/runtime/runtimeGovernor.ts
+  93:21  warning  'error' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/src/runtime/runtimeScheduler.ts
+  201:11  warning  'device' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/store/roadmapStore.ts
+   13:10  warning  'useActiveProfileStore' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  214:15  warning  'state' is assigned a value but never used. Allowed unused vars must match /^_/u         @typescript-eslint/no-unused-vars
+  242:25  warning  'profileId' is assigned a value but never used. Allowed unused vars must match /^_/u     @typescript-eslint/no-unused-vars
+  242:36  warning  'subjectId' is assigned a value but never used. Allowed unused vars must match /^_/u     @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/tests/adaptiveDifficulty.test.ts
+  2:8  warning  'AsyncStorage' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/tests/domain/phase34.test.ts
+  10:42  warning  's' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/tests/flows/aiProxy.cors.test.ts
+  27:49  warning  'init' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/tests/flows/quiz.batch.test.ts
+  4:25  warning  'getCachedQuiz' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/tests/intelligence/retrieval.test.ts
+  3:10  warning  'RetrievalContext' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/tests/knowledgeGraphEngine.test.ts
+  2:8   warning  'AsyncStorage' is defined but never used. Allowed unused vars must match /^_/u   @typescript-eslint/no-unused-vars
+  3:32  warning  'KnowledgeNode' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/tests/learningIdentityEngine.test.ts
+  3:42  warning  'getIdentity' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/tests/mastery.test.ts
+  2:25  warning  'getSubjectMastery' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/tests/security/user-isolation.test.ts
+  2:24  warning  'TEST_USER_ID' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniel-muhoro/workspace/projects/easytutor-german/tests/setupTests.ts
+  83:3  warning  Unused eslint-disable directive (no problems were reported from 'no-console')
+
+✖ 131 problems (0 errors, 131 warnings)
+  0 errors and 4 warnings potentially fixable with the `--fix` option.
+
+VERIFICATION PASS: ESLINT
+
+
+## TESTS ##
+
+
+> easytutor@1.18.0 test
+> vitest run -c vitest.config.js
+
+
+ RUN  v4.1.12 /home/daniel-muhoro/workspace/projects/easytutor-german
+
+
+ Test Files  129 passed (129)
+      Tests  690 passed (690)
+   Start at  21:31:24
+   Duration  66.69s (transform 14.48s, setup 27.63s, import 39.99s, tests 36.48s, environment 123ms)
+
+VERIFICATION PASS: TESTS
+
+
+## CIRCULAR DEPENDENCIES ##
+
+
+> easytutor@1.18.0 lint:cycles
+> depcruise --config .dependency-cruiser.js app lib services store src
+
+
+  warn no-orphans: src/types/canonical.ts
+  warn no-orphans: src/runtime/types.ts
+  warn no-orphans: src/domain/learning/validation.ts
+  warn no-orphans: src/domain/learning/types.ts
+  warn no-orphans: src/domain/learning/socratic.ts
+  warn no-orphans: src/domain/learning/learningPort.ts
+  warn no-orphans: src/domain/learning/diagnostic.ts
+  warn no-orphans: src/domain/learning/adaptive-progression.ts
+  warn no-orphans: src/domain/curriculum/types.ts
+  warn no-orphans: lib/voice.ts
+  warn no-orphans: lib/performanceTypes.ts
+  warn no-orphans: lib/payments/paymentProvider.ts
+  warn no-orphans: lib/ai/validation.ts
+
+x 13 dependency violations (0 errors, 13 warnings). 366 modules, 1430 dependencies cruised.
+
+VERIFICATION PASS: CIRCULAR DEPENDENCIES
+
+
+## ARCHITECTURE BOUNDARIES ##
+
+[ARCHITECTURE AUDIT] Scanning /home/daniel-muhoro/workspace/projects/easytutor-german for boundary violations...
+
+[AUDIT PASSED] No architecture violations found.
+VERIFICATION PASS: ARCHITECTURE BOUNDARIES
+
+
+## AI BOUNDARY ##
+
+
+> easytutor@1.18.0 check:ai-boundary
+> node scripts/qa/check-ai-boundary.mjs
+
+[AI BOUNDARY] PASS — no disabled direct rail call; Ollama default URL is empty.
+VERIFICATION PASS: AI BOUNDARY
+
+
+## SECRET GUARDS ##
+
+
+> easytutor@1.18.0 guard:secrets
+> npm run guard:secret-exposure && npm run guard:public-env
+
+
+> easytutor@1.18.0 guard:secret-exposure
+> node scripts/security/check_secret_exposure.mjs
+
+Secret exposure guard passed: 537 file(s) scanned in shipped source + repo tooling.
+
+> easytutor@1.18.0 guard:public-env
+> node scripts/security/check_public_env_allowlist.mjs
+
+Public env guard passed: 2 EXPO_PUBLIC_* name(s) checked against the allowlist.
+VERIFICATION PASS: SECRET GUARDS
+
+
+## OUTDATED PACKAGES (informational) ##
+
+Package                                    Current   Wanted   Latest  Location                                                Depended by
+@axe-core/playwright                        4.14.0   4.14.1   4.14.1  node_modules/@axe-core/playwright                       easytutor-german
+@react-native-async-storage/async-storage    2.2.0    2.2.0    3.1.1  node_modules/@react-native-async-storage/async-storage  easytutor-german
+@react-native-community/cli                 20.1.3   21.0.0   21.0.0  node_modules/@react-native-community/cli                easytutor-german
+@react-navigation/native                    7.3.18    7.5.2    7.5.2  node_modules/@react-navigation/native                   easytutor-german
+@supabase/supabase-js                      2.101.1  2.119.2  2.119.2  node_modules/@supabase/supabase-js                      easytutor-german
+@types/react                               19.2.14  19.2.18   19.3.3  node_modules/@types/react                               easytutor-german
+@types/react-test-renderer                  19.3.0   19.3.1   19.3.1  node_modules/@types/react-test-renderer                 easytutor-german
+autoprefixer                               10.4.27   10.7.1   10.7.1  node_modules/autoprefixer                               easytutor-german
+babel-preset-expo                          57.0.16  57.0.17  58.0.27  node_modules/babel-preset-expo                          easytutor-german
+dependency-cruiser                          17.4.0   17.4.3   18.9.0  node_modules/dependency-cruiser                         easytutor-german
+eslint                                     10.15.0  10.16.0  10.16.0  node_modules/eslint                                     easytutor-german
+expo                                       57.0.31  57.0.34   58.1.0  node_modules/expo                                       easytutor-german
+expo-blur                                   57.0.3   57.0.3   58.0.6  node_modules/expo-blur                                  easytutor-german
+expo-clipboard                              57.0.2   57.0.2   58.0.4  node_modules/expo-clipboard                             easytutor-german
+expo-constants                             57.0.25  57.0.25  58.0.16  node_modules/expo-constants                             easytutor-german
+expo-dev-client                            57.0.20  57.0.22  58.0.22  node_modules/expo-dev-client                            easytutor-german
+expo-font                                   57.0.4   57.0.4  58.0.12  node_modules/expo-font                                  easytutor-german
+expo-haptics                                57.0.3   57.0.3   58.0.8  node_modules/expo-haptics                               easytutor-german
+expo-linear-gradient                        57.0.2   57.0.2   58.0.4  node_modules/expo-linear-gradient                       easytutor-german
+expo-linking                               57.0.14  57.0.14  58.0.17  node_modules/expo-linking                               easytutor-german
+expo-router                                57.0.32  57.0.32  58.0.33  node_modules/expo-router                                easytutor-german
+expo-secure-store                           57.0.4   57.0.4   58.0.3  node_modules/expo-secure-store                          easytutor-german
+expo-speech                                 57.0.3   57.0.3   58.0.4  node_modules/expo-speech                                easytutor-german
+expo-splash-screen                         57.0.10  57.0.12  58.0.15  node_modules/expo-splash-screen                         easytutor-german
+expo-status-bar                             57.0.1   57.0.1   58.0.5  node_modules/expo-status-bar                            easytutor-german
+expo-updates                               57.0.29  57.0.29  58.0.23  node_modules/expo-updates                               easytutor-german
+nativewind                                   4.2.3    4.2.7    4.2.7  node_modules/nativewind                                 easytutor-german
+postcss                                     8.5.33   8.5.34   8.5.34  node_modules/postcss                                    easytutor-german
+react                                       19.2.3   19.2.3   19.3.1  node_modules/react                                      easytutor-german
+react-dom                                   19.2.3   19.2.3   19.3.1  node_modules/react-dom                                  easytutor-german
+react-native                                0.86.3   0.86.3   0.88.1  node_modules/react-native                               easytutor-german
+react-native-reanimated                      4.5.1    4.5.1    4.8.0  node_modules/react-native-reanimated                    easytutor-german
+react-native-safe-area-context               5.7.0    5.7.0   5.11.1  node_modules/react-native-safe-area-context             easytutor-german
+react-native-screens                        4.26.2   4.26.2   4.30.1  node_modules/react-native-screens                       easytutor-german
+react-native-svg                           15.15.4  15.15.4  15.16.1  node_modules/react-native-svg                           easytutor-german
+react-native-url-polyfill                    2.0.0    2.0.0    4.0.0  node_modules/react-native-url-polyfill                  easytutor-german
+react-native-web                            0.21.2   0.21.4   0.21.4  node_modules/react-native-web                           easytutor-german
+react-native-worklets                       0.10.1   0.10.1   0.14.0  node_modules/react-native-worklets                      easytutor-german
+react-test-renderer                         19.2.3   19.3.1   19.3.1  node_modules/react-test-renderer                        easytutor-german
+tailwind-merge                               3.5.0    3.7.1    3.7.1  node_modules/tailwind-merge                             easytutor-german
+tailwindcss                                 3.4.19   3.4.19    4.3.5  node_modules/tailwindcss                                easytutor-german
+typescript                                   6.0.3    6.0.3    7.0.2  node_modules/typescript                                 easytutor-german
+vitest                                      4.1.12   4.1.12    5.1.2  node_modules/vitest                                     easytutor-german
+zustand                                     5.0.12    5.1.0    5.1.0  node_modules/zustand                                    easytutor-german
+INFORMATIONAL: OUTDATED PACKAGES exited 1 — recorded, does not gate this audit
+
+
+## SECURITY AUDIT (informational) ##
+
+# npm audit report
+
+decode-uri-component  <=0.5.0
+Severity: high
+decode-uri-component: Denial of service via exponential decoding of malformed percent-encoded input - https://github.com/advisories/GHSA-vcc3-ghjq-m6fr
+decode-uri-component vulnerable to denial of service via quadratic replacement of percent-encoded runs - https://github.com/advisories/GHSA-qr28-fpjm-wq7f
+fix available via `npm audit fix --force`
+Will install expo-router@58.0.33, which is a breaking change
+node_modules/decode-uri-component
+  query-string  5.0.0 - 9.4.1
+  Depends on vulnerable versions of decode-uri-component
+  node_modules/query-string
+    expo-router  1.2.2 - 3.1.2 || 5.2.0-canary-20250611-f0afe80 - 58.0.12
+    Depends on vulnerable versions of query-string
+    node_modules/expo-router
+
+linkify-it  <=5.0.1
+Severity: high
+LinkifyIt#match scan loop has quadratic algorithmic complexity - https://github.com/advisories/GHSA-22p9-wv53-3rq4
+linkify-it: Quadratic-complexity DoS via the `mailto:` validator scan-loop on attacker text - https://github.com/advisories/GHSA-v245-v573-v5vm
+No fix available
+node_modules/linkify-it
+  markdown-it  <=14.3.2
+  Depends on vulnerable versions of linkify-it
+  node_modules/markdown-it
+    react-native-markdown-display  *
+    Depends on vulnerable versions of markdown-it
+    node_modules/react-native-markdown-display
+
+
+minimatch  7.0.0 - 11.0.0
+Severity: moderate
+minimatch has potential denial of service via globparts amplification - https://github.com/advisories/GHSA-g3hv-75wg-m249
+fix available via `npm audit fix --force`
+Will install expo@52.0.49, which is a breaking change
+node_modules/minimatch
+  @expo/fingerprint  >=0.11.12-canary-20250303-4dba60e
+  Depends on vulnerable versions of minimatch
+  node_modules/@expo/fingerprint
+    expo  >=53.0.0-canary-20241211-61c49bd
+    Depends on vulnerable versions of @expo/fingerprint
+    node_modules/expo
+
+9 vulnerabilities (4 moderate, 5 high)
+
+To address all issues possible (including breaking changes), run:
+  npm audit fix --force
+
+Some issues need review, and may require choosing
+a different dependency.
+INFORMATIONAL: SECURITY AUDIT exited 1 — recorded, does not gate this audit
+===================================
+AUDIT COMPLETE — all verification steps passed
+===================================
