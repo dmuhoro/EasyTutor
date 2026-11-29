@@ -11,10 +11,10 @@ READY iff score ≥ 80% **and** zero open P0 rows **and** every critical-path ro
 
 | Milestone | Score | Arithmetic | Rows | Open P0 | Critical path not CI | READY |
 |---|---|---|---|---|---|---|
-| PILOT | 77.1% | 185.80 / 241 | 104 | 5 | 6 | NO |
+| PILOT | 77.6% | 187.00 / 241 | 104 | 5 | 5 | NO |
 | V1-ACADEMIC | 69.2% | 76.80 / 111 | 50 | 3 | 4 | NO |
 | V1-POLYMATH | 70.4% | 73.20 / 104 | 48 | 3 | 4 | NO |
-| WORLD-CLASS | 58.8% | 69.40 / 118 | 57 | 4 | 4 | NO |
+| WORLD-CLASS | 61.4% | 72.40 / 118 | 57 | 3 | 4 | NO |
 
 ## Next unblocked rows
 
@@ -123,7 +123,7 @@ READY iff score ≥ 80% **and** zero open P0 rows **and** every critical-path ro
 | C43 | Real cost telemetry | WORLD-CLASS | P2 | VERIFIED-IN-CI | agent |  | W3 | — |
 | C44 | Monitoring and alerting | WORLD-CLASS | P1 | PARTIAL | agent |  | W3 | — |
 | C45 | Staging environment | PILOT | P0 | MISSING | agent | E2 | W1 | — |
-| C46 | Migrations apply from zero | PILOT | P0 | VERIFIED-LOCAL | agent | E5 | W1 | — |
+| C46 | Migrations apply from zero | PILOT | P0 | VERIFIED-IN-CI | agent | E5 | W1 | — |
 | C47 | RLS matrix all tables, two users | PILOT | P0 | VERIFIED-IN-CI | agent |  | W3 | — |
 | C48 | No secrets in client or bundle | PILOT | P0 | VERIFIED-IN-CI | agent |  | W3 | — |
 | C49 | CI proves the real learner journey | PILOT, ACADEMIC, POLYMATH, WORLD-CLASS | P0 | VERIFIED-IN-CI | agent | E2 | W1 | — |
@@ -203,7 +203,7 @@ READY iff score ≥ 80% **and** zero open P0 rows **and** every critical-path ro
 | E13-T2 | Extend locale gate to fail on user-visible literals | WORLD-CLASS | P1 | VERIFIED-IN-CI | agent | E13 | W4 | E13-T1 |
 | E14-T1 | Map raw hex to design tokens | WORLD-CLASS | P0 | VERIFIED-IN-CI | agent | E14 | W4 | GT-19 |
 | E14-T2 | Add zero-hex CI check | WORLD-CLASS | P1 | VERIFIED-IN-CI | agent | E14 | W4 | E14-T1 |
-| E15-T1 | Authenticated axe run in CI | WORLD-CLASS | P0 | MISSING | agent | E15 | W4 | GT-16, GT-24 |
+| E15-T1 | Authenticated axe run in CI | WORLD-CLASS | P0 | VERIFIED-IN-CI | agent | E15 | W4 | GT-16, GT-24 |
 | E15-T2 | Add mobile Lighthouse preset | WORLD-CLASS | P1 | MISSING | agent | E15 | W4 | E15-T1 |
 | E15-T3 | Fail closed at approved mobile target | WORLD-CLASS | P1 | MISSING | agent | E15 | W4 | E15-T2 |
 | E16-T1 | Per-feature token budget | PILOT | P0 | MISSING | agent | E16 | W2 | GT-18 |

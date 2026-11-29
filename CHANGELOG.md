@@ -1,3 +1,18 @@
+## [Unreleased] — 2026-11-29 — Sprint 97 CI-provable register rows
+
+Refused the requested blanket promotion of all 47 non-CI rows: `VERIFIED-IN-CI`
+requires a real run URL, CI has no hosted Supabase/Vercel/Google credentials,
+several acceptance commands point to files that do not exist, and the F-row
+`readiness:check` gate only validates the register. Found that
+`scripts/security/proof_migration_chain.sh` exited 0 after reporting
+`FAILED_COUNT=1`; it now fails closed and is marked as a diagnostic, not a gate.
+Proved `supabase db reset --no-seed` red on an invalid migration and green on
+the committed tree — this is the migration gate CI already runs. Promoted only
+`C46` and `E15-T1`, each with green PR-head run `46238486580` and green `main`
+run `46238807176` as evidence. PILOT moves to 77.6% / `openP0=5` /
+`criticalNotCI=5`; WORLD-CLASS to 61.4% / openP0=3. No matcher, threshold, cap,
+budget or test was weakened; no other row was promoted.
+
 ## [Unreleased] — 2026-11-28 — Sprint 96 core-loop Stitch tokens
 
 The live quiz engine used the off-palette blue `#4f7cff` for its progress fill,

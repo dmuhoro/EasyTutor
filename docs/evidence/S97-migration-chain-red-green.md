@@ -52,6 +52,17 @@ Finished supabase db reset on branch main.
 exit=0
 ```
 
+## CI proof
+
+- PR head `60cc5fd`: CI `46238486580` fully green on `build`, `RLS matrix` and
+  `Real stack`. The `Real stack` job ran `supabase db reset --no-seed` and
+  `npm run test:e2e:a11y` successfully.
+- Merge on `main` `95be46e`: CI `46238807176` fully green on the same three
+  jobs.
+- `C46` and `E15-T1` were promoted only on those green run URLs. `E2-T4` was
+  not promoted: its Playwright trace upload uses `if: failure()` and was
+  skipped on green runs, so a green run does not exercise it.
+
 ## What this proves
 
 `supabase db reset --no-seed` rejects a broken migration and accepts the
