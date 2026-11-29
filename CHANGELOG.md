@@ -1,3 +1,17 @@
+## [Unreleased] — 2026-11-29 — Sprint 98 critical-row re-probe
+
+Re-probed the five remaining PILOT critical rows with owner authority in hand.
+`organizations_read` remains HTTP 403 and only the production Supabase project
+exists; `gcloud` is absent; no targeted auth-config write exists; no live
+signed-in user or service-role path exists for the app-path AI call; and `D02`
+is hosted proof that CI cannot observe. No row was promoted and no `daniel-D##`
+gate file was fabricated. EAS authentication works; the first preview-build
+attempt failed because `--output` is local-only, and a cloud build is in
+progress. The missing acceptance targets were assessed rather than faked: the
+Socratic helper is orphaned, diagram primitives do not exist, the capacity
+model would expose a real shortfall, and mobile Lighthouse has no preset or
+baseline. No test, threshold, matcher, cap or budget changed.
+
 ## [Unreleased] — 2026-11-29 — Sprint 97 CI-provable register rows
 
 Refused the requested blanket promotion of all 47 non-CI rows: `VERIFIED-IN-CI`
