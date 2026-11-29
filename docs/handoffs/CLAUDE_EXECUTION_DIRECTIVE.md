@@ -1,5 +1,10 @@
 # Directive to hand to Claude — EasyTutor weekend unlock
 
+**Superseded for execution by** `docs/handoffs/EXECUTIVE_PROMPT_S100.md`, which
+carries the corrected SHA/APK truth, the supplied staging ref/URL without a
+token, the final-APK-after-UI ordering, and the new Stitch UI objective. This
+file remains the historical directive that produced the prompt.
+
 Paste this whole file to Claude. It already knows nothing about this repo; give
 it this context and ask it to return **one executive prompt** that OpenCode can
 execute against `/home/daniel-muhoro/workspace/projects/easytutor`.
