@@ -207,7 +207,7 @@ describe('Route smoke — every route mounts inside a real error boundary', () =
     // Exact count, not a floor: a floor lets a dropped route pass as long as
     // "enough" routes remain, which is exactly how a dead route hides. Adding
     // or removing a route is a deliberate act that must update this number.
-    expect(ROUTE_MODULES).toHaveLength(43);
+    expect(ROUTE_MODULES).toHaveLength(44);
     // Every discovered module must correspond to a real file.
     for (const module of ROUTE_MODULES) {
       expect(fs.existsSync(importPath(module))).toBe(true);
@@ -226,6 +226,7 @@ describe('Route smoke — every route mounts inside a real error boundary', () =
       'app/ai-literacy.tsx',
       'app/(auth)/login.tsx',
       'app/(auth)/check-email.tsx',
+      'app/language/drill.tsx',
     ];
     for (const route of critical) {
       expect(ROUTE_MODULES).toContain(`../../${route.replace(/\.tsx$/, '')}`);

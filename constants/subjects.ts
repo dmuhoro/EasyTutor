@@ -38,6 +38,7 @@ export const SUBJECTS: SubjectDef[] = [
   { id: 'uni-business',         name: 'Business & Economics',     level: 'university', icon: '📊', description: 'Degree-level Business & Economics' },
   // Self-Directed
   { id: 'sd-automotive',       name: 'Automotive Engineering', level: 'self_directed', icon: '🚗', description: 'Automotive systems and engineering' },
+  { id: 'sd-german',           name: 'German (Deutsch)',       level: 'self_directed', icon: '🇩🇪', description: 'Self-directed German A1–B1, including automotive workshop vocabulary' },
   { id: 'sd-computer-science', name: 'Computer Science Pro',   level: 'self_directed', icon: '💻', description: 'Self-directed CS from fundamentals to advanced' },
 ];
 

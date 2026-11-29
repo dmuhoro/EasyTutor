@@ -46,7 +46,7 @@ const STAGES: StageStep[] = [
  */
 export function TutorScreen({ className }: TutorScreenProps) {
   const router = useRouter();
-  const params = useLocalSearchParams<{ subject?: string; topic?: string }>();
+  const params = useLocalSearchParams<{ subject?: string; topic?: string; prefill?: string }>();
   const { chatHistory, addMessage } = useStudyStore();
   const { learningMode } = useRoadmapStore();
   const { localeCountry } = useSettingsStore();
@@ -57,6 +57,7 @@ export function TutorScreen({ className }: TutorScreenProps) {
   const topic = params.topic || t('algebra');
 
   const [inputValue, setInputValue] = useState('');
+  const prefill = typeof params.prefill === 'string' ? params.prefill : '';
   const [isSending, setIsSending] = useState(false);
   const [noSources, setNoSources] = useState(false);
   const [limitReached, setLimitReached] = useState(false);
@@ -64,6 +65,13 @@ export function TutorScreen({ className }: TutorScreenProps) {
   // C13: the learner opts into Socratic guidance on this surface; the selected
   // strategy reaches the prompt builder below. Defaults to off (fail closed).
   const [socraticMode, setSocraticMode] = useState(false);
+
+  // A handoff from the German drill is a composer draft, never a retrieved
+  // citation or an answer. The learner can edit or send it through the same
+  // governed tutor path as any other question.
+  useEffect(() => {
+    if (prefill) setInputValue(prefill);
+  }, [prefill]);
 
   useEffect(() => {
     let active = true;

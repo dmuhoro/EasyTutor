@@ -2,7 +2,7 @@
   "expo": {
     "name": "EasyTutor",
     "slug": "easytutor",
-    "version": "1.16.7",
+    "version": "1.17.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",

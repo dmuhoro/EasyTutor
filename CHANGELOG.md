@@ -1,3 +1,113 @@
+## [Unreleased] — 2026-11-29 — integrate v1.17.0 German track into main
+
+Merged `feat/daily-german-learning` (the owner-tagged v1.17.0 line) into `main`
+with the Socratic, state-coverage, mobile-Lighthouse and capacity layers. Both
+sides had drifted from `98d6bac`; resolved the doc/config conflicts from the
+**measured merged suite**, not by choosing either ratchet: 129 files / 690 tests.
+The German subject/pack/drill/explanation and the C13/GT-24/GT-18 gates co-exist
+on one green local path. v1.17.0 remains the tagged baseline; this merged line
+is not tagged or released here. No readiness row promoted, no APK rebuilt.
+
+## [1.17.0] — 2026-11-29 — Daily German learning loop (Sprint 101 L0–L5)
+
+Added a learnable self-directed German track (`sd-german`, portal `knowledge_explorer`) backed by a
+validated `COMMUNITY` A1–B1 workshop pack — not a UI locale and not an official syllabus. The lazy
+`/language/drill` route serves word-bank, article-cloze and context cards; answers run through the
+one existing spaced-repetition engine and a natural-key idempotent retention table, with every cloud
+write queued and drained through `Database.governedWrite`. Home has a German quick action. Speech
+is requested as `de-DE` with an explicit labelled text fallback; offline voice availability is not
+claimed. "Explain in Tutor" passes the learner's own answer as an editable composer prefill, never
+a retrieval citation. An optional explanation uses the governed reliability wrapper, labels the
+rail that actually answered, and fails closed to the pack `grammarNote` on quota, rate-limit,
+offline, empty or thrown results. Native reminders are recorded **BLOCKED (device + owner)** with
+no stub or capability claim.
+
+Every layer has observed red controls and a green full local gate: typecheck 0, lint 0 errors,
+125 files / 672 tests, boundaries 0 violations, i18n 87 screens, no-raw-hex 329 files, QA all
+systems verified, web export, entry gzip 447,244 / 450,000 B, login 676,800 / 733,000 B, e2e 5/5
+against the real local Supabase harness. Local RLS matrix 247/247 with a deliberately unhardened
+control failing 177 checks. No hosted-model live call, device proof, offline voice, CI URL,
+merged-SHA promotion, tag or release was claimed in the local layers. After the owner's exact
+`TAG v1.17.0` instruction, the annotated tag was pushed and verified (tag object
+`96815a1f81825527392f2a912ef42e0afe78074d`, peeled commit
+`3940b4e1fc494d7d98b9bc9da0d81d923c15bb72`) and the GitHub release was created at
+`https://github.com/dmuhoro/EasyTutor/releases/tag/v1.17.0`. CI did not run on this branch push.
+
+## [Unreleased] — 2026-11-29 — Sprint 101 L5 reminders recorded BLOCKED
+
+Native reminders are explicitly recorded as BLOCKED on device and owner proof. No notification
+dependency, toggle, permission prompt, schedule, delivery receipt or capability claim was added;
+the daily loop works without reminders. Unblocking requires a device proof and an approved
+spec/ADR before a separate implementation layer.
+
+## [Unreleased] — 2026-11-29 — Sprint 101 L4 optional German AI explanation
+
+Added an opt-in explanation button that appears only after a checked answer. It calls the governed
+reliability wrapper with a prompt grounded in the pack grammar note and the learner's answer, then
+labels the result by the rail that actually answered (`ai_hosted`, `ai_local`, `ai_cache`). Quota,
+rate-limit, offline, empty and thrown failures return the pack note with an explicit
+`AI unavailable (code)` label; no raw provider detail is shown and core practice never waits on AI.
+Two red controls were observed (fail-open fallback, hidden source label) before the green run.
+Full local gate: typecheck 0, lint 0 errors, 125 files / 672 tests, boundaries 0 violations, i18n
+87 screens, no-raw-hex 329 files, QA all systems verified, web export, entry gzip 447,244 / 450,000
+B, login 676,800 / 733,000 B, e2e 5/5 against the real local Supabase harness. No hosted-model
+live call, device proof, CI URL, tag or release is claimed.
+
+## [Unreleased] — 2026-11-29 — Sprint 101 L3 lazy German drill
+
+Added the lazy `/language/drill` route and real drill screen for word-bank, article-cloze and
+context-MCQ cards from the validated COMMUNITY pack. Home now has a German quick action; due reviews
+come from the one SRS engine and queued cloud writes are labelled, never silently dropped. Speech
+requests use `de-DE` with an explicit text fallback and no offline-voice claim. "Explain in Tutor"
+passes the learner's own answer and pack grammar note as an editable composer prefill, now consumed
+by the real tutor route. Three red controls were observed (removed prefill, wrong voice language,
+removed Home action) before the green run. Full local gate: typecheck 0, lint 0 errors, 124 files /
+666 tests, boundaries 0 violations, i18n 87 screens, no-raw-hex 328 files, QA all systems verified,
+web export, entry gzip 447,154 / 450,000 B, login 676,431 / 733,000 B, e2e 5/5 against the real
+local Supabase harness. No offline voice, hosted AI, device reminder, CI URL, tag or release is
+claimed.
+
+## [Unreleased] — 2026-11-29 — Sprint 101 L2 governed German daily review
+
+Added a local-first daily-review adapter that reuses the shipped spaced-repetition engine and the
+single `learning_retention_profiles` table. Pack lexemes are seeded deterministically, answers
+advance or reset the existing review stages, streaks use the existing `profiles` fields, and all
+cloud writes are queued then drained through `Database.governedWrite`. A forward-only idempotent
+migration adds the natural key needed for stable upserts; no second SRS table, streak table or
+RLS change was introduced. Six flow tests cover seeding, due selection, stage outcomes, streak
+math, governed payload/failure retention and fail-closed inputs. A bypass-red control was
+observed failing before the green run. Local Supabase reset, constraint probe, migration
+idempotency, 247/247 RLS assertions and the unhardened negative control all passed. Full local
+gate green: typecheck 0, lint 0 errors, 123 files / 659 tests, boundaries 0 violations, QA all
+systems verified, web export, entry gzip 446,877 / 450,000 B and login 674,662 / 733,000 B.
+No hosted sync, CI URL, device proof, tag or release is claimed.
+
+## [Unreleased] — 2026-11-29 — Sprint 101 L1 German subject and validated pack
+
+Added `sd-german` as a self-directed subject with five CEFR-mapped topics and a validated
+COMMUNITY language pack on the real browser runtime path. The pack ships 12 deterministic
+word-bank, article-cloze and context-MCQ exercises with stable lexeme IDs and grammar
+notes; no AI call is required to practise. A seven-test gate proves subject derivation,
+pack provenance, deterministic IDs, fail-closed lookups, challenge variety and the
+browser-runtime boundary; an OFFICIAL-provenance red control was observed failing before
+the COMMUNITY green run. Full local gate green: typecheck 0, lint 0 errors, 122 files /
+653 tests, boundaries 0 violations, QA all systems verified, web export, entry gzip
+446,877 / 450,000 B and login route 674,662 / 733,000 B. README's stale "12 KCSE subjects"
+claim was corrected to 14. No CI URL, device proof, tag or release is claimed.
+
+## [Unreleased] — 2026-11-29 — Sprint 101 German daily-learning spec (governance only)
+
+Opened an isolated branch/worktree (`feat/daily-german-learning`) off verified `main`
+`98d6bac` and wrote the spec before any code. Owner scope: German as a learnable subject +
+pack (not a UI locale), a daily loop with reminders in stages, and deterministic pack
+practice with optional AI tutor explanation. ADR-011 records the real insertion points:
+`self_directed` → `knowledge_explorer`, reuse of the shipped spaced-repetition engine and
+Home due-review surface, governed writes only, DRAFT/COMMUNITY content provenance, and
+no second streak or SRS table. External blueprint claims were triaged with file citations
+in `docs/evidence/S101-blueprint-triage.md` and rejected where they were stale or would
+create dead data / false capability. `node_modules` is absent, so no gate was run; no code,
+promotion, APK, tag or release is claimed.
+
 ## [Unreleased] — 2026-11-29 — Sprint 101 W3: capacity model (RED by design)
 
 Added a versioned capacity provenance file and a fail-closed integer CLI. Real

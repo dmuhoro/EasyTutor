@@ -127,6 +127,13 @@ export const TOPICS: TopicDef[] = [
   { id: 'sd-automotive:chassis',          subject_id: 'sd-automotive', title: 'Chassis Dynamics and Suspension', sort_order: 8 },
   { id: 'sd-automotive:tuning',           subject_id: 'sd-automotive', title: 'Performance Tuning Fundamentals', sort_order: 9 },
 
+  // ── Self-Directed — German (sd-german) ──────────────────────────────────
+  { id: 'sd-german:a1-survival',     subject_id: 'sd-german', title: 'A1 — Survival German',               form_level: 'A1', sort_order: 1, subtopics: ['Greetings','Introductions','Numbers','Everyday questions'] },
+  { id: 'sd-german:a1-workshop',     subject_id: 'sd-german', title: 'A1 — In the Workshop',              form_level: 'A1', sort_order: 2, subtopics: ['Tools','Engine parts','Workshop dialogue','Safety phrases'] },
+  { id: 'sd-german:a2-daily-life',   subject_id: 'sd-german', title: 'A2 — Daily Life and Appointments',   form_level: 'A2', sort_order: 3, subtopics: ['Scheduling','Directions','Shopping','Forms'] },
+  { id: 'sd-german:b1-diagnostics',  subject_id: 'sd-german', title: 'B1 — Diagnostics and Customer Service', form_level: 'B1', sort_order: 4, subtopics: ['Fault descriptions','Repair orders','Customer dialogue','Technical explanations'] },
+  { id: 'sd-german:b2-workplace',    subject_id: 'sd-german', title: 'B2 — Workplace Fluency',             form_level: 'B2', sort_order: 5, subtopics: ['Opinions','Reports','Ausbildung vocabulary','Register and politeness'] },
+
   // ── Self-Directed — Computer Science Pro (sd-computer-science) ─────────
   { id: 'sd-cs:intro-programming',        subject_id: 'sd-computer-science', title: 'Introduction to Programming',      sort_order: 1 },
   { id: 'sd-cs:data-structures',          subject_id: 'sd-computer-science', title: 'Data Structures and Algorithms',   sort_order: 2 },
