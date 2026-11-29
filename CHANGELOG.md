@@ -1,3 +1,13 @@
+## [Unreleased] — 2026-11-29 — Sprint 100 final preview APK
+
+Rebuilt the signed Android preview APK from `main` `98d6bac` after the
+check-email screen and coverage ledger merged, replacing the superseded Sprint
+99 artefact. Build `cf7a5ffe-9c6b-4705-bf32-3250f57750e1`, 111,885,479 bytes,
+direct link and SHA-256 in `README.md`. Config-name proof and name-only bundle
+counts recorded; no secret value printed. No device walk, readiness promotion,
+release or tag. Green PR-head runs `46267087977` / `46268420560` and green
+`main` run `46268874832` after a runner-only retry.
+
 ## [Unreleased] — 2026-11-29 — Sprint 100 honest Stitch coverage ledger
 
 Replaced the rejected manifest-parity idea with a machine-readable coverage
