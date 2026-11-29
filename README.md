@@ -31,6 +31,8 @@ EasyTutor is a **multi-portal academic operating system**, not an AI wrapper. On
 
 Every governed read/write resolves a portal through `portalFromMode()` and goes through the database layer — never a magic string and never a direct Supabase call from UI. `src/infrastructure/database/tableGovernance.ts` is the one owner map: reads filter and writes stamp that table's real owner column (`profiles.id`, `user_id` elsewhere) and only tables that actually carry `portal_type` are portal-scoped. An unregistered table is refused rather than read unscoped.
 
+Sign-up requests an email confirmation and opens the **Check Your Email** screen (from the Stitch `check-your-email` reference). The app does not present an unverified sign-up as a signed-in session.
+
 ---
 
 ## Core Capabilities
