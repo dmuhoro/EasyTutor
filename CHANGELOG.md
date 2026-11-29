@@ -1,3 +1,12 @@
+## [Unreleased] — 2026-11-29 — Sprint 100 staging smoke gate
+
+Added the missing `.github/workflows/staging-smoke.yml` and a fail-closed
+`scripts/smoke/cloud.mjs`. The script validates five config names by name only,
+checks staged schema/auth/RLS/web reachability, prints statuses and timings
+only, and never echoes a body, token or key. Observed red controls (missing
+config, injected 404) exit 1; a labelled-fixture green control exits 0. No real
+staging run has been made, no row promoted, no live AI call.
+
 ## [Unreleased] — 2026-11-29 — Sprint 100 Stitch UI + staging smoke (spec)
 
 Wrote the Sprint 100 spec and a corrected, self-contained executive prompt.

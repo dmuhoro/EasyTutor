@@ -1,0 +1,44 @@
+name: Staging smoke
+
+# Fail-closed public-read smoke against the owner-provisioned staging project.
+# Daniel sets the five secrets by name; neither the workflow nor the script
+# prints a value. No Supabase token is used by the agent, and no paid AI rail is
+# called here.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    name: Staging smoke (public reads, statuses only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.13'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Fail closed on missing staging secrets
+        env:
+          STAGING_URL: ${{ secrets.STAGING_URL }}
+          STAGING_SUPABASE_URL: ${{ secrets.STAGING_SUPABASE_URL }}
+          STAGING_SUPABASE_ANON_KEY: ${{ secrets.STAGING_SUPABASE_ANON_KEY }}
+          STAGING_TEST_EMAIL: ${{ secrets.STAGING_TEST_EMAIL }}
+          STAGING_TEST_PASSWORD: ${{ secrets.STAGING_TEST_PASSWORD }}
+        run: node scripts/smoke/cloud.mjs --check-config
+
+      - name: Staging schema, auth and web reachability
+        env:
+          STAGING_URL: ${{ secrets.STAGING_URL }}
+          STAGING_SUPABASE_URL: ${{ secrets.STAGING_SUPABASE_URL }}
+          STAGING_SUPABASE_ANON_KEY: ${{ secrets.STAGING_SUPABASE_ANON_KEY }}
+          STAGING_TEST_EMAIL: ${{ secrets.STAGING_TEST_EMAIL }}
+          STAGING_TEST_PASSWORD: ${{ secrets.STAGING_TEST_PASSWORD }}
+        run: node scripts/smoke/cloud.mjs
