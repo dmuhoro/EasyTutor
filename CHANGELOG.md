@@ -1,3 +1,10 @@
+## [Unreleased] — 2026-11-29 — Sprint 101 L5 reminders recorded BLOCKED
+
+Native reminders are explicitly recorded as BLOCKED on device and owner proof. No notification
+dependency, toggle, permission prompt, schedule, delivery receipt or capability claim was added;
+the daily loop works without reminders. Unblocking requires a device proof and an approved
+spec/ADR before a separate implementation layer.
+
 ## [Unreleased] — 2026-11-29 — Sprint 101 L4 optional German AI explanation
 
 Added an opt-in explanation button that appears only after a checked answer. It calls the governed
