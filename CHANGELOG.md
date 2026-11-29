@@ -1,3 +1,14 @@
+## [Unreleased] — 2026-11-29 — Sprint 99 unlock layers (spec + handoff)
+
+Defined the four layers to unlock the pilot: owner unblocks, agent
+implementation, APK + web download, release. Wrote a self-contained directive
+for Claude that produces an executive prompt for those layers while carrying
+the fail-closed, no-fabrication, no-secret and green-CI rules. Hardened
+`.easignore` to exclude native build outputs (the probable cause of the previous
+417 MB archive) and removed the unsafe re-include of `.env.local`. Re-probed the
+critical blockers: no org permission, no `gcloud`, no live user, no attached
+device. No row promoted, no APK claimed yet, no tag.
+
 ## [Unreleased] — 2026-11-29 — Sprint 98 critical-row re-probe
 
 Re-probed the five remaining PILOT critical rows with owner authority in hand.
