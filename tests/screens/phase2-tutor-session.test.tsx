@@ -32,11 +32,12 @@ const markers = vi.hoisted(() => ({
   back: vi.fn(),
   push: vi.fn(),
   network: { connected: true },
+  params: {} as Record<string, string>,
 }));
 
 vi.mock('expo-router', () => ({
   useRouter: () => ({ push: markers.push, replace: vi.fn(), back: markers.back, setParams: vi.fn() }),
-  useLocalSearchParams: () => ({ subject: 'hs-math', topic: 'linear-equations' }),
+  useLocalSearchParams: () => ({ subject: 'hs-math', topic: 'linear-equations', ...markers.params }),
   usePathname: () => '/tutor/session',
 }));
 
@@ -111,6 +112,7 @@ describe('Wired /tutor/session route — governed cited answers', () => {
     markers.retrieve.mockReset();
     markers.askTutor.mockReset();
     markers.network.connected = true;
+    markers.params = {};
     act(() => { useStudyStore.setState({ chatHistory: {}, pendingAIRequests: [] }); });
   });
 
@@ -174,6 +176,16 @@ describe('Wired /tutor/session route — governed cited answers', () => {
     expect(back).toBeDefined();
     act(() => back.props.onPress());
     expect(markers.back).toHaveBeenCalledTimes(1);
+  });
+
+  it('opens a German drill handoff as an editable composer draft', async () => {
+    const prefill = 'Explain: Guten Tag. Your answer: Guten Tag. Grammar: fixed greeting.';
+    markers.params = { prefill };
+    await mountRoute();
+
+    const input = findInput(tree!.root);
+    expect(input.props.value).toBe(prefill);
+    expect(input.props.editable).toBe(true);
   });
 
   it('tells the truth when offline: no queued-delivery claim and sending disabled', async () => {

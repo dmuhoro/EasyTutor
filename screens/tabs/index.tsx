@@ -260,6 +260,7 @@ export default function HomeTab() {
     { label: t('importNotes'), icon: 'reader-outline', onPress: () => router.push('/(tabs)/library') },
     { label: t('askTutor'), icon: 'chatbubble-ellipses-outline', onPress: () => router.push('/tutor/session') },
     { label: t('practice'), icon: 'flash-outline', onPress: () => router.push('/(tabs)/quiz') },
+    { label: t('germanDrill'), icon: 'language-outline', onPress: () => router.push('/language/drill') },
   ];
 
   return (

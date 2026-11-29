@@ -39,7 +39,7 @@ Sign-up requests an email confirmation and opens the **Check Your Email** screen
 
 ### Multi-Portal Curriculum
 
-Three portal-mapped surfaces with distinct prompts, depth, and branding. High School is pre-seeded with 12 KCSE subjects; University covers degree programmes; Polymath accepts arbitrary free-form topics. Bundled curriculum packs carry a validated `source_status`: DRAFT/COMMUNITY packs are labelled on the subject topics screen and in the tutor prompt, and no pack is presented as official unless its own status says so.
+Three portal-mapped surfaces with distinct prompts, depth, and branding. High School is pre-seeded with 14 KCSE subjects; University covers degree programmes; Polymath accepts arbitrary free-form topics. A self-directed German track (`sd-german`) ships a validated `COMMUNITY` pack with A1–B1 workshop exercises and a deterministic review ID set; it is a learnable subject, not a UI locale. The lazy `/language/drill` route (Home → German) serves word-bank, article-cloze and context cards from that pack, schedules reviews through the existing spaced-repetition engine, labels queued sync explicitly, requests `de-DE` speech with a text fallback, and hands the learner's own answer to the tutor as an editable composer draft. An optional AI explanation goes through the governed reliability wrapper and is labelled by the rail that actually answered; on quota, rate-limit or offline refusals it shows the pack grammar note instead. Native reminders remain blocked until a device and owner proof exist. Bundled curriculum and language packs carry a validated `source_status`: DRAFT/COMMUNITY packs are labelled on the subject topics screen and in the tutor prompt, and no pack is presented as official unless its own status says so.
 
 ### Real RAG (Documents → Grounded Answers)
 
@@ -199,11 +199,11 @@ All must be green before a push:
 ```bash
 npm run typecheck   # tsc --noEmit, 0 errors
 npm run lint        # eslint, 0 errors
-npm test            # vitest, 125 files / 664 tests (real-screen route smoke, one-home tab-nav, quiz reliability, Mathematics evidence gates, M1 routing/retrieval/citation proofs, answer-source + excerpt-on-tap, wired practice/tutor route truth, locale coverage, desktop shell + orientation, idle-startup scheduling, C13 Socratic wiring, C37 state handlers, Lighthouse and capacity controls)
+npm test            # vitest, 129 files / 690 tests (real-screen route smoke, one-home tab-nav, quiz reliability, Mathematics evidence gates, M1 routing/retrieval/citation proofs, answer-source + excerpt-on-tap, wired practice/tutor route truth, German pack/review/explanation/drill path, locale coverage, desktop shell + orientation, idle-startup scheduling, C13 Socratic wiring, C37 state handlers, Lighthouse and capacity controls)
 npm run test:auth-flow  # live local Supabase Auth + Mailpit proof (needs local Supabase running)
 npm run e2e:smoke       # no-backend 390px route/PWA smoke (9 tests; also runs in CI)
-npm run e2e:full        # real 390px app + local Supabase (4 tests; needs local stack)
-npm run test:e2e:a11y   # authenticated axe audit on the real learner path (same 4-test walkthrough; fails on serious/critical violations)
+npm run e2e:full        # real 390px app + local Supabase (5 tests; needs local stack)
+npm run test:e2e:a11y   # authenticated axe audit on the real learner path (same 5-test walkthrough; fails on serious/critical violations)
                         # PARTIAL — see docs/evidence/wave1-5-demo.md §5 for uncovered steps
 npm run check:no-raw-hex # fail on raw hex outside token declarations (C36/GT-19/E14-T2)
 npm run lint:cycles # dependency-cruiser, 0 cycles
@@ -220,6 +220,18 @@ npm run guard:secrets      # source secret + public-env allowlist guards
 npm run audit:full         # aggregated audit; exits non-zero on any failed verification
 node scripts/qa/qa_runner.js
 ```
+
+The wired daily German path has named proof commands:
+
+```bash
+npm test -- tests/flows/germanDailyReview.flow.test.ts tests/flows/germanExplanation.flow.test.ts tests/screens/language-drill.test.tsx
+node scripts/qa/qa_runner.js
+```
+
+These exercise the pack, the governed review adapter, the lazy drill screen and the opt-in
+explanation's fail-closed source labels. Native reminders are deliberately absent: they are
+blocked on device and owner proof, with the handover recorded in
+`docs/evidence/S101-L5-reminders-blocked.md`.
 
 After `npm run build`, CI also runs `npm run guard:dist`, which scans the exported bundle for
 credential material. The locale coverage gate walks both `app/` and `screens/`; a key missing
