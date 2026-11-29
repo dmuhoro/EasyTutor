@@ -14,10 +14,15 @@
 | `D06` | APK search under this repo | no `.apk` or `.aab` | blocked |
 | APK build | `eas whoami` | exit 0 (authenticated) | build feasible |
 | APK build #1 | `eas build -p android --profile preview --output ...` | `eas_exit=1`: `--output is allowed only for local builds` | failed |
-| APK build #2 | cloud preview build without `--output` | in progress; outcome appended when the job reports | pending |
+| APK build #2 | cloud preview build without `--output` | client timed out after 1,800 s (SIGTERM) while uploading a 417 MB archive; no local APK | failed |
+| EAS build list | `eas build:list --limit 3 --json` | newest finished build is from 2026-09-15, not this tree; no current artefact | stale |
 
 No key, token, credential, billing field, secret fingerprint or learner datum
-was printed or written. Project names, permission names and exit codes only.
+was printed or written. Project names, permission names, build statuses and exit
+codes only. The 417 MB archive was uploaded from this checkout but the client
+was killed before EAS accepted the build; no current APK exists. An `.easignore`
+would shrink the archive, but that is build optimisation, not proof, and no
+device walk was performed.
 
 ## Why the five critical rows were not cleared
 

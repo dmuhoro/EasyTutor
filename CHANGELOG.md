@@ -6,8 +6,9 @@ exists; `gcloud` is absent; no targeted auth-config write exists; no live
 signed-in user or service-role path exists for the app-path AI call; and `D02`
 is hosted proof that CI cannot observe. No row was promoted and no `daniel-D##`
 gate file was fabricated. EAS authentication works; the first preview-build
-attempt failed because `--output` is local-only, and a cloud build is in
-progress. The missing acceptance targets were assessed rather than faked: the
+attempt failed because `--output` is local-only, and the cloud retry was killed
+after a 1,800 s client timeout while uploading a 417 MB archive. The newest
+finished EAS build is from 2026-09-15, so no current APK or device proof exists. The missing acceptance targets were assessed rather than faked: the
 Socratic helper is orphaned, diagram primitives do not exist, the capacity
 model would expose a real shortfall, and mobile Lighthouse has no preset or
 baseline. No test, threshold, matcher, cap or budget changed.
