@@ -195,11 +195,11 @@ All must be green before a push:
 ```bash
 npm run typecheck   # tsc --noEmit, 0 errors
 npm run lint        # eslint, 0 errors
-npm test            # vitest, 120 files / 639 tests (real-screen route smoke, one-home tab-nav, quiz reliability, Mathematics evidence gates, M1 routing/retrieval/citation proofs, answer-source + excerpt-on-tap, wired practice/tutor route truth, locale coverage, desktop shell + orientation, idle-startup scheduling)
+npm test            # vitest, 125 files / 672 tests (real-screen route smoke, one-home tab-nav, quiz reliability, Mathematics evidence gates, M1 routing/retrieval/citation proofs, answer-source + excerpt-on-tap, wired practice/tutor route truth, German pack/review/explanation/drill path, locale coverage, desktop shell + orientation, idle-startup scheduling)
 npm run test:auth-flow  # live local Supabase Auth + Mailpit proof (needs local Supabase running)
 npm run e2e:smoke       # no-backend 390px route/PWA smoke (9 tests; also runs in CI)
-npm run e2e:full        # real 390px app + local Supabase (4 tests; needs local stack)
-npm run test:e2e:a11y   # authenticated axe audit on the real learner path (same 4-test walkthrough; fails on serious/critical violations)
+npm run e2e:full        # real 390px app + local Supabase (5 tests; needs local stack)
+npm run test:e2e:a11y   # authenticated axe audit on the real learner path (same 5-test walkthrough; fails on serious/critical violations)
                         # PARTIAL — see docs/evidence/wave1-5-demo.md §5 for uncovered steps
 npm run check:no-raw-hex # fail on raw hex outside token declarations (C36/GT-19/E14-T2)
 npm run lint:cycles # dependency-cruiser, 0 cycles
@@ -214,6 +214,18 @@ npm run guard:secrets      # source secret + public-env allowlist guards
 npm run audit:full         # aggregated audit; exits non-zero on any failed verification
 node scripts/qa/qa_runner.js
 ```
+
+The wired daily German path has named proof commands:
+
+```bash
+npm test -- tests/flows/germanDailyReview.flow.test.ts tests/flows/germanExplanation.flow.test.ts tests/screens/language-drill.test.tsx
+node scripts/qa/qa_runner.js
+```
+
+These exercise the pack, the governed review adapter, the lazy drill screen and the opt-in
+explanation's fail-closed source labels. Native reminders are deliberately absent: they are
+blocked on device and owner proof, with the handover recorded in
+`docs/evidence/S101-L5-reminders-blocked.md`.
 
 After `npm run build`, CI also runs `npm run guard:dist`, which scans the exported bundle for
 credential material. The locale coverage gate walks both `app/` and `screens/`; a key missing

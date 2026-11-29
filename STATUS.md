@@ -11,7 +11,7 @@ Claims are verified against the code and gates this session, not trusted from hi
 > **Readiness:** computed completeness, milestone scores and the next unblocked rows live in
 > [`docs/READINESS.md`](docs/READINESS.md), generated from `docs/readiness/register.json`. Percentages are deliberately not duplicated here.
 
-**Version:** 1.16.7 · **Expo SDK:** 57 · **React Native:** 0.86.3 · **React:** 19.2.3 ·
+**Version:** 1.17.0 · **Expo SDK:** 57 · **React Native:** 0.86.3 · **React:** 19.2.3 ·
 **TypeScript:** 6.0.3 · **Last verified:** 2026-11-27 (full gate, 118 files / 622 tests, login 675,543 / 733,000 B; Sprint 85 C30/GT-15/E13-T1/E13-T2 `VERIFIED-IN-CI` on runs `45893123264` / `45894081399`, tag `v1.16.7` pushed and verified (annotated `22ffd0c69fb512da074a890213d905726a65b5fd`, peeled `85bb4b7389babe8504ef462564f7bd4437d38616`, docs merge main run `45895802210` success); Sprint 84 C36/GT-19/E14-T1/E14-T2 `VERIFIED-IN-CI` on runs `45881056821` / `45882269703`, tag `v1.16.6` pushed and verified; Sprint 83 C31/GT-16 `VERIFIED-IN-CI` on runs `45875822495` / `45876273379`, tag `v1.16.5` pushed and verified; Sprint 82 GT-06/E11-T1/E11-T2 `VERIFIED-IN-CI` on runs `45869512081` / `45870030054`, tag `v1.16.4` pushed and verified; Sprint 81 C22/E10-T2 `VERIFIED-IN-CI` on runs `45852268904` / `45852837904`, tag `v1.16.3` pushed and verified; earlier C03/C04 `VERIFIED-IN-CI` on pushed green run `45780554213` with red/green proof in `docs/evidence/C03-C04-real-screen.md` and `docs/evidence/sprint78-ci-proof.md`; E11 adapter spike locally green but rejected by three failed real-stack CI attempts on run `45775046681`, reverted with evidence in `docs/evidence/sprint77-e11-ci-rejected.md`; curriculum source-status real-screen proof in `docs/evidence/sprint76-curriculum-status-badge.md`; earlier E11 rejections in `docs/evidence/sprint59-mastery-unification-rejected.md` and `docs/evidence/sprint62-mastery-headroom-rejected.md` remain historical); earlier 2026-11-25 full gate run, due-review + actionable recommendation real-screen proofs in `docs/evidence/sprint60-spaced-repetition-surface.md` and `docs/evidence/sprint63-recommendation-surface.md`; earlier 2026-11-24 full gate run, secret-boundary verification
 and attached Android device in `docs/evidence/2026-11-24-verification-and-secret-boundaries.md`;
 release `v1.16.0`; Sprint 33 gate proof in `docs/evidence/2026-11-23-lighthouse-80.md`; Vercel
@@ -51,12 +51,17 @@ Sprint 94 runs `46168011369` / `46168398065`, Sprint 93 runs
 and Sprint 91 runs `46160249574` / `46160621570` remain green on their exact
 SHAs. Local gate: typecheck 0,
 lint 0 errors, **121 files / 646 tests**, boundaries 0 violations, QA all systems
-verified, web export OK, perf budget and login route PASS. Promotion proof remains
+verified, web export OK, perf budget and login route PASS. **Sprint 101 local gate at
+`facf22c`:** typecheck 0, lint 0 errors, 125 files / 672 tests, boundaries 0 violations,
+QA all systems verified, web export, entry gzip 447,244 / 450,000 B, login 676,800 / 733,000 B,
+e2e 5/5 against the real local Supabase harness. Promotion proof remains
 green `main` run `46129002216` and green dispatched `flake-proof` run
 `46129273576`, both pinned to the earlier `main` SHA `5d643f0`. Nine Sprint 86
 rows promoted plus `D07` at `VERIFIED-LOCAL`; generated PILOT 77.6% /
-`openP0=5` / `criticalNotCI=5` / `READY=NO`. No `v1.17.0` tag exists; the
-owner's exact `TAG v1.17.0` instruction is still required.
+`openP0=5` / `criticalNotCI=5` / `READY=NO`. The owner's exact `TAG v1.17.0`
+instruction has been received; the release commit is prepared at version 1.17.0 and the
+tag/release are created from it after this gate. No CI URL or merged-SHA promotion is
+claimed for this branch.
 
 > **Stale-reference note (Sprint 101, 2026-11-29):** `git rev-parse` now reports both
 > local `main` and `origin/main` at `98d6bac`; the `7e2838d` figure above predates three
@@ -66,6 +71,7 @@ owner's exact `TAG v1.17.0` instruction is still required.
 
 | Area | State | Evidence |
 |---|---|---|
+| Sprint 101 L6 — docs and release | **PREPARED** — version bumped to 1.17.0 in `package.json`, `package-lock.json` and `app.json`; README quality gates and named German proof commands updated; CHANGELOG `[1.17.0]` entry and STATUS current gate recorded. Inherits the L4 full local gate; no CI URL or merged-SHA promotion claimed for this branch. | `docs/evidence/S101-L6-release.md` |
 | Sprint 101 L5 — native reminders | **BLOCKED (device + owner)** — no notification package, toggle, permission prompt, schedule or delivery receipt in shipped source; no stub or capability claim added. Owner must supply a device proof and approve reminder copy/cadence/opt-out in a new spec before a separate implementation layer. | `docs/evidence/S101-L5-reminders-blocked.md` |
 | Sprint 101 L4 — optional German AI explanation | **LOCAL-GREEN** — opt-in button appears only after a check; one `executeWithReliability` call with grounded prompt and pack-note fallback; every refusal returns `grammarNote` with an explicit source/code, no raw provider detail; successful answers labelled by the actual rail. Two red controls observed (fail-open fallback, hidden source label). Fresh local gate: typecheck 0, lint 0 errors, 125 files / 672 tests, boundaries 0 violations, i18n 87 screens, no-raw-hex 329 files, QA all systems verified, web export, entry gzip 447,244 / 450,000 B, login 676,800 / 733,000 B, e2e 5/5. Hosted-model live call remains owner/setup-blocked; no CI URL or release claimed. | `docs/evidence/S101-L4-optional-german-ai-explanation.md` |
 | Sprint 101 L3 — lazy German drill | **LOCAL-GREEN** — lazy `/language/drill` route and real screen for all three pack exercise types; Home quick action; due reviews from the one SRS engine; explicit queued-sync state; `de-DE` speech request with labelled text fallback; tutor handoff consumed as an editable composer draft, not a citation. Three red controls observed (prefill removed, wrong voice language, Home action removed). Fresh local gate: typecheck 0, lint 0 errors, 124 files / 666 tests, boundaries 0 violations, i18n 87 screens, no-raw-hex 328 files, QA all systems verified, web export, entry gzip 447,154 / 450,000 B, login 676,431 / 733,000 B, e2e 5/5 against real local Supabase. No offline voice, hosted AI, device proof, CI URL or release claimed; reminders remain blocked. | `docs/evidence/S101-L3-lazy-german-drill.md` |

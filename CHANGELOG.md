@@ -1,3 +1,24 @@
+## [1.17.0] — 2026-11-29 — Daily German learning loop (Sprint 101 L0–L5)
+
+Added a learnable self-directed German track (`sd-german`, portal `knowledge_explorer`) backed by a
+validated `COMMUNITY` A1–B1 workshop pack — not a UI locale and not an official syllabus. The lazy
+`/language/drill` route serves word-bank, article-cloze and context cards; answers run through the
+one existing spaced-repetition engine and a natural-key idempotent retention table, with every cloud
+write queued and drained through `Database.governedWrite`. Home has a German quick action. Speech
+is requested as `de-DE` with an explicit labelled text fallback; offline voice availability is not
+claimed. "Explain in Tutor" passes the learner's own answer as an editable composer prefill, never
+a retrieval citation. An optional explanation uses the governed reliability wrapper, labels the
+rail that actually answered, and fails closed to the pack `grammarNote` on quota, rate-limit,
+offline, empty or thrown results. Native reminders are recorded **BLOCKED (device + owner)** with
+no stub or capability claim.
+
+Every layer has observed red controls and a green full local gate: typecheck 0, lint 0 errors,
+125 files / 672 tests, boundaries 0 violations, i18n 87 screens, no-raw-hex 329 files, QA all
+systems verified, web export, entry gzip 447,244 / 450,000 B, login 676,800 / 733,000 B, e2e 5/5
+against the real local Supabase harness. Local RLS matrix 247/247 with a deliberately unhardened
+control failing 177 checks. No hosted-model live call, device proof, offline voice, CI URL,
+merged-SHA promotion, tag or release was claimed in the local layers.
+
 ## [Unreleased] — 2026-11-29 — Sprint 101 L5 reminders recorded BLOCKED
 
 Native reminders are explicitly recorded as BLOCKED on device and owner proof. No notification
