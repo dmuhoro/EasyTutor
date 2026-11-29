@@ -1,3 +1,18 @@
+## [Unreleased] — 2026-11-29 — Sprint 101 L2 governed German daily review
+
+Added a local-first daily-review adapter that reuses the shipped spaced-repetition engine and the
+single `learning_retention_profiles` table. Pack lexemes are seeded deterministically, answers
+advance or reset the existing review stages, streaks use the existing `profiles` fields, and all
+cloud writes are queued then drained through `Database.governedWrite`. A forward-only idempotent
+migration adds the natural key needed for stable upserts; no second SRS table, streak table or
+RLS change was introduced. Six flow tests cover seeding, due selection, stage outcomes, streak
+math, governed payload/failure retention and fail-closed inputs. A bypass-red control was
+observed failing before the green run. Local Supabase reset, constraint probe, migration
+idempotency, 247/247 RLS assertions and the unhardened negative control all passed. Full local
+gate green: typecheck 0, lint 0 errors, 123 files / 659 tests, boundaries 0 violations, QA all
+systems verified, web export, entry gzip 446,877 / 450,000 B and login 674,662 / 733,000 B.
+No hosted sync, CI URL, device proof, tag or release is claimed.
+
 ## [Unreleased] — 2026-11-29 — Sprint 101 L1 German subject and validated pack
 
 Added `sd-german` as a self-directed subject with five CEFR-mapped topics and a validated

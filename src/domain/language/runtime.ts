@@ -30,6 +30,20 @@ export const getChallengesForUnit = (unitId: string): readonly Challenge[] =>
 export const getChallengeById = (id: string): Challenge | undefined =>
   PACK.units.flatMap((unit) => unit.challenges).find((challenge) => challenge.id === id);
 
+/** Unit id for a challenge. Unknown id fails closed with undefined. */
+export const getUnitIdForChallenge = (id: string): string | undefined =>
+  PACK.units.find((unit) => unit.challenges.some((challenge) => challenge.id === id))?.unitId;
+
+/** Pack-backed unit id for a lexeme. Unknown lexeme fails closed with undefined. */
+export const getUnitIdForLexeme = (lexemeId: string): string | undefined =>
+  PACK.units.find((unit) => unit.challenges.some((challenge) => challenge.lexemeId === lexemeId))?.unitId;
+
+/** Pack-backed challenge id for a lexeme. Unknown lexeme fails closed with undefined. */
+export const getChallengeIdForLexeme = (lexemeId: string): string | undefined =>
+  PACK.units
+    .flatMap((unit) => unit.challenges)
+    .find((challenge) => challenge.lexemeId === lexemeId)?.id;
+
 /** All lexeme ids in deterministic pack order, for the daily review adapter. */
 export const getAllLexemeIds = (): readonly string[] =>
   PACK.units.flatMap((unit) => unit.challenges.map((challenge) => challenge.lexemeId));
