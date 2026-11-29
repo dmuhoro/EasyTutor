@@ -11,8 +11,8 @@ Claims are verified against the code and gates this session, not trusted from hi
 > **Readiness:** computed completeness, milestone scores and the next unblocked rows live in
 > [`docs/READINESS.md`](docs/READINESS.md), generated from `docs/readiness/register.json`. Percentages are deliberately not duplicated here.
 
-**Version:** 1.18.0 · **Expo SDK:** 57 · **React Native:** 0.86.3 · **React:** 19.2.3 ·
-**TypeScript:** 6.0.3 · **Last verified:** 2026-11-27 (full gate, 118 files / 622 tests, login 675,543 / 733,000 B; Sprint 85 C30/GT-15/E13-T1/E13-T2 `VERIFIED-IN-CI` on runs `45893123264` / `45894081399`, tag `v1.16.7` pushed and verified (annotated `22ffd0c69fb512da074a890213d905726a65b5fd`, peeled `85bb4b7389babe8504ef462564f7bd4437d38616`, docs merge main run `45895802210` success); Sprint 84 C36/GT-19/E14-T1/E14-T2 `VERIFIED-IN-CI` on runs `45881056821` / `45882269703`, tag `v1.16.6` pushed and verified; Sprint 83 C31/GT-16 `VERIFIED-IN-CI` on runs `45875822495` / `45876273379`, tag `v1.16.5` pushed and verified; Sprint 82 GT-06/E11-T1/E11-T2 `VERIFIED-IN-CI` on runs `45869512081` / `45870030054`, tag `v1.16.4` pushed and verified; Sprint 81 C22/E10-T2 `VERIFIED-IN-CI` on runs `45852268904` / `45852837904`, tag `v1.16.3` pushed and verified; earlier C03/C04 `VERIFIED-IN-CI` on pushed green run `45780554213` with red/green proof in `docs/evidence/C03-C04-real-screen.md` and `docs/evidence/sprint78-ci-proof.md`; E11 adapter spike locally green but rejected by three failed real-stack CI attempts on run `45775046681`, reverted with evidence in `docs/evidence/sprint77-e11-ci-rejected.md`; curriculum source-status real-screen proof in `docs/evidence/sprint76-curriculum-status-badge.md`; earlier E11 rejections in `docs/evidence/sprint59-mastery-unification-rejected.md` and `docs/evidence/sprint62-mastery-headroom-rejected.md` remain historical); earlier 2026-11-25 full gate run, due-review + actionable recommendation real-screen proofs in `docs/evidence/sprint60-spaced-repetition-surface.md` and `docs/evidence/sprint63-recommendation-surface.md`; earlier 2026-11-24 full gate run, secret-boundary verification
+**Version:** 1.18.0 source (`v1.17.0` remains the published tag) · **Expo SDK:** 57 · **React Native:** 0.86.3 · **React:** 19.2.3 ·
+**TypeScript:** 6.0.3 · **Last verified:** 2026-11-29 (green `main` CI runs `46292889285` / `46294311104`, hosted migration constraint, production Vercel READY; historical full gate, 118 files / 622 tests, login 675,543 / 733,000 B; Sprint 85 C30/GT-15/E13-T1/E13-T2 `VERIFIED-IN-CI` on runs `45893123264` / `45894081399`, tag `v1.16.7` pushed and verified (annotated `22ffd0c69fb512da074a890213d905726a65b5fd`, peeled `85bb4b7389babe8504ef462564f7bd4437d38616`, docs merge main run `45895802210` success); Sprint 84 C36/GT-19/E14-T1/E14-T2 `VERIFIED-IN-CI` on runs `45881056821` / `45882269703`, tag `v1.16.6` pushed and verified; Sprint 83 C31/GT-16 `VERIFIED-IN-CI` on runs `45875822495` / `45876273379`, tag `v1.16.5` pushed and verified; Sprint 82 GT-06/E11-T1/E11-T2 `VERIFIED-IN-CI` on runs `45869512081` / `45870030054`, tag `v1.16.4` pushed and verified; Sprint 81 C22/E10-T2 `VERIFIED-IN-CI` on runs `45852268904` / `45852837904`, tag `v1.16.3` pushed and verified; earlier C03/C04 `VERIFIED-IN-CI` on pushed green run `45780554213` with red/green proof in `docs/evidence/C03-C04-real-screen.md` and `docs/evidence/sprint78-ci-proof.md`; E11 adapter spike locally green but rejected by three failed real-stack CI attempts on run `45775046681`, reverted with evidence in `docs/evidence/sprint77-e11-ci-rejected.md`; curriculum source-status real-screen proof in `docs/evidence/sprint76-curriculum-status-badge.md`; earlier E11 rejections in `docs/evidence/sprint59-mastery-unification-rejected.md` and `docs/evidence/sprint62-mastery-headroom-rejected.md` remain historical); earlier 2026-11-25 full gate run, due-review + actionable recommendation real-screen proofs in `docs/evidence/sprint60-spaced-repetition-surface.md` and `docs/evidence/sprint63-recommendation-surface.md`; earlier 2026-11-24 full gate run, secret-boundary verification
 and attached Android device in `docs/evidence/2026-11-24-verification-and-secret-boundaries.md`;
 release `v1.16.0`; Sprint 33 gate proof in `docs/evidence/2026-11-23-lighthouse-80.md`; Vercel
 access and production browser Lighthouse attempt in
@@ -56,27 +56,36 @@ integrating v1.17.0:** typecheck 0, lint 0 errors, 129 files / 690 tests, bounda
 0 violations, i18n, no-raw-hex, governance, imports, AI boundary, QA all systems
 verified, web export, perf budgets. Branch-local gates were 125 files / 664 tests
 (S101 W1–W3) and 125 files / 672 tests (German L0–L6); neither was used as the
-merged ratchet. Promotion proof remains
-green `main` run `46129002216` and green dispatched `flake-proof` run
+merged ratchet. **Observed promotion proof:** green `main` run
+`46292889285` on `485bd79` (German integration) and green `main` run
+`46294311104` on `71b388f` (1.18.0 source prep), both with `build`, `RLS matrix`
+and `Real stack` successful. Production Vercel deployments
+`dpl_5dPmRBZnhTEfAXfuhKqPsH8Niq5y` (`485bd79`) and
+`dpl_7L3nxSvJTSUv7YRLeUchHw97y3YK` (`71b388f`) are `READY` and aliased to
+`easytutor-ten.vercel.app`; HTTP `200` observed on `/` and `/login`. Hosted
+migration `20261129` is present and the real constraint
+`uq_learning_retention_natural_key` exists with RLS enabled. Older promotion proof
+remains green `main` run `46129002216` and green dispatched `flake-proof` run
 `46129273576`, both pinned to the earlier `main` SHA `5d643f0`. Nine Sprint 86
 rows promoted plus `D07` at `VERIFIED-LOCAL`; generated PILOT 77.6% /
 `openP0=5` / `criticalNotCI=5` / `READY=NO`. The owner's exact `TAG v1.17.0`
 instruction was executed: release commit `3940b4e1fc494d7d98b9bc9da0d81d923c15bb72`,
 annotated tag object `96815a1f81825527392f2a912ef42e0afe78074d` peeled to that same commit,
 and release `https://github.com/dmuhoro/EasyTutor/releases/tag/v1.17.0` verified on the
-remote. CI did not trigger on this branch push (workflow runs on `main` pushes and PRs only);
-no CI URL or merged-SHA promotion is claimed for this branch.
+remote. The published tag is not moved; no `v1.18.0` tag/release is asserted here.
 
-> **Stale-reference note (Sprint 101, 2026-11-29):** `git rev-parse` now reports both
-> local `main` and `origin/main` at `98d6bac`; the `7e2838d` figure above predates three
-> merged Sprint 100 commits (coverage ledger, check-email screen, staging smoke gate).
-> The historical run numbers above remain pinned to their exact older SHAs and are not
-> claims about `98d6bac`.
+> **Historical-reference note (Sprint 101, 2026-11-29):** the `98d6bac` and `7e2838d`
+> figures above predates later Sprint 100/101 merges; current observed `main` is
+> `71b388fdf84b5d28e416fcc6f65ac08f703ea507`. Historical run numbers remain pinned to
+> their exact older SHAs and are not claims about current `main`.
 
 | Area | State | Evidence |
 |---|---|---|
 | Sprint 101 release preparation — 1.18.0 | **PREPARED, NOT TAGGED OR RELEASED** — version bumped in `package.json`, `package-lock.json` and `app.json` after the merged v1.17.0 line gained the Socratic toggle. `v1.17.0` stays the tagged baseline on `3940b4e`; this source version is 1.18.0 and no tag, release or APK is claimed yet. | `docs/evidence/S101-release-prep-v1.18.0.md` |
-| Sprint 101 integration — v1.17.0 into main | **MERGED, LOCAL GATE GREEN; NO ROW PROMOTED** — resolved five doc/config conflicts from the measured merged suite (129 files / 690 tests). German track and S101 W1–W3 gates co-exist. v1.17.0 stays the tagged baseline; this merged line is untagged and unreleased. No APK rebuilt, no device/hosted proof. | `CHANGELOG.md` |
+| Sprint 101 integration — v1.17.0 into main | **MERGED, CI GREEN; NO ROW PROMOTED** — resolved five doc/config conflicts from the measured merged suite (129 files / 690 tests). German track and S101 W1–W3 gates co-exist. Green `main` run `46292889285` on `485bd79`; v1.17.0 stays the tagged baseline. No APK rebuilt, no device/hosted AI proof. | `docs/evidence/S101-promotion-ci-deployment.md`, `CHANGELOG.md` |
+| Sprint 101 hosted migration verification | **VERIFIED ON PRODUCTION SCHEMA** — migration history includes `20261129`; a read-only hosted query observed `uq_learning_retention_natural_key` = `UNIQUE (user_id, subject_id, topic_id, subtopic_id, level)` with RLS enabled. No write, token, credential or learner datum used. No authenticated governed-write smoke was run. | `docs/evidence/S101-hosted-supabase-migration.md` |
+| Sprint 101 production deployment | **OBSERVED READY** — `dpl_5dPmRBZnhTEfAXfuhKqPsH8Niq5y` (`485bd79`) and `dpl_7L3nxSvJTSUv7YRLeUchHw97y3YK` (`71b388f`) are production `READY`, aliased to `easytutor-ten.vercel.app`; HTTP `200` on `/` and `/login`. No browser Lighthouse/device proof. | `docs/evidence/S101-promotion-ci-deployment.md` |
+| Sprint 101 owner-gated expansion triage | **NOT EXECUTED BY DESIGN** — no 100-card generation, DW/Goethe import, KINAP registration, hosted AI live call or reminder toggle was shipped. Each needs provenance, licence, human review, device or live-rail proof before a new spec-driven layer can exist. | `docs/evidence/S101-owner-task-triage.md` |
 
 | Sprint 101 W3 capacity model | **FAIL-CLOSED GATE RED; NO ROW PROMOTED** — `scripts/ops/capacity_model.mjs` reads versioned provenance (200 calls/user/day + 1000 tokens from `DEC-05.md`, 200,000 tokens/day from `daniel-D07.md`) and refuses to pass while D16 is unsigned. Real `--learners 100` run exits 1: demand 20,000,000/day, shortfall 19,800,000/day. Pure integer helpers proved with four fixture tests (green at 1 learner, red at 10). `capacity:check` stays out of blocking CI; `GT-18`/`E16-T1` remain UNPROMOTED. Exact ratchet strengthened to 125 files / 664 tests. | `docs/evidence/S101-capacity-model-red.md` |
 | Sprint 101 W2 state coverage + mobile Lighthouse | **GATES LANDED, REAL MOBILE SCORE RED; NO ROW PROMOTED** — `tests/design/states.test.ts` maps all nine state-bearing Stitch entries to exact handlers in shipped files; a loose matcher was rejected as a false gate and the exact-match red control was observed. Mobile Lighthouse preset added with D12 floor 60 from versioned provenance and median-of-3; fixture controls green (7 tests), real local run RED (`/` 45, `/login` 45), desktop unchanged and also locally below its 80 floor (72/78). No floor lowered; the gate stays out of blocking CI. `GT-24`/`E15-T2`/`E15-T3` remain UNPROMOTED. Exact ratchet strengthened to 124 files / 660 tests. | `docs/evidence/S101-state-coverage-and-mobile-lighthouse.md` |
