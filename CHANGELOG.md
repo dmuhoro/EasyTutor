@@ -1,3 +1,16 @@
+## [Unreleased] — 2026-11-29 — Sprint 101 L1 German subject and validated pack
+
+Added `sd-german` as a self-directed subject with five CEFR-mapped topics and a validated
+COMMUNITY language pack on the real browser runtime path. The pack ships 12 deterministic
+word-bank, article-cloze and context-MCQ exercises with stable lexeme IDs and grammar
+notes; no AI call is required to practise. A seven-test gate proves subject derivation,
+pack provenance, deterministic IDs, fail-closed lookups, challenge variety and the
+browser-runtime boundary; an OFFICIAL-provenance red control was observed failing before
+the COMMUNITY green run. Full local gate green: typecheck 0, lint 0 errors, 122 files /
+653 tests, boundaries 0 violations, QA all systems verified, web export, entry gzip
+446,877 / 450,000 B and login route 674,662 / 733,000 B. README's stale "12 KCSE subjects"
+claim was corrected to 14. No CI URL, device proof, tag or release is claimed.
+
 ## [Unreleased] — 2026-11-29 — Sprint 101 German daily-learning spec (governance only)
 
 Opened an isolated branch/worktree (`feat/daily-german-learning`) off verified `main`

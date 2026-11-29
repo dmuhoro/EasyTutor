@@ -1,0 +1,197 @@
+{
+  "packId": "de-kfz-community-starter",
+  "title": "Deutsch für Kfz-Mechatronik (A1–B1)",
+  "targetLanguage": "de",
+  "subjectId": "sd-german",
+  "source_status": "COMMUNITY",
+  "version": "0.1.0",
+  "provenance": "Self-authored starter cards from general German grammar and workshop vocabulary. Not an official Goethe, telc or KICD syllabus; requires review before any OFFICIAL claim.",
+  "units": [
+    {
+      "unitId": "sd-german:a1-survival",
+      "title": "A1 — Survival German",
+      "cefrLevel": "A1",
+      "challenges": [
+        {
+          "id": "de-a1-001",
+          "lexemeId": "lex-guten-tag",
+          "cefrLevel": "A1",
+          "topicTag": "greetings",
+          "type": "word_bank",
+          "promptEn": "Assemble: Good day.",
+          "targetTokens": ["Guten", "Tag."],
+          "distractorTokens": ["Gute", "Nacht", "Hallo"],
+          "ttsTextDe": "Guten Tag.",
+          "grammarNote": "'Guten Tag' is a set greeting; the adjective ending is fixed. 'Hallo' is informal."
+        },
+        {
+          "id": "de-a1-002",
+          "lexemeId": "lex-ich-arbeite",
+          "cefrLevel": "A1",
+          "topicTag": "workshop",
+          "type": "word_bank",
+          "promptEn": "Assemble: I work in the workshop.",
+          "targetTokens": ["Ich", "arbeite", "in", "der", "Werkstatt."],
+          "distractorTokens": ["arbeiten", "das", "Werkzeug"],
+          "ttsTextDe": "Ich arbeite in der Werkstatt.",
+          "grammarNote": "'in der Werkstatt' uses dative after 'in' for a stationary location; the conjugated verb 'arbeite' is in position 2."
+        },
+        {
+          "id": "de-a1-003",
+          "lexemeId": "lex-der-motor",
+          "cefrLevel": "A1",
+          "topicTag": "kfz-engine",
+          "type": "article_cloze",
+          "sentenceBefore": "",
+          "sentenceAfter": "Motor läuft ruhig.",
+          "translationEn": "The engine runs quietly.",
+          "options": ["Der", "Die", "Das", "Den"],
+          "correctOption": "Der",
+          "ttsTextDe": "Der Motor läuft ruhig.",
+          "grammarNote": "'Motor' is masculine (der). It is the subject, so nominative 'der', not accusative 'den'."
+        },
+        {
+          "id": "de-a1-004",
+          "lexemeId": "lex-die-batterie",
+          "cefrLevel": "A1",
+          "topicTag": "kfz-electrics",
+          "type": "article_cloze",
+          "sentenceBefore": "",
+          "sentenceAfter": "Batterie ist schwach.",
+          "translationEn": "The battery is weak.",
+          "options": ["Der", "Die", "Das", "Den"],
+          "correctOption": "Die",
+          "ttsTextDe": "Die Batterie ist schwach.",
+          "grammarNote": "'Batterie' is feminine (die). Nouns ending in -ie are usually feminine."
+        },
+        {
+          "id": "de-a1-005",
+          "lexemeId": "lex-koennen-sie-helfen",
+          "cefrLevel": "A1",
+          "topicTag": "workshop-dialogue",
+          "type": "context_mcq",
+          "contextDe": "Kunde: 'Können Sie mir bitte helfen?'",
+          "questionEn": "What is the customer asking?",
+          "options": [
+            "For help",
+            "For the invoice",
+            "For a test drive"
+          ],
+          "correctIndex": 0,
+          "ttsTextDe": "Können Sie mir bitte helfen?",
+          "grammarNote": "'Können Sie …?' is the polite question form with the modal verb first; 'mir' is dative."
+        }
+      ]
+    },
+    {
+      "unitId": "sd-german:a1-workshop",
+      "title": "A1 — In the Workshop",
+      "cefrLevel": "A1",
+      "challenges": [
+        {
+          "id": "de-ws-001",
+          "lexemeId": "lex-die-bremsscheibe",
+          "cefrLevel": "A1",
+          "topicTag": "kfz-brakes",
+          "type": "article_cloze",
+          "sentenceBefore": "",
+          "sentenceAfter": "Bremsscheibe ist abgenutzt.",
+          "translationEn": "The brake disc is worn out.",
+          "options": ["Der", "Die", "Das", "Den"],
+          "correctOption": "Die",
+          "ttsTextDe": "Die Bremsscheibe ist abgenutzt.",
+          "grammarNote": "Compounds take the gender of their last word: 'die Scheibe' is feminine, so 'die Bremsscheibe'."
+        },
+        {
+          "id": "de-ws-002",
+          "lexemeId": "lex-pruefe-motor",
+          "cefrLevel": "A1",
+          "topicTag": "kfz-engine",
+          "type": "word_bank",
+          "promptEn": "Assemble: I am checking the engine oil today.",
+          "targetTokens": ["Ich", "prüfe", "heute", "das", "Motoröl."],
+          "distractorTokens": ["der", "prüfen", "morgen"],
+          "ttsTextDe": "Ich prüfe heute das Motoröl.",
+          "grammarNote": "'Motoröl' is neuter (das). The conjugated verb 'prüfe' stands in position 2."
+        },
+        {
+          "id": "de-ws-003",
+          "lexemeId": "lex-der-schraubenschluessel",
+          "cefrLevel": "A1",
+          "topicTag": "kfz-tools",
+          "type": "word_bank",
+          "promptEn": "Assemble: I need a wrench.",
+          "targetTokens": ["Ich", "brauche", "einen", "Schraubenschlüssel."],
+          "distractorTokens": ["der", "Schrauben", "brauchen"],
+          "ttsTextDe": "Ich brauche einen Schraubenschlüssel.",
+          "grammarNote": "'brauchen' takes the accusative: masculine 'der Schraubenschlüssel' becomes 'einen Schraubenschlüssel'."
+        },
+        {
+          "id": "de-ws-004",
+          "lexemeId": "lex-drehmomentschluessel",
+          "cefrLevel": "A1",
+          "topicTag": "workshop-dialogue",
+          "type": "context_mcq",
+          "contextDe": "Meister: 'Gib mir bitte den Drehmomentschlüssel aus dem Werkzeugwagen.'",
+          "questionEn": "What does the master technician want?",
+          "options": [
+            "The torque wrench from the tool trolley",
+            "The spark plug from the workbench",
+            "The battery charger from the office"
+          ],
+          "correctIndex": 0,
+          "ttsTextDe": "Gib mir bitte den Drehmomentschlüssel aus dem Werkzeugwagen.",
+          "grammarNote": "'Gib mir …' is an imperative; 'den Drehmomentschlüssel' is masculine accusative."
+        }
+      ]
+    },
+    {
+      "unitId": "sd-german:b1-diagnostics",
+      "title": "B1 — Diagnostics and Customer Service",
+      "cefrLevel": "B1",
+      "challenges": [
+        {
+          "id": "de-b1-001",
+          "lexemeId": "lex-fehlerspeicher",
+          "cefrLevel": "B1",
+          "topicTag": "kfz-diagnostics",
+          "type": "word_bank",
+          "promptEn": "Assemble: We have to read out the fault memory first.",
+          "targetTokens": ["Wir", "müssen", "zuerst", "den", "Fehlerspeicher", "auslesen."],
+          "distractorTokens": ["der", "ausgelesen", "weil"],
+          "ttsTextDe": "Wir müssen zuerst den Fehlerspeicher auslesen.",
+          "grammarNote": "Modal 'müssen' takes position 2 and pushes the infinitive 'auslesen' to the end; 'Fehlerspeicher' is masculine accusative."
+        },
+        {
+          "id": "de-b1-002",
+          "lexemeId": "lex-auf-dem-tisch",
+          "cefrLevel": "B1",
+          "topicTag": "workshop",
+          "type": "word_bank",
+          "promptEn": "Assemble: The tool is lying on the table.",
+          "targetTokens": ["Das", "Werkzeug", "liegt", "auf", "dem", "Tisch."],
+          "distractorTokens": ["der", "Tische", "liegen"],
+          "ttsTextDe": "Das Werkzeug liegt auf dem Tisch.",
+          "grammarNote": "'auf dem Tisch' is dative for a stationary location; 'Werkzeug' is neuter (das)."
+        },
+        {
+          "id": "de-b1-003",
+          "lexemeId": "lex-termin-vereinbaren",
+          "cefrLevel": "B1",
+          "topicTag": "customer-service",
+          "type": "context_mcq",
+          "contextDe": "Kunde: 'Ich möchte einen Termin für die Inspektion vereinbaren.'",
+          "questionEn": "What does the customer want to arrange?",
+          "options": [
+            "An appointment for an inspection",
+            "A replacement battery",
+            "A driving lesson"
+          ],
+          "correctIndex": 0,
+          "ttsTextDe": "Ich möchte einen Termin für die Inspektion vereinbaren.",
+          "grammarNote": "'einen Termin' is masculine accusative after 'möchte'; 'für die Inspektion' takes the accusative."
+        }
+      ]
+    }
+  ]
+}
