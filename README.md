@@ -13,6 +13,10 @@
 
 **Live web build:** https://easytutor-ten.vercel.app
 
+**Android preview build (web download):** [Download APK](https://expo.dev/artifacts/eas/NmZOBGaACgtnn4jjBAR9U4Pvu96em_Ko83kQ-ASm6To.apk) · [build page](https://expo.dev/accounts/dmuhoro/projects/easytutor/builds/093a6494-fdf6-4b80-ae42-c32ca1433460) · 111,883,295 bytes · SHA-256 `6407d9a7863329fc5815faeadffa9c7a8c78dfb14313690049b3ea078f1ae624`.
+
+This is a signed `preview` build from `main` at Sprint 99, with the two public Supabase config values inlined and no local secret in the bundle. It is **not** a Play Store release, not the `v1.17.0` tag, and no physical-device walkthrough has been performed. See `docs/evidence/S99-apk-web-download.md`.
+
 ---
 
 ## What EasyTutor Does
