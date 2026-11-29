@@ -1,3 +1,14 @@
+## [Unreleased] — 2026-11-29 — Sprint 100 honest Stitch coverage ledger
+
+Replaced the rejected manifest-parity idea with a machine-readable coverage
+ledger for all 35 Stitch references: 17 `WIRED-LIVE`, 18 `WIRED-PARTIAL`, no
+false parity claim. A new gate fails on a missing/unknown slug, a missing or
+archived target, an undeclared status or an unwired entry claiming a live
+target; five red controls and one green control were observed. The stale
+coverage table in `docs/design/stitch/README.md` now reflects the real routes.
+Test ratchet updated to 121 files / 646 tests. No readiness promotion or APK
+rebuild from this change.
+
 ## [Unreleased] — 2026-11-29 — Sprint 100 Stitch check-email screen
 
 Wired the previously unwired Stitch `check-your-email` screen into the real
