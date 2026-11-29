@@ -1,3 +1,15 @@
+## [Unreleased] — 2026-11-29 — Sprint 99 web-downloadable preview APK
+
+Published a signed Android preview APK on the web: build `093a6494`, direct
+permalink in `README.md`, 111,883,295 bytes, SHA-256
+`6407d9a7863329fc5815faeadffa9c7a8c78dfb14313690049b3ea078f1ae624`. The first
+successful build had no EAS preview environment variables and would have failed
+closed in `lib/supabase.ts`; only the two public config names were then set in
+EAS preview and the rebuild proved both values inlined with no `STITCH_API_KEY`
+in the bundle. `.easignore` now excludes native build outputs (417 MB → 108 MB
+archive) and no longer re-includes `.env.local`. No device walk, no readiness
+promotion, no store release, no tag.
+
 ## [Unreleased] — 2026-11-29 — Sprint 99 unlock layers (spec + handoff)
 
 Defined the four layers to unlock the pilot: owner unblocks, agent
