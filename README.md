@@ -7,15 +7,15 @@
 [![Supabase](https://img.shields.io/badge/Backend-Supabase%20%2B%20pgvector-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com)
 [![Ollama](https://img.shields.io/badge/Local%20AI-Ollama-000000?style=for-the-badge&logo=ollama&logoColor=white)](https://ollama.com)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![Tests](https://img.shields.io/badge/tests-639%20passing-emerald)](https://github.com/dmuhoro/easytutor)
+[![Tests](https://img.shields.io/badge/tests-646%20passing-emerald)](https://github.com/dmuhoro/easytutor)
 [![Constitution](https://img.shields.io/badge/constitution-Article%20I--VII-purple)](CONSTITUTION.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
 
 **Live web build:** https://easytutor-ten.vercel.app
 
-**Android preview build (web download):** [Download APK](https://expo.dev/artifacts/eas/NmZOBGaACgtnn4jjBAR9U4Pvu96em_Ko83kQ-ASm6To.apk) · [build page](https://expo.dev/accounts/dmuhoro/projects/easytutor/builds/093a6494-fdf6-4b80-ae42-c32ca1433460) · 111,883,295 bytes · SHA-256 `6407d9a7863329fc5815faeadffa9c7a8c78dfb14313690049b3ea078f1ae624`.
+**Android preview build (web download):** [Download APK](https://expo.dev/artifacts/eas/8HCBppmCpsy-Ffou890VtCbtDcrvYKPoOQM41bjSVaY.apk) · [build page](https://expo.dev/accounts/dmuhoro/projects/easytutor/builds/cf7a5ffe-9c6b-4705-bf32-3250f57750e1) · 111,885,479 bytes · SHA-256 `d2937302a21d7eceeafb1857cb8f4b06d7ecb3d9d371d4cbe18f9534f5403f1d`.
 
-This is a signed `preview` build from `main` at Sprint 99, with the two public Supabase config values inlined and no local secret in the bundle. It is **not** a Play Store release, not the `v1.17.0` tag, and no physical-device walkthrough has been performed. See `docs/evidence/S99-apk-web-download.md`.
+This is a signed `preview` build from `main` at Sprint 100 (`98d6bac`), after the Stitch check-email screen and lazy login route landed. The two public Supabase config values are inlined and no local secret is in the bundle. It is **not** a Play Store release, not the `v1.17.0` tag, and no physical-device walkthrough has been performed. See `docs/evidence/S100-final-apk.md`.
 
 ---
 
