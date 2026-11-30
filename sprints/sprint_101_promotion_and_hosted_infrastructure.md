@@ -118,3 +118,29 @@ created for cleanup itself; the final handover records the observed result.
   `docs/evidence/S101-A-language-content-staging.md`.
 - Suite ratchet moved by measurement from 129 files / 690 tests to 130 files / 697 tests in
   `AGENTS.md`, `.github/workflows/ci.yml` and `README.md`. No threshold was lowered.
+
+## Layer 9 — owner-selected B: RAG source import infrastructure · ENGINEERING DONE, IMPORT BLOCKED
+
+- Gate-safe infrastructure only; no document imported.
+- `src/rag/documentProcessor.ts` — shared validation (API key, JWT, GitHub token, email,
+  phone, card-like PII detection) and deterministic chunking (`chunk-{docId}-{sha256}`,
+  unique IDs, sequential indices, overlap splitting).
+- `scripts/rag/import-documents.mjs` — pure Node ESM import plan generator; reads `.txt`/`.md`
+  from `docs/rag-sources/`, validates, chunks, emits JSON plan; requires `--license-confirmed`
+  (fail-closed).
+- `scripts/rag/governedImporter.ts` — writes the plan through `Database.governedWrite` to
+  `documents` + `document_chunks`; every row stamped `source_status: 'USER_PRIVATE'`,
+  `provenance: 'user_imported'`, owner `user_id`, portal type; idempotent upsert via
+  `matchFields`; fails closed on write error.
+- `tests/rag/documentImport.test.ts` — adversarial tests: secret/PII rejection, deterministic
+  unique chunk IDs, USER_PRIVATE marking, owner/portal stamping, idempotent upsert, fail-closed
+  on write error, all three portal types (`high_school`, `university`, `knowledge_explorer`).
+- `docs/rag-sources/README.md` — intake rules: no documents without a written licence/rights
+  basis, USER_PRIVATE default, governed boundary only, `--license-confirmed` required.
+- `docs/evidence/S101-B-rag-import-staging.md` — staging evidence and blocker documentation.
+
+**Blocked on owner input:** `docs/rag-sources/` is intentionally empty; no licence-cleared
+documents, no licence/rights basis and no named human reviewer have been supplied. No document
+has been imported. No OFFICIAL or COMMUNITY claim is made. C and D were not started as code.
+
+Suite ratchet unchanged at 130 files / 697 tests.

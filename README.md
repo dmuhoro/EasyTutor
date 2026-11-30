@@ -7,7 +7,7 @@
 [![Supabase](https://img.shields.io/badge/Backend-Supabase%20%2B%20pgvector-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com)
 [![Ollama](https://img.shields.io/badge/Local%20AI-Ollama-000000?style=for-the-badge&logo=ollama&logoColor=white)](https://ollama.com)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![Tests](https://img.shields.io/badge/tests-690%20passing-emerald)](https://github.com/dmuhoro/easytutor)
+[![Tests](https://img.shields.io/badge/tests-697%20passing-emerald)](https://github.com/dmuhoro/easytutor)
 [![Constitution](https://img.shields.io/badge/constitution-Article%20I--VII-purple)](CONSTITUTION.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
 
@@ -112,6 +112,27 @@ The live quiz engine's accent now uses the Stitch dark-surface teal token
 (`brand-300`) with contrast-safe ink labels and deep-teal icons on white cards;
 the off-palette blue is gone from the rendered quiz tree
 (`docs/evidence/S96-core-loop-stitch-tokens.md`).
+
+### RAG Source Import (Layer B — staged, not executed)
+
+Documents can be imported through the governed layer with deterministic chunk IDs.
+`scripts/rag/import-documents.mjs` reads `.txt`/`.md` from `docs/rag-sources/`,
+validates (no secrets, no PII, size limit), chunks deterministically and emits
+an import plan. `scripts/rag/governedImporter.ts` writes that plan through
+`Database.governedWrite` to `documents` + `document_chunks`, both owner-column
+governed (`user_id`) and portal-scoped. Every import is `source_status:
+'USER_PRIVATE'` / `provenance: 'user_imported'` by default; no OFFICIAL or
+COMMUNITY claim is made. The script requires `--license-confirmed` and exits
+without it (fail-closed). `tests/rag/documentImport.test.ts` covers secret/PII
+rejection, deterministic unique chunk IDs, USER_PRIVATE marking, owner/portal
+stamping, idempotent upsert, fail-closed on write error and all three portal
+types.
+
+Layer B remains **blocked on owner input**: no licence-cleared documents have
+been supplied, `docs/rag-sources/` is intentionally empty, and no import has
+been performed. A written licence/rights basis and a named human reviewer are
+required before any document may be imported. See
+`docs/evidence/S101-B-rag-import-staging.md`.
 
 ---
 
