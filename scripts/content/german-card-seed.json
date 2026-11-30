@@ -1,0 +1,602 @@
+[
+  {
+    "concept": "Good morning.",
+    "cefr": "A1",
+    "topic": "greetings"
+  },
+  {
+    "concept": "My name is Daniel.",
+    "cefr": "A1",
+    "topic": "greetings"
+  },
+  {
+    "concept": "Nice to meet you.",
+    "cefr": "A1",
+    "topic": "greetings"
+  },
+  {
+    "concept": "How are you today?",
+    "cefr": "A1",
+    "topic": "greetings"
+  },
+  {
+    "concept": "See you tomorrow.",
+    "cefr": "A1",
+    "topic": "greetings"
+  },
+  {
+    "concept": "I work in the workshop.",
+    "cefr": "A1",
+    "topic": "workshop"
+  },
+  {
+    "concept": "The workshop is open.",
+    "cefr": "A1",
+    "topic": "workshop"
+  },
+  {
+    "concept": "I am a mechanic.",
+    "cefr": "A1",
+    "topic": "workshop"
+  },
+  {
+    "concept": "We start at seven.",
+    "cefr": "A1",
+    "topic": "workshop"
+  },
+  {
+    "concept": "The team is here.",
+    "cefr": "A1",
+    "topic": "workshop"
+  },
+  {
+    "concept": "The engine runs quietly.",
+    "cefr": "A1",
+    "topic": "kfz-engine"
+  },
+  {
+    "concept": "The motor is cold.",
+    "cefr": "A1",
+    "topic": "kfz-engine"
+  },
+  {
+    "concept": "I check the engine.",
+    "cefr": "A1",
+    "topic": "kfz-engine"
+  },
+  {
+    "concept": "The engine needs oil.",
+    "cefr": "A1",
+    "topic": "kfz-engine"
+  },
+  {
+    "concept": "The belt is tight.",
+    "cefr": "A1",
+    "topic": "kfz-engine"
+  },
+  {
+    "concept": "The battery is weak.",
+    "cefr": "A1",
+    "topic": "kfz-electrics"
+  },
+  {
+    "concept": "I test the cable.",
+    "cefr": "A1",
+    "topic": "kfz-electrics"
+  },
+  {
+    "concept": "The light is on.",
+    "cefr": "A1",
+    "topic": "kfz-electrics"
+  },
+  {
+    "concept": "The fuse is broken.",
+    "cefr": "A1",
+    "topic": "kfz-electrics"
+  },
+  {
+    "concept": "We charge the battery.",
+    "cefr": "A1",
+    "topic": "kfz-electrics"
+  },
+  {
+    "concept": "I need a wrench.",
+    "cefr": "A1",
+    "topic": "tools"
+  },
+  {
+    "concept": "The screwdriver is on the table.",
+    "cefr": "A1",
+    "topic": "tools"
+  },
+  {
+    "concept": "This is a hammer.",
+    "cefr": "A1",
+    "topic": "tools"
+  },
+  {
+    "concept": "The tool is heavy.",
+    "cefr": "A1",
+    "topic": "tools"
+  },
+  {
+    "concept": "I put down the tool.",
+    "cefr": "A1",
+    "topic": "tools"
+  },
+  {
+    "concept": "Put on the gloves.",
+    "cefr": "A1",
+    "topic": "safety"
+  },
+  {
+    "concept": "Wear the goggles.",
+    "cefr": "A1",
+    "topic": "safety"
+  },
+  {
+    "concept": "The floor is wet.",
+    "cefr": "A1",
+    "topic": "safety"
+  },
+  {
+    "concept": "Be careful with the tool.",
+    "cefr": "A1",
+    "topic": "safety"
+  },
+  {
+    "concept": "This is dangerous.",
+    "cefr": "A1",
+    "topic": "safety"
+  },
+  {
+    "concept": "One car is ready.",
+    "cefr": "A1",
+    "topic": "numbers"
+  },
+  {
+    "concept": "Two wheels are missing.",
+    "cefr": "A1",
+    "topic": "numbers"
+  },
+  {
+    "concept": "We have ten bolts.",
+    "cefr": "A1",
+    "topic": "numbers"
+  },
+  {
+    "concept": "The first shift starts now.",
+    "cefr": "A1",
+    "topic": "numbers"
+  },
+  {
+    "concept": "It costs twenty euros.",
+    "cefr": "A1",
+    "topic": "numbers"
+  },
+  {
+    "concept": "It is eight o'clock.",
+    "cefr": "A1",
+    "topic": "time"
+  },
+  {
+    "concept": "The break is at noon.",
+    "cefr": "A1",
+    "topic": "time"
+  },
+  {
+    "concept": "I arrive early.",
+    "cefr": "A1",
+    "topic": "time"
+  },
+  {
+    "concept": "The job takes an hour.",
+    "cefr": "A1",
+    "topic": "time"
+  },
+  {
+    "concept": "We finish at five.",
+    "cefr": "A1",
+    "topic": "time"
+  },
+  {
+    "concept": "I check the tyres every morning.",
+    "cefr": "A2",
+    "topic": "routines"
+  },
+  {
+    "concept": "We clean the workshop after work.",
+    "cefr": "A2",
+    "topic": "routines"
+  },
+  {
+    "concept": "She writes the report each day.",
+    "cefr": "A2",
+    "topic": "routines"
+  },
+  {
+    "concept": "He orders new parts weekly.",
+    "cefr": "A2",
+    "topic": "routines"
+  },
+  {
+    "concept": "They meet before the shift.",
+    "cefr": "A2",
+    "topic": "routines"
+  },
+  {
+    "concept": "I have worked with this tool before.",
+    "cefr": "A2",
+    "topic": "tools"
+  },
+  {
+    "concept": "The wrench was too small.",
+    "cefr": "A2",
+    "topic": "tools"
+  },
+  {
+    "concept": "Please hand me the socket set.",
+    "cefr": "A2",
+    "topic": "tools"
+  },
+  {
+    "concept": "We keep the tools in the cabinet.",
+    "cefr": "A2",
+    "topic": "tools"
+  },
+  {
+    "concept": "This gauge is easy to use.",
+    "cefr": "A2",
+    "topic": "tools"
+  },
+  {
+    "concept": "Always lock the lift before you work.",
+    "cefr": "A2",
+    "topic": "safety"
+  },
+  {
+    "concept": "The warning sign was not visible.",
+    "cefr": "A2",
+    "topic": "safety"
+  },
+  {
+    "concept": "We tested the alarm last week.",
+    "cefr": "A2",
+    "topic": "safety"
+  },
+  {
+    "concept": "Do not touch the hot pipe.",
+    "cefr": "A2",
+    "topic": "safety"
+  },
+  {
+    "concept": "He forgot his helmet yesterday.",
+    "cefr": "A2",
+    "topic": "safety"
+  },
+  {
+    "concept": "My colleague speaks German at work.",
+    "cefr": "A2",
+    "topic": "workplace"
+  },
+  {
+    "concept": "The manager asked for a checklist.",
+    "cefr": "A2",
+    "topic": "workplace"
+  },
+  {
+    "concept": "We discussed the repair with the customer.",
+    "cefr": "A2",
+    "topic": "workplace"
+  },
+  {
+    "concept": "I learned a new procedure today.",
+    "cefr": "A2",
+    "topic": "workplace"
+  },
+  {
+    "concept": "The training starts next Monday.",
+    "cefr": "A2",
+    "topic": "workplace"
+  },
+  {
+    "concept": "The lift is behind the car.",
+    "cefr": "A2",
+    "topic": "directions"
+  },
+  {
+    "concept": "Go to the second door.",
+    "cefr": "A2",
+    "topic": "directions"
+  },
+  {
+    "concept": "The storage room is on the left.",
+    "cefr": "A2",
+    "topic": "directions"
+  },
+  {
+    "concept": "Turn right at the corner.",
+    "cefr": "A2",
+    "topic": "directions"
+  },
+  {
+    "concept": "The office is upstairs.",
+    "cefr": "A2",
+    "topic": "directions"
+  },
+  {
+    "concept": "We replaced the air filter.",
+    "cefr": "A2",
+    "topic": "parts"
+  },
+  {
+    "concept": "The brake pads are worn.",
+    "cefr": "A2",
+    "topic": "parts"
+  },
+  {
+    "concept": "This part does not fit.",
+    "cefr": "A2",
+    "topic": "parts"
+  },
+  {
+    "concept": "I ordered the wrong sensor.",
+    "cefr": "A2",
+    "topic": "parts"
+  },
+  {
+    "concept": "The new hose is longer.",
+    "cefr": "A2",
+    "topic": "parts"
+  },
+  {
+    "concept": "The pressure is too low.",
+    "cefr": "A2",
+    "topic": "measurements"
+  },
+  {
+    "concept": "Measure the distance carefully.",
+    "cefr": "A2",
+    "topic": "measurements"
+  },
+  {
+    "concept": "The temperature rose quickly.",
+    "cefr": "A2",
+    "topic": "measurements"
+  },
+  {
+    "concept": "This bolt is twelve millimetres.",
+    "cefr": "A2",
+    "topic": "measurements"
+  },
+  {
+    "concept": "We need five litres of oil.",
+    "cefr": "A2",
+    "topic": "measurements"
+  },
+  {
+    "concept": "I signed the delivery note.",
+    "cefr": "A2",
+    "topic": "documents"
+  },
+  {
+    "concept": "The invoice is in the folder.",
+    "cefr": "A2",
+    "topic": "documents"
+  },
+  {
+    "concept": "Please read the manual first.",
+    "cefr": "A2",
+    "topic": "documents"
+  },
+  {
+    "concept": "She keeps the records digitally.",
+    "cefr": "A2",
+    "topic": "documents"
+  },
+  {
+    "concept": "The form needs a signature.",
+    "cefr": "A2",
+    "topic": "documents"
+  },
+  {
+    "concept": "The fault appeared only after a cold start.",
+    "cefr": "B1",
+    "topic": "diagnostics"
+  },
+  {
+    "concept": "We read the error code before replacing the sensor.",
+    "cefr": "B1",
+    "topic": "diagnostics"
+  },
+  {
+    "concept": "The symptoms were similar to a fuel problem.",
+    "cefr": "B1",
+    "topic": "diagnostics"
+  },
+  {
+    "concept": "I would check the wiring first.",
+    "cefr": "B1",
+    "topic": "diagnostics"
+  },
+  {
+    "concept": "The computer showed an intermittent fault.",
+    "cefr": "B1",
+    "topic": "diagnostics"
+  },
+  {
+    "concept": "Unless we tighten the bolt, the part may loosen.",
+    "cefr": "B1",
+    "topic": "quality"
+  },
+  {
+    "concept": "The inspection was carried out by two technicians.",
+    "cefr": "B1",
+    "topic": "quality"
+  },
+  {
+    "concept": "If the seal leaks, we have to repeat the test.",
+    "cefr": "B1",
+    "topic": "quality"
+  },
+  {
+    "concept": "Although the car is old, the engine is reliable.",
+    "cefr": "B1",
+    "topic": "quality"
+  },
+  {
+    "concept": "The report has been checked by the supervisor.",
+    "cefr": "B1",
+    "topic": "quality"
+  },
+  {
+    "concept": "I have been working here since 2022.",
+    "cefr": "B1",
+    "topic": "workplace"
+  },
+  {
+    "concept": "The procedure was changed after the audit.",
+    "cefr": "B1",
+    "topic": "workplace"
+  },
+  {
+    "concept": "We were told to stop the machine immediately.",
+    "cefr": "B1",
+    "topic": "workplace"
+  },
+  {
+    "concept": "During the shift, three cars were repaired.",
+    "cefr": "B1",
+    "topic": "workplace"
+  },
+  {
+    "concept": "He suggested improving the checklist.",
+    "cefr": "B1",
+    "topic": "workplace"
+  },
+  {
+    "concept": "The oil should be changed every ten thousand kilometres.",
+    "cefr": "B1",
+    "topic": "maintenance"
+  },
+  {
+    "concept": "Before you remove the cover, disconnect the battery.",
+    "cefr": "B1",
+    "topic": "maintenance"
+  },
+  {
+    "concept": "The car had been serviced before we bought it.",
+    "cefr": "B1",
+    "topic": "maintenance"
+  },
+  {
+    "concept": "We recommend replacing both filters.",
+    "cefr": "B1",
+    "topic": "maintenance"
+  },
+  {
+    "concept": "Had we known earlier, we could have fixed it.",
+    "cefr": "B1",
+    "topic": "maintenance"
+  },
+  {
+    "concept": "Old batteries must be disposed of properly.",
+    "cefr": "B1",
+    "topic": "environment"
+  },
+  {
+    "concept": "We try to reduce waste in the workshop.",
+    "cefr": "B1",
+    "topic": "environment"
+  },
+  {
+    "concept": "The used oil is collected in a separate tank.",
+    "cefr": "B1",
+    "topic": "environment"
+  },
+  {
+    "concept": "Recycling is required by law.",
+    "cefr": "B1",
+    "topic": "environment"
+  },
+  {
+    "concept": "The new system consumes less energy.",
+    "cefr": "B1",
+    "topic": "environment"
+  },
+  {
+    "concept": "I usually work the early shift.",
+    "cefr": "B1",
+    "topic": "shiftwork"
+  },
+  {
+    "concept": "My colleague covers the late shift on Fridays.",
+    "cefr": "B1",
+    "topic": "shiftwork"
+  },
+  {
+    "concept": "We had to stay longer because of the deadline.",
+    "cefr": "B1",
+    "topic": "shiftwork"
+  },
+  {
+    "concept": "The handover notes were incomplete.",
+    "cefr": "B1",
+    "topic": "shiftwork"
+  },
+  {
+    "concept": "Next week I will take two days off.",
+    "cefr": "B1",
+    "topic": "shiftwork"
+  },
+  {
+    "concept": "The customer was dissatisfied with the result.",
+    "cefr": "B1",
+    "topic": "customer_service"
+  },
+  {
+    "concept": "We offered a free inspection as a solution.",
+    "cefr": "B1",
+    "topic": "customer_service"
+  },
+  {
+    "concept": "If you have questions, please contact the office.",
+    "cefr": "B1",
+    "topic": "customer_service"
+  },
+  {
+    "concept": "He wanted to know how long the repair would take.",
+    "cefr": "B1",
+    "topic": "customer_service"
+  },
+  {
+    "concept": "The complaint was handled by the manager.",
+    "cefr": "B1",
+    "topic": "customer_service"
+  },
+  {
+    "concept": "The housing is made of aluminium.",
+    "cefr": "B1",
+    "topic": "technical"
+  },
+  {
+    "concept": "The valve opens when the pressure rises.",
+    "cefr": "B1",
+    "topic": "technical"
+  },
+  {
+    "concept": "This component can only be replaced as a unit.",
+    "cefr": "B1",
+    "topic": "technical"
+  },
+  {
+    "concept": "The software was updated overnight.",
+    "cefr": "B1",
+    "topic": "technical"
+  },
+  {
+    "concept": "We measured the voltage at the connector.",
+    "cefr": "B1",
+    "topic": "technical"
+  }
+]
