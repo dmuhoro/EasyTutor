@@ -81,6 +81,11 @@ created for cleanup itself; the final handover records the observed result.
   green `main` CI run `46445438455`; production deployment
   `dpl_2SWNsFDwWTNhFHE6W418KqfFsYMR` `READY` on that SHA with alias
   `easytutor-ten.vercel.app` and HTTP `200` on `/`. The tag remains on `7f21700`.
+- Terminal verification: PR #112 merged at `e4e548a449b9bbe9599d98ffe245e6dae4bc7f0e`;
+  green `main` CI run `46448632147`; production deployment
+  `dpl_4yPp4uxCMYvSBWZrABYC7rqu8Fc8` `READY` on that SHA with alias
+  `easytutor-ten.vercel.app` and HTTP `200` on `/`. Remote tag refs unchanged. No further
+  docs PR is opened to bind this run, which would recurse without end.
 - `v1.17.0` remains at tag object `96815a1f81825527392f2a912ef42e0afe78074d`, peeled
   `3940b4e1fc494d7d98b9bc9da0d81d923c15bb72`; it was not moved.
 - Evidence: `docs/evidence/S101-v1.18.0-release-closeout.md`. STATUS, CHANGELOG,
