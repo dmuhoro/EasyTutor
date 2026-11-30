@@ -1,4 +1,7 @@
-# Sprint 101 — release preparation 1.18.0 (not tagged, not released)
+# Sprint 101 — release preparation 1.18.0 (pre-tag record)
+
+> Superseded by `docs/evidence/S101-v1.18.0-release-closeout.md`. This file records the
+> state before the owner's exact `TAG v1.18.0` instruction; it is not a current release claim.
 
 **Date:** 2026-11-29 · **Spec:** `sprints/sprint_101_pilot_to_90.md` ·
 **Base:** merged `main` `485bd79` after PR #105.
