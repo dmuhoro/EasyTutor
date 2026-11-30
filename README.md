@@ -19,7 +19,7 @@
 
 This is a signed `preview` build from `main` `71b388f` after the v1.17.0 German-track integration, C13 Socratic wiring and the 1.18.0 source version. The two public Supabase config values are inlined once each and `STITCH_API_KEY` is absent; only counts were checked. EAS reported `appVersion 1.0.0` (remote app version source); the source version is 1.18.0. This is **not** a Play Store release and not a release artifact; the current tag/release is `v1.18.0` on `main` `7f21700`. No physical-device walkthrough has been performed. See `docs/evidence/S101-final-apk.md` and `docs/evidence/S101-v1.18.0-release-closeout.md`.
 
-The live web host was observed `READY` for merged `main` commits `485bd79`, `71b388f`, `1bab683`, `7f21700` (the `v1.18.0` tag SHA, deployment `dpl_FQEUFjNzYzxzqpgCugZdXTKHtwc5`) and `03a44ca` (post-docs `main`, deployment `dpl_2SWNsFDwWTNhFHE6W418KqfFsYMR`) with HTTP `200` on `/` and `/login` for the earlier SHAs and on `/` for `7f21700` and `03a44ca`; no browser performance, device or live-user proof is claimed. See `docs/evidence/S101-promotion-ci-deployment.md` and `docs/evidence/S101-v1.18.0-release-closeout.md`.
+The live web host was observed `READY` for merged `main` commits `485bd79`, `71b388f`, `1bab683`, `7f21700` (the `v1.18.0` tag SHA, deployment `dpl_FQEUFjNzYzxzqpgCugZdXTKHtwc5`), `03a44ca` (first docs merge, deployment `dpl_2SWNsFDwWTNhFHE6W418KqfFsYMR`) and `e4e548a` (second docs merge, deployment `dpl_4yPp4uxCMYvSBWZrABYC7rqu8Fc8`) with HTTP `200` on `/` and `/login` for the earlier SHAs and on `/` for `7f21700`, `03a44ca` and `e4e548a`; no browser performance, device or live-user proof is claimed. See `docs/evidence/S101-promotion-ci-deployment.md` and `docs/evidence/S101-v1.18.0-release-closeout.md`.
 
 ---
 
