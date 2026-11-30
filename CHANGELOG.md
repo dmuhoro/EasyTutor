@@ -1,3 +1,9 @@
+## [1.18.0] — 2026-11-30 — Sprint 101 release close-out
+
+Published the `v1.18.0` release after the owner's exact `TAG v1.18.0` instruction. The annotated tag was created on the exact current `main` SHA `7f21700fe7fd4c541b4ad40728777335165405b7`: tag object `a6d356599b8857666a9899f2d24ca44ddde9fce2`, peeled commit `7f21700fe7fd4c541b4ad40728777335165405b7`. It was pushed and verified on the remote; the GitHub release at `https://github.com/dmuhoro/EasyTutor/releases/tag/v1.18.0` is non-draft and non-prerelease. `v1.17.0` was not moved (`96815a1f81825527392f2a912ef42e0afe78074d` → `3940b4e1fc494d7d98b9bc9da0d81d923c15bb72`).
+
+Observed CI on the exact tag SHA: `https://github.com/dmuhoro/EasyTutor/actions/runs/46298742225` — `success`. Observed production Vercel deployment: `dpl_FQEUFjNzYzxzqpgCugZdXTKHtwc5`, `READY`, `target=production`, source `main` @ `7f21700fe7fd4c541b4ad40728777335165405b7`, alias `https://easytutor-ten.vercel.app`, HTTP `200` on `/`. No new product code was introduced by the tag; docs and evidence are recorded in this change and a follow-up binds the post-merge SHA. Not claimed: native reminders, offline German voice, hosted AI live proof, device walk, official DW/Goethe content, fluency, exam success or visa outcomes.
+
 ## [Unreleased] — 2026-11-29 — promotion proof and hosted infrastructure verification
 
 Recorded observed CI and production deployment state for the merged German track:
@@ -9,8 +15,9 @@ with RLS enabled, without printing or committing any credential or learner datum
 Closed the duplicate PR #106 without treating its failed preview check as a
 production failure. No 100-card generation, DW/Goethe import, KINAP registration,
 hosted AI live call, reminder toggle, APK rebuild, readiness promotion or
-`v1.18.0` tag/release was performed. Updated README, STATUS and sprint/evidence
-files in the same change.
+`v1.18.0` tag/release was performed at the time of that change; the later
+release close-out is recorded under `[1.18.0]` above. Updated README, STATUS and
+sprint/evidence files in the same change.
 
 ## [Unreleased] — 2026-11-29 — final preview APK after app code landed
 
@@ -27,8 +34,9 @@ presented as a release version. Name-only bundle counts: public URL 1, anon key
 Bumped `package.json`, `package-lock.json` and `app.json` from 1.17.0 to 1.18.0.
 `v1.17.0` remains the owner-tagged and released baseline on `3940b4e`; the merged
 `main` line adds the opt-in Socratic tutor mode and the German track integration,
-so its source version advances. This is preparation only: no tag, GitHub release,
-APK or readiness promotion is claimed without the owner's exact commands.
+so its source version advances. This preparation was later closed out by the
+`[1.18.0]` release above after the owner's exact command; no APK or readiness
+promotion is claimed.
 
 ## [Unreleased] — 2026-11-29 — integrate v1.17.0 German track into main
 

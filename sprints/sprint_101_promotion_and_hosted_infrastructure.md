@@ -64,3 +64,22 @@ created for cleanup itself; the final handover records the observed result.
 - No secret, live credential or learner datum was printed or committed.
 - A stale doc/config claim is corrected in `STATUS.md`, `CHANGELOG.md` and
   `README.md` in the same change.
+
+## Layer 7 — `v1.18.0` release close-out · DONE
+
+- The owner supplied the exact command `TAG v1.18.0`. The tag was created only after
+  re-resolving `origin/main` to `7f21700fe7fd4c541b4ad40728777335165405b7` and
+  confirming no `v1.18.0` tag or release existed.
+- Annotated tag object `a6d356599b8857666a9899f2d24ca44ddde9fce2`, peeled commit
+  `7f21700fe7fd4c541b4ad40728777335165405b7`; pushed and verified on the remote.
+- GitHub release `https://github.com/dmuhoro/EasyTutor/releases/tag/v1.18.0` is
+  published, non-draft and non-prerelease.
+- Observed before the docs change: green CI run `46298742225` on the tag SHA and
+  production Vercel deployment `dpl_FQEUFjNzYzxzqpgCugZdXTKHtwc5` `READY` with HTTP `200`
+  on `/`. The post-merge SHA, CI run and deployment are bound in the follow-up docs change.
+- `v1.17.0` remains at tag object `96815a1f81825527392f2a912ef42e0afe78074d`, peeled
+  `3940b4e1fc494d7d98b9bc9da0d81d923c15bb72`; it was not moved.
+- Evidence: `docs/evidence/S101-v1.18.0-release-closeout.md`. STATUS, CHANGELOG,
+  README and the pre-tag evidence file were updated in the same change.
+- No product code, readiness promotion, APK rebuild, owner-gated product layer,
+  secret or live credential was introduced by this layer.

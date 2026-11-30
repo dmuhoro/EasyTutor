@@ -13,11 +13,13 @@
 
 **Live web build:** https://easytutor-ten.vercel.app
 
+**Current release:** [`v1.18.0`](https://github.com/dmuhoro/EasyTutor/releases/tag/v1.18.0) — annotated tag `a6d356599b8857666a9899f2d24ca44ddde9fce2`, peeled commit `7f21700fe7fd4c541b4ad40728777335165405b7`. The published `v1.17.0` tag remains unchanged.
+
 **Android preview build (web download):** [Download APK](https://expo.dev/artifacts/eas/pfetjd88ev51rvkroZBBvzlM5nhprZxHkI61DXn2_Hs.apk) · [build page](https://expo.dev/accounts/dmuhoro/projects/easytutor/builds/2bc96cd4-60fb-4f7b-ab50-7881785d29af) · 111,927,323 bytes · SHA-256 `33092ed6ddd8d345c021040d90fde8d5395458171a60f0754d0c303ab4990235`.
 
-This is a signed `preview` build from `main` `71b388f` after the v1.17.0 German-track integration, C13 Socratic wiring and the 1.18.0 source version. The two public Supabase config values are inlined once each and `STITCH_API_KEY` is absent; only counts were checked. EAS reported `appVersion 1.0.0` (remote app version source); the source version is 1.18.0. This is **not** a Play Store release, not the `v1.17.0` tag and not a new tag or release; no physical-device walkthrough has been performed. See `docs/evidence/S101-final-apk.md`.
+This is a signed `preview` build from `main` `71b388f` after the v1.17.0 German-track integration, C13 Socratic wiring and the 1.18.0 source version. The two public Supabase config values are inlined once each and `STITCH_API_KEY` is absent; only counts were checked. EAS reported `appVersion 1.0.0` (remote app version source); the source version is 1.18.0. This is **not** a Play Store release and not a release artifact; the current tag/release is `v1.18.0` on `main` `7f21700`. No physical-device walkthrough has been performed. See `docs/evidence/S101-final-apk.md` and `docs/evidence/S101-v1.18.0-release-closeout.md`.
 
-The live web host was observed `READY` for merged `main` commits `485bd79`, `71b388f` and `1bab683` with HTTP `200` on `/` and `/login`; no browser performance, device or live-user proof is claimed. See `docs/evidence/S101-promotion-ci-deployment.md`.
+The live web host was observed `READY` for merged `main` commits `485bd79`, `71b388f`, `1bab683` and `7f21700` (the `v1.18.0` tag SHA, deployment `dpl_FQEUFjNzYzxzqpgCugZdXTKHtwc5`) with HTTP `200` on `/` and `/login` for the earlier SHAs and on `/` for `7f21700`; no browser performance, device or live-user proof is claimed. See `docs/evidence/S101-promotion-ci-deployment.md` and `docs/evidence/S101-v1.18.0-release-closeout.md`.
 
 ---
 
@@ -301,6 +303,7 @@ G-20…G-22 in [`docs/COMPLETION_TRACKER.md`](docs/COMPLETION_TRACKER.md); see a
 | [`docs/adr/`](docs/adr/) | Architecture Decision Records (ADR-001 through ADR-010; ADR-010 supersedes ADR-002 for hosted routing) |
 | [`sprints/`](sprints/) | Sprint records; evidence under `docs/evidence/` |
 | [`CHANGELOG.md`](CHANGELOG.md) | Release history |
+| [`v1.18.0` release](https://github.com/dmuhoro/EasyTutor/releases/tag/v1.18.0) | Published release close-out for the observed `main` SHA `7f21700` |
 | [`scripts/live-proof-checklist.md`](scripts/live-proof-checklist.md) | 10 end-to-end flows to verify against real Supabase + Ollama |
 
 ---
