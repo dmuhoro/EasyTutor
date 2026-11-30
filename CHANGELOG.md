@@ -1,3 +1,23 @@
+## [Unreleased — Layer A] — 2026-11-30 — staged German content generation
+
+Owner explicitly selected A and authorised sequential work through B, C and D. Added
+`docs/adr/ADR-012-language-content-generation.md`, a 120-concept seed
+(`scripts/content/german-card-seed.json`), a pinned local-model generator
+(`scripts/content/generate-language-cards.mjs`) and a staged, `COMMUNITY`/`UNREVIEWED`
+candidate pack under `docs/evidence/`. The generator rejects malformed or single-token
+output and writes no partial file; a seed concept was made multi-word rather than lowering
+the validation minimum. A reproducibility probe changed 13 of 120 challenges under unchanged
+pinned settings, so model text is explicitly not claimed byte-reproducible; only seed, IDs,
+validation and `--verify` are. `tests/domain/language/generatedCandidate.test.ts` validates the
+candidate with the shipped `LanguagePackSchema`, includes four adversarial red controls and
+proves the shipped drill still imports only `de-a1-b1-workshop.json`. Removing the candidate
+made the test exit 1; restoring it gave 7/7 green. Suite ratchet moved by measurement from
+129 files / 690 tests to 130 files / 697 tests in `AGENTS.md`, CI and README. No content was
+promoted into the drill; Daniel's accuracy review and a separate version/tag/release
+instruction remain owner gates. B, C and D were not started as code: no licence-cleared
+documents, no attached device and no authenticated live rail credential were observed.
+Evidence: `docs/evidence/S101-A-language-content-staging.md`.
+
 ## [1.18.0] — 2026-11-30 — Sprint 101 release close-out
 
 Published the `v1.18.0` release after the owner's exact `TAG v1.18.0` instruction. The annotated tag was created on the exact current `main` SHA `7f21700fe7fd4c541b4ad40728777335165405b7`: tag object `a6d356599b8857666a9899f2d24ca44ddde9fce2`, peeled commit `7f21700fe7fd4c541b4ad40728777335165405b7`. It was pushed and verified on the remote; the GitHub release at `https://github.com/dmuhoro/EasyTutor/releases/tag/v1.18.0` is non-draft and non-prerelease. `v1.17.0` was not moved (`96815a1f81825527392f2a912ef42e0afe78074d` → `3940b4e1fc494d7d98b9bc9da0d81d923c15bb72`).

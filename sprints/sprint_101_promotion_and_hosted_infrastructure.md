@@ -92,3 +92,29 @@ created for cleanup itself; the final handover records the observed result.
   README and the pre-tag evidence file were updated in the same change.
 - No product code, readiness promotion, APK rebuild, owner-gated product layer,
   secret or live credential was introduced by this layer.
+
+## Layer 8 — owner-selected A: staged content generation · ENGINEERING DONE, PROMOTION BLOCKED
+
+- The owner explicitly selected A and authorised sequential work through B, C and D.
+- Spec first: `docs/adr/ADR-012-language-content-generation.md` records the pinned
+  generator, derived IDs, authoritative validation, staging rule and owner gates.
+- `scripts/content/german-card-seed.json` holds 120 self-authored concepts (40 per A1/A2/B1).
+  `scripts/content/generate-language-cards.mjs` generated a 120-card candidate under
+  `docs/evidence/` with pinned `gemma2:2b` digest, temperature 0 and bounded seeds.
+- Reproducibility probe: unchanged pinned settings changed 13/120 challenges, so model text is
+  explicitly not claimed byte-reproducible; only seed, IDs, validation and `--verify` are.
+  The final snapshot is timestamped `2026-11-30T16:30:43.365Z`.
+- Fail-closed proof: a single-token German output was rejected twice (primary and fallback
+  seed) and no file was written; the seed concept was made multi-word instead of weakening
+  the two-token minimum. Second run produced 120 unique cards with no fallback.
+- `tests/domain/language/generatedCandidate.test.ts` uses the shipped `LanguagePackSchema`,
+  four adversarial red controls and a staged-not-shipped source check. Removing the candidate
+  produced exit 1; restoring it produced 7/7 green.
+- No promotion: the drill still imports `de-a1-b1-workshop.json`; the candidate is
+  `COMMUNITY` and marked `UNREVIEWED`. Daniel's accuracy review and a separate
+  version/tag/release instruction remain owner gates.
+- B/C/D are not started as code: no licence-cleared documents (B), no attached device (C),
+  no authenticated live rail credential (D) was observed. Evidence:
+  `docs/evidence/S101-A-language-content-staging.md`.
+- Suite ratchet moved by measurement from 129 files / 690 tests to 130 files / 697 tests in
+  `AGENTS.md`, `.github/workflows/ci.yml` and `README.md`. No threshold was lowered.

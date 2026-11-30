@@ -203,7 +203,7 @@ All must be green before a push:
 ```bash
 npm run typecheck   # tsc --noEmit, 0 errors
 npm run lint        # eslint, 0 errors
-npm test            # vitest, 129 files / 690 tests (real-screen route smoke, one-home tab-nav, quiz reliability, Mathematics evidence gates, M1 routing/retrieval/citation proofs, answer-source + excerpt-on-tap, wired practice/tutor route truth, German pack/review/explanation/drill path, locale coverage, desktop shell + orientation, idle-startup scheduling, C13 Socratic wiring, C37 state handlers, Lighthouse and capacity controls)
+npm test            # vitest, 130 files / 697 tests (real-screen route smoke, one-home tab-nav, quiz reliability, Mathematics evidence gates, M1 routing/retrieval/citation proofs, answer-source + excerpt-on-tap, wired practice/tutor route truth, German pack/review/explanation/drill path, locale coverage, desktop shell + orientation, idle-startup scheduling, C13 Socratic wiring, C37 state handlers, Lighthouse and capacity controls)
 npm run test:auth-flow  # live local Supabase Auth + Mailpit proof (needs local Supabase running)
 npm run e2e:smoke       # no-backend 390px route/PWA smoke (9 tests; also runs in CI)
 npm run e2e:full        # real 390px app + local Supabase (5 tests; needs local stack)
@@ -300,9 +300,11 @@ G-20…G-22 in [`docs/COMPLETION_TRACKER.md`](docs/COMPLETION_TRACKER.md); see a
 | [`CONSTITUTION.md`](CONSTITUTION.md) | Execution-safety doctrine (Articles I–VII) |
 | [`STATUS.md`](STATUS.md) | Verified live / stubbed / blocked state (single source of truth for present state) |
 | [`docs/COMPLETION_TRACKER.md`](docs/COMPLETION_TRACKER.md) | Single source of truth for remaining work, priority, cross-device gaps and 80/20 effort estimate |
-| [`docs/adr/`](docs/adr/) | Architecture Decision Records (ADR-001 through ADR-010; ADR-010 supersedes ADR-002 for hosted routing) |
+| [`docs/adr/`](docs/adr/) | Architecture Decision Records (ADR-001 through ADR-012; ADR-010 supersedes ADR-002 for hosted routing) |
 | [`sprints/`](sprints/) | Sprint records; evidence under `docs/evidence/` |
 | [`CHANGELOG.md`](CHANGELOG.md) | Release history |
+| [`ADR-012`](docs/adr/ADR-012-language-content-generation.md) | Pinned-parameter German content generation; staged, human-review gated |
+| [`Layer A staging evidence`](docs/evidence/S101-A-language-content-staging.md) | 120-card unreviewed candidate; observed blockers for B/C/D |
 | [`v1.18.0` release](https://github.com/dmuhoro/EasyTutor/releases/tag/v1.18.0) | Published release close-out for the observed `main` SHA `7f21700` |
 | [`scripts/live-proof-checklist.md`](scripts/live-proof-checklist.md) | 10 end-to-end flows to verify against real Supabase + Ollama |
 

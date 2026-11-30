@@ -1,0 +1,2750 @@
+{
+  "packId": "de-kfz-generated-candidate",
+  "title": "Deutsch für Kfz-Mechatronik — generated candidate (UNREVIEWED)",
+  "targetLanguage": "de",
+  "subjectId": "sd-german",
+  "source_status": "COMMUNITY",
+  "version": "0.1.0",
+  "provenance": "STAGED CANDIDATE — UNREVIEWED — NOT IMPORTED BY THE SHIPPED DRILL. Generated 2026-11-30T16:30:43.365Z by local Ollama model gemma2:2b digest 8ccf136fdd5298f3ffe2d69862750ea7fb56555fa4d5b18c04e3fa4d82ee09d7, temperature 0, base seed 7000, fallback seed 17000 for batches [none], schema-constrained batches of 5; single-token output is rejected, never accepted. MODEL OUTPUT IS NOT BYTE-REPRODUCIBLE: this run is pinned by its timestamp and parameters; only ids, seed, validation and --verify checks are deterministic. This is a review snapshot, not generated truth. Self-authored English seed concepts; no DW, Goethe, telc or KICD material copied or implied. Human review by Daniel is required before any promotion; no OFFICIAL claim is made.",
+  "units": [
+    {
+      "unitId": "sd-german:degen-a1",
+      "title": "A1 — generated candidate (unreviewed)",
+      "cefrLevel": "A1",
+      "challenges": [
+        {
+          "id": "degen-a1-001",
+          "lexemeId": "lex-degen-good-morning-001",
+          "cefrLevel": "A1",
+          "topicTag": "greetings",
+          "type": "word_bank",
+          "promptEn": "Assemble: Good morning.",
+          "targetTokens": [
+            "Guten",
+            "Morgen"
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Guten Morgen",
+          "grammarNote": "Formal greeting, used in the morning."
+        },
+        {
+          "id": "degen-a1-002",
+          "lexemeId": "lex-degen-my-name-is-daniel-002",
+          "cefrLevel": "A1",
+          "topicTag": "greetings",
+          "type": "word_bank",
+          "promptEn": "Assemble: My name is Daniel.",
+          "targetTokens": [
+            "Mein",
+            "Name",
+            "ist",
+            "Daniel"
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Mein Name ist Daniel",
+          "grammarNote": "Introduces yourself."
+        },
+        {
+          "id": "degen-a1-003",
+          "lexemeId": "lex-degen-nice-to-meet-you-003",
+          "cefrLevel": "A1",
+          "topicTag": "greetings",
+          "type": "word_bank",
+          "promptEn": "Assemble: Nice to meet you.",
+          "targetTokens": [
+            "Es",
+            "freut",
+            "sich,",
+            "Sie",
+            "kennen",
+            "zu",
+            "lernen"
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Es freut sich, Sie kennen zu lernen",
+          "grammarNote": "Formal way to say 'Nice to meet you'."
+        },
+        {
+          "id": "degen-a1-004",
+          "lexemeId": "lex-degen-how-are-you-today-004",
+          "cefrLevel": "A1",
+          "topicTag": "greetings",
+          "type": "word_bank",
+          "promptEn": "Assemble: How are you today?",
+          "targetTokens": [
+            "Wie",
+            "geht",
+            "es",
+            "dir",
+            "heute?"
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Wie geht es dir heute?",
+          "grammarNote": "Informal way to ask 'How are you?'"
+        },
+        {
+          "id": "degen-a1-005",
+          "lexemeId": "lex-degen-see-you-tomorrow-005",
+          "cefrLevel": "A1",
+          "topicTag": "greetings",
+          "type": "word_bank",
+          "promptEn": "Assemble: See you tomorrow.",
+          "targetTokens": [
+            "Bis",
+            "morgen"
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Bis morgen",
+          "grammarNote": "Informal way to say 'See you tomorrow'."
+        },
+        {
+          "id": "degen-a1-006",
+          "lexemeId": "lex-degen-i-work-in-the-workshop-006",
+          "cefrLevel": "A1",
+          "topicTag": "workshop",
+          "type": "word_bank",
+          "promptEn": "Assemble: I work in the workshop.",
+          "targetTokens": [
+            "Ich",
+            "arbeite",
+            "im",
+            "Werkstatt."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Ich arbeite im Werkstatt.",
+          "grammarNote": "This is a simple statement about your work location."
+        },
+        {
+          "id": "degen-a1-007",
+          "lexemeId": "lex-degen-the-workshop-is-open-007",
+          "cefrLevel": "A1",
+          "topicTag": "workshop",
+          "type": "word_bank",
+          "promptEn": "Assemble: The workshop is open.",
+          "targetTokens": [
+            "Die",
+            "Werkstatt",
+            "ist",
+            "offen."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Die Werkstatt ist offen.",
+          "grammarNote": "This means the workshop is open for business."
+        },
+        {
+          "id": "degen-a1-008",
+          "lexemeId": "lex-degen-i-am-a-mechanic-008",
+          "cefrLevel": "A1",
+          "topicTag": "workshop",
+          "type": "word_bank",
+          "promptEn": "Assemble: I am a mechanic.",
+          "targetTokens": [
+            "Ich",
+            "bin",
+            "Mechaniker."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Ich bin Mechaniker.",
+          "grammarNote": "This is a statement about your profession."
+        },
+        {
+          "id": "degen-a1-009",
+          "lexemeId": "lex-degen-we-start-at-seven-009",
+          "cefrLevel": "A1",
+          "topicTag": "workshop",
+          "type": "word_bank",
+          "promptEn": "Assemble: We start at seven.",
+          "targetTokens": [
+            "Wir",
+            "beginnen",
+            "um",
+            "sieben."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Wir beginnen um sieben.",
+          "grammarNote": "This means the team starts at 7 PM."
+        },
+        {
+          "id": "degen-a1-010",
+          "lexemeId": "lex-degen-the-team-is-here-010",
+          "cefrLevel": "A1",
+          "topicTag": "workshop",
+          "type": "word_bank",
+          "promptEn": "Assemble: The team is here.",
+          "targetTokens": [
+            "Die",
+            "Mannschaft",
+            "ist",
+            "hier."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Die Mannschaft ist hier.",
+          "grammarNote": "This means the team is present."
+        },
+        {
+          "id": "degen-a1-011",
+          "lexemeId": "lex-degen-the-engine-runs-quietly-011",
+          "cefrLevel": "A1",
+          "topicTag": "kfz-engine",
+          "type": "word_bank",
+          "promptEn": "Assemble: The engine runs quietly.",
+          "targetTokens": [
+            "Der",
+            "Motor",
+            "läuft",
+            "leise."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Der Motor läuft leise.",
+          "grammarNote": "The verb 'laufen' can be used for both 'run' and 'flow'"
+        },
+        {
+          "id": "degen-a1-012",
+          "lexemeId": "lex-degen-the-motor-is-cold-012",
+          "cefrLevel": "A1",
+          "topicTag": "kfz-engine",
+          "type": "word_bank",
+          "promptEn": "Assemble: The motor is cold.",
+          "targetTokens": [
+            "Der",
+            "Motor",
+            "ist",
+            "kalt."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Der Motor ist kalt.",
+          "grammarNote": "The verb 'sein' is used to describe the state of something"
+        },
+        {
+          "id": "degen-a1-013",
+          "lexemeId": "lex-degen-i-check-the-engine-013",
+          "cefrLevel": "A1",
+          "topicTag": "kfz-engine",
+          "type": "word_bank",
+          "promptEn": "Assemble: I check the engine.",
+          "targetTokens": [
+            "Ich",
+            "schaue",
+            "den",
+            "Motor",
+            "an."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Ich schaue den Motor an.",
+          "grammarNote": "The verb 'schauen' means 'look'"
+        },
+        {
+          "id": "degen-a1-014",
+          "lexemeId": "lex-degen-the-engine-needs-oil-014",
+          "cefrLevel": "A1",
+          "topicTag": "kfz-engine",
+          "type": "word_bank",
+          "promptEn": "Assemble: The engine needs oil.",
+          "targetTokens": [
+            "Der",
+            "Motor",
+            "braucht",
+            "Öl."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Der Motor braucht Öl.",
+          "grammarNote": "The verb 'benötigen' means 'need'"
+        },
+        {
+          "id": "degen-a1-015",
+          "lexemeId": "lex-degen-the-belt-is-tight-015",
+          "cefrLevel": "A1",
+          "topicTag": "kfz-engine",
+          "type": "word_bank",
+          "promptEn": "Assemble: The belt is tight.",
+          "targetTokens": [
+            "Die",
+            "Riemen",
+            "sind",
+            "fest."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Die Riemen sind fest.",
+          "grammarNote": "The verb 'sein' is used to describe the state of something"
+        },
+        {
+          "id": "degen-a1-016",
+          "lexemeId": "lex-degen-the-battery-is-weak-016",
+          "cefrLevel": "A1",
+          "topicTag": "kfz-electrics",
+          "type": "word_bank",
+          "promptEn": "Assemble: The battery is weak.",
+          "targetTokens": [
+            "Die",
+            "Batterie",
+            "ist",
+            "schwach."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Die Batterie ist schwach.",
+          "grammarNote": "The battery is weak."
+        },
+        {
+          "id": "degen-a1-017",
+          "lexemeId": "lex-degen-i-test-the-cable-017",
+          "cefrLevel": "A1",
+          "topicTag": "kfz-electrics",
+          "type": "word_bank",
+          "promptEn": "Assemble: I test the cable.",
+          "targetTokens": [
+            "Ich",
+            "teste",
+            "den",
+            "Kabel."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Ich teste den Kabel.",
+          "grammarNote": "I test the cable."
+        },
+        {
+          "id": "degen-a1-018",
+          "lexemeId": "lex-degen-the-light-is-on-018",
+          "cefrLevel": "A1",
+          "topicTag": "kfz-electrics",
+          "type": "word_bank",
+          "promptEn": "Assemble: The light is on.",
+          "targetTokens": [
+            "Die",
+            "Lampe",
+            "ist",
+            "an."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Die Lampe ist an.",
+          "grammarNote": "The light is on."
+        },
+        {
+          "id": "degen-a1-019",
+          "lexemeId": "lex-degen-the-fuse-is-broken-019",
+          "cefrLevel": "A1",
+          "topicTag": "kfz-electrics",
+          "type": "word_bank",
+          "promptEn": "Assemble: The fuse is broken.",
+          "targetTokens": [
+            "Der",
+            "Sicherung",
+            "ist",
+            "gebrochen."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Der Sicherung ist gebrochen.",
+          "grammarNote": "The fuse is broken."
+        },
+        {
+          "id": "degen-a1-020",
+          "lexemeId": "lex-degen-we-charge-the-battery-020",
+          "cefrLevel": "A1",
+          "topicTag": "kfz-electrics",
+          "type": "word_bank",
+          "promptEn": "Assemble: We charge the battery.",
+          "targetTokens": [
+            "Wir",
+            "laden",
+            "die",
+            "Batterie",
+            "auf."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Wir laden die Batterie auf.",
+          "grammarNote": "We charge the battery."
+        },
+        {
+          "id": "degen-a1-021",
+          "lexemeId": "lex-degen-i-need-a-wrench-021",
+          "cefrLevel": "A1",
+          "topicTag": "tools",
+          "type": "word_bank",
+          "promptEn": "Assemble: I need a wrench.",
+          "targetTokens": [
+            "Ich",
+            "brauche",
+            "eine",
+            "Schraubendreher."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Ich brauche eine Schraubendreher.",
+          "grammarNote": "The word 'Schraubendreher' is a tool, and 'Benötige' means 'need'"
+        },
+        {
+          "id": "degen-a1-022",
+          "lexemeId": "lex-degen-the-screwdriver-is-on-the-table-022",
+          "cefrLevel": "A1",
+          "topicTag": "tools",
+          "type": "word_bank",
+          "promptEn": "Assemble: The screwdriver is on the table.",
+          "targetTokens": [
+            "Der",
+            "Schraubendreher",
+            "ist",
+            "auf",
+            "dem",
+            "Tisch."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Der Schraubendreher ist auf dem Tisch.",
+          "grammarNote": "The word 'auf dem Tisch' means 'on the table'"
+        },
+        {
+          "id": "degen-a1-023",
+          "lexemeId": "lex-degen-this-is-a-hammer-023",
+          "cefrLevel": "A1",
+          "topicTag": "tools",
+          "type": "word_bank",
+          "promptEn": "Assemble: This is a hammer.",
+          "targetTokens": [
+            "Das",
+            "ist",
+            "ein",
+            "Hammer."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Das ist ein Hammer.",
+          "grammarNote": "The word 'Hammer' is a tool, and 'ist' means 'is'"
+        },
+        {
+          "id": "degen-a1-024",
+          "lexemeId": "lex-degen-the-tool-is-heavy-024",
+          "cefrLevel": "A1",
+          "topicTag": "tools",
+          "type": "word_bank",
+          "promptEn": "Assemble: The tool is heavy.",
+          "targetTokens": [
+            "Das",
+            "Werkzeug",
+            "ist",
+            "schwer."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Motor"
+          ],
+          "ttsTextDe": "Das Werkzeug ist schwer.",
+          "grammarNote": "The word 'Schwer' means 'heavy'"
+        },
+        {
+          "id": "degen-a1-025",
+          "lexemeId": "lex-degen-i-put-down-the-tool-025",
+          "cefrLevel": "A1",
+          "topicTag": "tools",
+          "type": "word_bank",
+          "promptEn": "Assemble: I put down the tool.",
+          "targetTokens": [
+            "Ich",
+            "lege",
+            "das",
+            "Werkzeug",
+            "ab."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Motor"
+          ],
+          "ttsTextDe": "Ich lege das Werkzeug ab.",
+          "grammarNote": "The word 'lege' means 'put down'"
+        },
+        {
+          "id": "degen-a1-026",
+          "lexemeId": "lex-degen-put-on-the-gloves-026",
+          "cefrLevel": "A1",
+          "topicTag": "safety",
+          "type": "word_bank",
+          "promptEn": "Assemble: Put on the gloves.",
+          "targetTokens": [
+            "Die",
+            "Handschuhe",
+            "anziehen"
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Die Handschuhe anziehen",
+          "grammarNote": "Put on the gloves."
+        },
+        {
+          "id": "degen-a1-027",
+          "lexemeId": "lex-degen-wear-the-goggles-027",
+          "cefrLevel": "A1",
+          "topicTag": "safety",
+          "type": "word_bank",
+          "promptEn": "Assemble: Wear the goggles.",
+          "targetTokens": [
+            "Die",
+            "Schutzbrille",
+            "tragen"
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Die Schutzbrille tragen",
+          "grammarNote": "Wear the goggles."
+        },
+        {
+          "id": "degen-a1-028",
+          "lexemeId": "lex-degen-the-floor-is-wet-028",
+          "cefrLevel": "A1",
+          "topicTag": "safety",
+          "type": "word_bank",
+          "promptEn": "Assemble: The floor is wet.",
+          "targetTokens": [
+            "Der",
+            "Boden",
+            "ist",
+            "nass"
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Der Boden ist nass",
+          "grammarNote": "The floor is wet."
+        },
+        {
+          "id": "degen-a1-029",
+          "lexemeId": "lex-degen-be-careful-with-the-tool-029",
+          "cefrLevel": "A1",
+          "topicTag": "safety",
+          "type": "word_bank",
+          "promptEn": "Assemble: Be careful with the tool.",
+          "targetTokens": [
+            "Vorsicht",
+            "mit",
+            "der",
+            "Werkzeuge"
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Vorsicht mit der Werkzeuge",
+          "grammarNote": "Be careful with the tool."
+        },
+        {
+          "id": "degen-a1-030",
+          "lexemeId": "lex-degen-this-is-dangerous-030",
+          "cefrLevel": "A1",
+          "topicTag": "safety",
+          "type": "word_bank",
+          "promptEn": "Assemble: This is dangerous.",
+          "targetTokens": [
+            "Das",
+            "ist",
+            "gefährlich"
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Das ist gefährlich",
+          "grammarNote": "This is dangerous."
+        },
+        {
+          "id": "degen-a1-031",
+          "lexemeId": "lex-degen-one-car-is-ready-031",
+          "cefrLevel": "A1",
+          "topicTag": "numbers",
+          "type": "word_bank",
+          "promptEn": "Assemble: One car is ready.",
+          "targetTokens": [
+            "Ein",
+            "Auto",
+            "ist",
+            "fertig."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Ein Auto ist fertig.",
+          "grammarNote": "Simple present tense, 'ist'"
+        },
+        {
+          "id": "degen-a1-032",
+          "lexemeId": "lex-degen-two-wheels-are-missing-032",
+          "cefrLevel": "A1",
+          "topicTag": "numbers",
+          "type": "word_bank",
+          "promptEn": "Assemble: Two wheels are missing.",
+          "targetTokens": [
+            "Zwei",
+            "Räder",
+            "fehlen."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Zwei Räder fehlen.",
+          "grammarNote": "Infinitive, 'fehlen'"
+        },
+        {
+          "id": "degen-a1-033",
+          "lexemeId": "lex-degen-we-have-ten-bolts-033",
+          "cefrLevel": "A1",
+          "topicTag": "numbers",
+          "type": "word_bank",
+          "promptEn": "Assemble: We have ten bolts.",
+          "targetTokens": [
+            "Wir",
+            "haben",
+            "zehn",
+            "Bolzen."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Wir haben zehn Bolzen.",
+          "grammarNote": "Plural noun, 'Bolzen'"
+        },
+        {
+          "id": "degen-a1-034",
+          "lexemeId": "lex-degen-the-first-shift-starts-now-034",
+          "cefrLevel": "A1",
+          "topicTag": "numbers",
+          "type": "word_bank",
+          "promptEn": "Assemble: The first shift starts now.",
+          "targetTokens": [
+            "Die",
+            "erste",
+            "Schicht",
+            "beginnt",
+            "jetzt."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Die erste Schicht beginnt jetzt.",
+          "grammarNote": "Present tense, 'beginnt'"
+        },
+        {
+          "id": "degen-a1-035",
+          "lexemeId": "lex-degen-it-costs-twenty-euros-035",
+          "cefrLevel": "A1",
+          "topicTag": "numbers",
+          "type": "word_bank",
+          "promptEn": "Assemble: It costs twenty euros.",
+          "targetTokens": [
+            "Es",
+            "kostet",
+            "zwanzig",
+            "Euro."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Es kostet zwanzig Euro.",
+          "grammarNote": "Infinitive, 'kosten'"
+        },
+        {
+          "id": "degen-a1-036",
+          "lexemeId": "lex-degen-it-is-eight-o-clock-036",
+          "cefrLevel": "A1",
+          "topicTag": "time",
+          "type": "word_bank",
+          "promptEn": "Assemble: It is eight o'clock.",
+          "targetTokens": [
+            "Es",
+            "ist",
+            "acht",
+            "Uhr."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Es ist acht Uhr.",
+          "grammarNote": "This is a simple statement of time."
+        },
+        {
+          "id": "degen-a1-037",
+          "lexemeId": "lex-degen-the-break-is-at-noon-037",
+          "cefrLevel": "A1",
+          "topicTag": "time",
+          "type": "word_bank",
+          "promptEn": "Assemble: The break is at noon.",
+          "targetTokens": [
+            "Die",
+            "Pause",
+            "ist",
+            "um",
+            "zwölf",
+            "Uhr."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Die Pause ist um zwölf Uhr.",
+          "grammarNote": "This is a statement about the time of a break."
+        },
+        {
+          "id": "degen-a1-038",
+          "lexemeId": "lex-degen-i-arrive-early-038",
+          "cefrLevel": "A1",
+          "topicTag": "time",
+          "type": "word_bank",
+          "promptEn": "Assemble: I arrive early.",
+          "targetTokens": [
+            "Ich",
+            "komme",
+            "früh",
+            "an."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Ich komme früh an.",
+          "grammarNote": "This is a statement about arriving early."
+        },
+        {
+          "id": "degen-a1-039",
+          "lexemeId": "lex-degen-the-job-takes-an-hour-039",
+          "cefrLevel": "A1",
+          "topicTag": "time",
+          "type": "word_bank",
+          "promptEn": "Assemble: The job takes an hour.",
+          "targetTokens": [
+            "Die",
+            "Arbeit",
+            "dauert",
+            "eine",
+            "Stunde."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Die Arbeit dauert eine Stunde.",
+          "grammarNote": "This is a statement about the duration of a job."
+        },
+        {
+          "id": "degen-a1-040",
+          "lexemeId": "lex-degen-we-finish-at-five-040",
+          "cefrLevel": "A1",
+          "topicTag": "time",
+          "type": "word_bank",
+          "promptEn": "Assemble: We finish at five.",
+          "targetTokens": [
+            "Wir",
+            "beenden",
+            "um",
+            "fünf",
+            "Uhr."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Wir beenden um fünf Uhr.",
+          "grammarNote": "This is a statement about finishing at a specific time."
+        }
+      ]
+    },
+    {
+      "unitId": "sd-german:degen-a2",
+      "title": "A2 — generated candidate (unreviewed)",
+      "cefrLevel": "A2",
+      "challenges": [
+        {
+          "id": "degen-a2-041",
+          "lexemeId": "lex-degen-i-check-the-tyres-every-morning-041",
+          "cefrLevel": "A2",
+          "topicTag": "routines",
+          "type": "word_bank",
+          "promptEn": "Assemble: I check the tyres every morning.",
+          "targetTokens": [
+            "Ich",
+            "überprüfe",
+            "die",
+            "Reifen",
+            "jeden",
+            "Morgen."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Ich überprüfe die Reifen jeden Morgen.",
+          "grammarNote": "Subject-verb agreement"
+        },
+        {
+          "id": "degen-a2-042",
+          "lexemeId": "lex-degen-we-clean-the-workshop-after-work-042",
+          "cefrLevel": "A2",
+          "topicTag": "routines",
+          "type": "word_bank",
+          "promptEn": "Assemble: We clean the workshop after work.",
+          "targetTokens": [
+            "Wir",
+            "putzen",
+            "die",
+            "Werkstatt",
+            "nach",
+            "dem",
+            "Arbeit."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Wir putzen die Werkstatt nach dem Arbeit.",
+          "grammarNote": "Verb conjugation, 'wir'"
+        },
+        {
+          "id": "degen-a2-043",
+          "lexemeId": "lex-degen-she-writes-the-report-each-day-043",
+          "cefrLevel": "A2",
+          "topicTag": "routines",
+          "type": "word_bank",
+          "promptEn": "Assemble: She writes the report each day.",
+          "targetTokens": [
+            "Sie",
+            "schreibt",
+            "den",
+            "Bericht",
+            "jeden",
+            "Tag."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Sie schreibt den Bericht jeden Tag.",
+          "grammarNote": "Subject-verb agreement, 'sie'"
+        },
+        {
+          "id": "degen-a2-044",
+          "lexemeId": "lex-degen-he-orders-new-parts-weekly-044",
+          "cefrLevel": "A2",
+          "topicTag": "routines",
+          "type": "word_bank",
+          "promptEn": "Assemble: He orders new parts weekly.",
+          "targetTokens": [
+            "Er",
+            "bestellt",
+            "neue",
+            "Teile",
+            "wöchentlich."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Er bestellt neue Teile wöchentlich.",
+          "grammarNote": "Subject-verb agreement, 'er'"
+        },
+        {
+          "id": "degen-a2-045",
+          "lexemeId": "lex-degen-they-meet-before-the-shift-045",
+          "cefrLevel": "A2",
+          "topicTag": "routines",
+          "type": "word_bank",
+          "promptEn": "Assemble: They meet before the shift.",
+          "targetTokens": [
+            "Sie",
+            "treffen",
+            "sich",
+            "vor",
+            "der",
+            "Schicht."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Sie treffen sich vor der Schicht.",
+          "grammarNote": "Verb conjugation, 'sie'"
+        },
+        {
+          "id": "degen-a2-046",
+          "lexemeId": "lex-degen-i-have-worked-with-this-tool-before-046",
+          "cefrLevel": "A2",
+          "topicTag": "tools",
+          "type": "word_bank",
+          "promptEn": "Assemble: I have worked with this tool before.",
+          "targetTokens": [
+            "Ich",
+            "habe",
+            "mit",
+            "dieser",
+            "Werkzeug",
+            "schon",
+            "gearbeitet."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Motor"
+          ],
+          "ttsTextDe": "Ich habe mit dieser Werkzeug schon gearbeitet.",
+          "grammarNote": "This translates to 'I have worked with this tool before'"
+        },
+        {
+          "id": "degen-a2-047",
+          "lexemeId": "lex-degen-the-wrench-was-too-small-047",
+          "cefrLevel": "A2",
+          "topicTag": "tools",
+          "type": "word_bank",
+          "promptEn": "Assemble: The wrench was too small.",
+          "targetTokens": [
+            "Die",
+            "Schlüssel",
+            "waren",
+            "zu",
+            "klein."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Die Schlüssel waren zu klein.",
+          "grammarNote": "This translates to 'The wrench was too small'"
+        },
+        {
+          "id": "degen-a2-048",
+          "lexemeId": "lex-degen-please-hand-me-the-socket-set-048",
+          "cefrLevel": "A2",
+          "topicTag": "tools",
+          "type": "word_bank",
+          "promptEn": "Assemble: Please hand me the socket set.",
+          "targetTokens": [
+            "Bitte",
+            "gib",
+            "mir",
+            "die",
+            "Schraubendreher."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Bitte gib mir die Schraubendreher.",
+          "grammarNote": "This translates to 'Please hand me the socket set'"
+        },
+        {
+          "id": "degen-a2-049",
+          "lexemeId": "lex-degen-we-keep-the-tools-in-the-cabinet-049",
+          "cefrLevel": "A2",
+          "topicTag": "tools",
+          "type": "word_bank",
+          "promptEn": "Assemble: We keep the tools in the cabinet.",
+          "targetTokens": [
+            "Wir",
+            "verstauen",
+            "die",
+            "Werkzeuge",
+            "im",
+            "Schrank."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Wir verstauen die Werkzeuge im Schrank.",
+          "grammarNote": "This translates to 'We keep the tools in the cabinet'"
+        },
+        {
+          "id": "degen-a2-050",
+          "lexemeId": "lex-degen-this-gauge-is-easy-to-use-050",
+          "cefrLevel": "A2",
+          "topicTag": "tools",
+          "type": "word_bank",
+          "promptEn": "Assemble: This gauge is easy to use.",
+          "targetTokens": [
+            "Dieser",
+            "Messgerät",
+            "ist",
+            "einfach",
+            "zu",
+            "bedienen."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Dieser Messgerät ist einfach zu bedienen.",
+          "grammarNote": "This translates to 'This gauge is easy to use'"
+        },
+        {
+          "id": "degen-a2-051",
+          "lexemeId": "lex-degen-always-lock-the-lift-before-you-work-051",
+          "cefrLevel": "A2",
+          "topicTag": "safety",
+          "type": "word_bank",
+          "promptEn": "Assemble: Always lock the lift before you work.",
+          "targetTokens": [
+            "Immer",
+            "die",
+            "Aufzugtür",
+            "schließen,",
+            "bevor",
+            "Sie",
+            "arbeiten."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Immer die Aufzugtür schließen, bevor Sie arbeiten.",
+          "grammarNote": "Always lock the lift before you work."
+        },
+        {
+          "id": "degen-a2-052",
+          "lexemeId": "lex-degen-the-warning-sign-was-not-visible-052",
+          "cefrLevel": "A2",
+          "topicTag": "safety",
+          "type": "word_bank",
+          "promptEn": "Assemble: The warning sign was not visible.",
+          "targetTokens": [
+            "Die",
+            "Warnung",
+            "war",
+            "nicht",
+            "sichtbar."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Die Warnung war nicht sichtbar.",
+          "grammarNote": "The warning sign was not visible."
+        },
+        {
+          "id": "degen-a2-053",
+          "lexemeId": "lex-degen-we-tested-the-alarm-last-week-053",
+          "cefrLevel": "A2",
+          "topicTag": "safety",
+          "type": "word_bank",
+          "promptEn": "Assemble: We tested the alarm last week.",
+          "targetTokens": [
+            "Wir",
+            "haben",
+            "die",
+            "Alarmanlage",
+            "letzte",
+            "Woche",
+            "getestet."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Wir haben die Alarmanlage letzte Woche getestet.",
+          "grammarNote": "We tested the alarm last week."
+        },
+        {
+          "id": "degen-a2-054",
+          "lexemeId": "lex-degen-do-not-touch-the-hot-pipe-054",
+          "cefrLevel": "A2",
+          "topicTag": "safety",
+          "type": "word_bank",
+          "promptEn": "Assemble: Do not touch the hot pipe.",
+          "targetTokens": [
+            "Vermeiden",
+            "Sie",
+            "den",
+            "heißen",
+            "Rohr."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Vermeiden Sie den heißen Rohr.",
+          "grammarNote": "Do not touch the hot pipe."
+        },
+        {
+          "id": "degen-a2-055",
+          "lexemeId": "lex-degen-he-forgot-his-helmet-yesterday-055",
+          "cefrLevel": "A2",
+          "topicTag": "safety",
+          "type": "word_bank",
+          "promptEn": "Assemble: He forgot his helmet yesterday.",
+          "targetTokens": [
+            "Er",
+            "hat",
+            "sein",
+            "Helm",
+            "gestern",
+            "vergessen."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Er hat sein Helm gestern vergessen.",
+          "grammarNote": "He forgot his helmet yesterday."
+        },
+        {
+          "id": "degen-a2-056",
+          "lexemeId": "lex-degen-my-colleague-speaks-german-at-work-056",
+          "cefrLevel": "A2",
+          "topicTag": "workplace",
+          "type": "word_bank",
+          "promptEn": "Assemble: My colleague speaks German at work.",
+          "targetTokens": [
+            "Mein",
+            "Kollege",
+            "spricht",
+            "Deutsch",
+            "im",
+            "Büro."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Mein Kollege spricht Deutsch im Büro.",
+          "grammarNote": "This translates to 'My colleague speaks German at work.'"
+        },
+        {
+          "id": "degen-a2-057",
+          "lexemeId": "lex-degen-the-manager-asked-for-a-checklist-057",
+          "cefrLevel": "A2",
+          "topicTag": "workplace",
+          "type": "word_bank",
+          "promptEn": "Assemble: The manager asked for a checklist.",
+          "targetTokens": [
+            "Der",
+            "Chef",
+            "hat",
+            "eine",
+            "Checkliste",
+            "gewünscht."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Der Chef hat eine Checkliste gewünscht.",
+          "grammarNote": "This translates to 'The manager asked for a checklist.'"
+        },
+        {
+          "id": "degen-a2-058",
+          "lexemeId": "lex-degen-we-discussed-the-repair-with-the-customer-058",
+          "cefrLevel": "A2",
+          "topicTag": "workplace",
+          "type": "word_bank",
+          "promptEn": "Assemble: We discussed the repair with the customer.",
+          "targetTokens": [
+            "Wir",
+            "haben",
+            "den",
+            "Reparatur",
+            "mit",
+            "dem",
+            "Kunden",
+            "besprochen."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Wir haben den Reparatur mit dem Kunden besprochen.",
+          "grammarNote": "This translates to 'We discussed the repair with the customer.'"
+        },
+        {
+          "id": "degen-a2-059",
+          "lexemeId": "lex-degen-i-learned-a-new-procedure-today-059",
+          "cefrLevel": "A2",
+          "topicTag": "workplace",
+          "type": "word_bank",
+          "promptEn": "Assemble: I learned a new procedure today.",
+          "targetTokens": [
+            "Ich",
+            "habe",
+            "heute",
+            "ein",
+            "neues",
+            "Verfahren",
+            "gelernt."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Ich habe heute ein neues Verfahren gelernt.",
+          "grammarNote": "This translates to 'I learned a new procedure today.'"
+        },
+        {
+          "id": "degen-a2-060",
+          "lexemeId": "lex-degen-the-training-starts-next-monday-060",
+          "cefrLevel": "A2",
+          "topicTag": "workplace",
+          "type": "word_bank",
+          "promptEn": "Assemble: The training starts next Monday.",
+          "targetTokens": [
+            "Die",
+            "Schulung",
+            "beginnt",
+            "nächste",
+            "Montag."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Die Schulung beginnt nächste Montag.",
+          "grammarNote": "This translates to 'The training starts next Monday.'"
+        },
+        {
+          "id": "degen-a2-061",
+          "lexemeId": "lex-degen-the-lift-is-behind-the-car-061",
+          "cefrLevel": "A2",
+          "topicTag": "directions",
+          "type": "word_bank",
+          "promptEn": "Assemble: The lift is behind the car.",
+          "targetTokens": [
+            "Die",
+            "Aufzug",
+            "ist",
+            "hinter",
+            "dem",
+            "Auto."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Die Aufzug ist hinter dem Auto.",
+          "grammarNote": "The Aufzug is behind the car."
+        },
+        {
+          "id": "degen-a2-062",
+          "lexemeId": "lex-degen-go-to-the-second-door-062",
+          "cefrLevel": "A2",
+          "topicTag": "directions",
+          "type": "word_bank",
+          "promptEn": "Assemble: Go to the second door.",
+          "targetTokens": [
+            "Gehe",
+            "zum",
+            "zweiten",
+            "Tür."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Gehe zum zweiten Tür.",
+          "grammarNote": "Go to the second door."
+        },
+        {
+          "id": "degen-a2-063",
+          "lexemeId": "lex-degen-the-storage-room-is-on-the-left-063",
+          "cefrLevel": "A2",
+          "topicTag": "directions",
+          "type": "word_bank",
+          "promptEn": "Assemble: The storage room is on the left.",
+          "targetTokens": [
+            "Die",
+            "Lagerraum",
+            "ist",
+            "links."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Die Lagerraum ist links.",
+          "grammarNote": "The storage room is on the left."
+        },
+        {
+          "id": "degen-a2-064",
+          "lexemeId": "lex-degen-turn-right-at-the-corner-064",
+          "cefrLevel": "A2",
+          "topicTag": "directions",
+          "type": "word_bank",
+          "promptEn": "Assemble: Turn right at the corner.",
+          "targetTokens": [
+            "Drehe",
+            "rechts",
+            "an",
+            "der",
+            "Ecke."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Drehe rechts an der Ecke.",
+          "grammarNote": "Turn right at the corner."
+        },
+        {
+          "id": "degen-a2-065",
+          "lexemeId": "lex-degen-the-office-is-upstairs-065",
+          "cefrLevel": "A2",
+          "topicTag": "directions",
+          "type": "word_bank",
+          "promptEn": "Assemble: The office is upstairs.",
+          "targetTokens": [
+            "Das",
+            "Büro",
+            "ist",
+            "im",
+            "Obergeschoss."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Das Büro ist im Obergeschoss.",
+          "grammarNote": "The office is upstairs."
+        },
+        {
+          "id": "degen-a2-066",
+          "lexemeId": "lex-degen-we-replaced-the-air-filter-066",
+          "cefrLevel": "A2",
+          "topicTag": "parts",
+          "type": "word_bank",
+          "promptEn": "Assemble: We replaced the air filter.",
+          "targetTokens": [
+            "Wir",
+            "haben",
+            "den",
+            "Luftfilter",
+            "ausgetauscht."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Wir haben den Luftfilter ausgetauscht.",
+          "grammarNote": "Subject-verb agreement"
+        },
+        {
+          "id": "degen-a2-067",
+          "lexemeId": "lex-degen-the-brake-pads-are-worn-067",
+          "cefrLevel": "A2",
+          "topicTag": "parts",
+          "type": "word_bank",
+          "promptEn": "Assemble: The brake pads are worn.",
+          "targetTokens": [
+            "Die",
+            "Brembo-Pads",
+            "sind",
+            "verschlissen."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Die Brembo-Pads sind verschlissen.",
+          "grammarNote": "Verb conjugation"
+        },
+        {
+          "id": "degen-a2-068",
+          "lexemeId": "lex-degen-this-part-does-not-fit-068",
+          "cefrLevel": "A2",
+          "topicTag": "parts",
+          "type": "word_bank",
+          "promptEn": "Assemble: This part does not fit.",
+          "targetTokens": [
+            "Dieser",
+            "Teil",
+            "passt",
+            "nicht."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Dieser Teil passt nicht.",
+          "grammarNote": "Prepositions"
+        },
+        {
+          "id": "degen-a2-069",
+          "lexemeId": "lex-degen-i-ordered-the-wrong-sensor-069",
+          "cefrLevel": "A2",
+          "topicTag": "parts",
+          "type": "word_bank",
+          "promptEn": "Assemble: I ordered the wrong sensor.",
+          "targetTokens": [
+            "Ich",
+            "habe",
+            "den",
+            "falschen",
+            "Sensor",
+            "bestellt."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Ich habe den falschen Sensor bestellt.",
+          "grammarNote": "Verb tense"
+        },
+        {
+          "id": "degen-a2-070",
+          "lexemeId": "lex-degen-the-new-hose-is-longer-070",
+          "cefrLevel": "A2",
+          "topicTag": "parts",
+          "type": "word_bank",
+          "promptEn": "Assemble: The new hose is longer.",
+          "targetTokens": [
+            "Die",
+            "neue",
+            "Leitung",
+            "ist",
+            "länger."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Die neue Leitung ist länger.",
+          "grammarNote": "Articles"
+        },
+        {
+          "id": "degen-a2-071",
+          "lexemeId": "lex-degen-the-pressure-is-too-low-071",
+          "cefrLevel": "A2",
+          "topicTag": "measurements",
+          "type": "word_bank",
+          "promptEn": "Assemble: The pressure is too low.",
+          "targetTokens": [
+            "Der",
+            "Druck",
+            "ist",
+            "zu",
+            "niedrig."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Der Druck ist zu niedrig.",
+          "grammarNote": "The pressure is too low."
+        },
+        {
+          "id": "degen-a2-072",
+          "lexemeId": "lex-degen-measure-the-distance-carefully-072",
+          "cefrLevel": "A2",
+          "topicTag": "measurements",
+          "type": "word_bank",
+          "promptEn": "Assemble: Measure the distance carefully.",
+          "targetTokens": [
+            "Messung",
+            "der",
+            "Entfernung",
+            "sorgfältig."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Messung der Entfernung sorgfältig.",
+          "grammarNote": "Measure the distance carefully."
+        },
+        {
+          "id": "degen-a2-073",
+          "lexemeId": "lex-degen-the-temperature-rose-quickly-073",
+          "cefrLevel": "A2",
+          "topicTag": "measurements",
+          "type": "word_bank",
+          "promptEn": "Assemble: The temperature rose quickly.",
+          "targetTokens": [
+            "Die",
+            "Temperatur",
+            "stieg",
+            "schnell",
+            "an."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Die Temperatur stieg schnell an.",
+          "grammarNote": "The temperature rose quickly."
+        },
+        {
+          "id": "degen-a2-074",
+          "lexemeId": "lex-degen-this-bolt-is-twelve-millimetres-074",
+          "cefrLevel": "A2",
+          "topicTag": "measurements",
+          "type": "word_bank",
+          "promptEn": "Assemble: This bolt is twelve millimetres.",
+          "targetTokens": [
+            "Dieser",
+            "Bolzen",
+            "hat",
+            "zwölf",
+            "Millimeter."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Dieser Bolzen hat zwölf Millimeter.",
+          "grammarNote": "This bolt is twelve millimeters."
+        },
+        {
+          "id": "degen-a2-075",
+          "lexemeId": "lex-degen-we-need-five-litres-of-oil-075",
+          "cefrLevel": "A2",
+          "topicTag": "measurements",
+          "type": "word_bank",
+          "promptEn": "Assemble: We need five litres of oil.",
+          "targetTokens": [
+            "Wir",
+            "brauchen",
+            "fünf",
+            "Liter",
+            "Öl."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Wir brauchen fünf Liter Öl.",
+          "grammarNote": "We need five liters of oil."
+        },
+        {
+          "id": "degen-a2-076",
+          "lexemeId": "lex-degen-i-signed-the-delivery-note-076",
+          "cefrLevel": "A2",
+          "topicTag": "documents",
+          "type": "word_bank",
+          "promptEn": "Assemble: I signed the delivery note.",
+          "targetTokens": [
+            "Ich",
+            "habe",
+            "die",
+            "Lieferbestätigung",
+            "unterschrieben."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Ich habe die Lieferbestätigung unterschrieben.",
+          "grammarNote": "The verb 'unterzeichnen' means 'to sign'"
+        },
+        {
+          "id": "degen-a2-077",
+          "lexemeId": "lex-degen-the-invoice-is-in-the-folder-077",
+          "cefrLevel": "A2",
+          "topicTag": "documents",
+          "type": "word_bank",
+          "promptEn": "Assemble: The invoice is in the folder.",
+          "targetTokens": [
+            "Die",
+            "Rechnung",
+            "befindet",
+            "sich",
+            "im",
+            "Ordner."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Die Rechnung befindet sich im Ordner.",
+          "grammarNote": "The verb 'besitzt' means 'to have'"
+        },
+        {
+          "id": "degen-a2-078",
+          "lexemeId": "lex-degen-please-read-the-manual-first-078",
+          "cefrLevel": "A2",
+          "topicTag": "documents",
+          "type": "word_bank",
+          "promptEn": "Assemble: Please read the manual first.",
+          "targetTokens": [
+            "Bitte",
+            "lesen",
+            "Sie",
+            "zuerst",
+            "die",
+            "Anleitung."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Bitte lesen Sie zuerst die Anleitung.",
+          "grammarNote": "The verb 'lesen' means 'to read'"
+        },
+        {
+          "id": "degen-a2-079",
+          "lexemeId": "lex-degen-she-keeps-the-records-digitally-079",
+          "cefrLevel": "A2",
+          "topicTag": "documents",
+          "type": "word_bank",
+          "promptEn": "Assemble: She keeps the records digitally.",
+          "targetTokens": [
+            "Sie",
+            "bewahrt",
+            "die",
+            "Aufzeichnungen",
+            "digital."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Sie bewahrt die Aufzeichnungen digital.",
+          "grammarNote": "The verb 'bewahren' means 'to keep'"
+        },
+        {
+          "id": "degen-a2-080",
+          "lexemeId": "lex-degen-the-form-needs-a-signature-080",
+          "cefrLevel": "A2",
+          "topicTag": "documents",
+          "type": "word_bank",
+          "promptEn": "Assemble: The form needs a signature.",
+          "targetTokens": [
+            "Die",
+            "Formula",
+            "ist",
+            "mit",
+            "Unterschrift",
+            "versehen."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Die Formula ist mit Unterschrift versehen.",
+          "grammarNote": "The verb 'verbinden' means 'to connect'"
+        }
+      ]
+    },
+    {
+      "unitId": "sd-german:degen-b1",
+      "title": "B1 — generated candidate (unreviewed)",
+      "cefrLevel": "B1",
+      "challenges": [
+        {
+          "id": "degen-b1-081",
+          "lexemeId": "lex-degen-the-fault-appeared-only-after-a-cold-start-081",
+          "cefrLevel": "B1",
+          "topicTag": "diagnostics",
+          "type": "word_bank",
+          "promptEn": "Assemble: The fault appeared only after a cold start.",
+          "targetTokens": [
+            "Der",
+            "Fehler",
+            "trat",
+            "nur",
+            "nach",
+            "einem",
+            "kalten",
+            "Start",
+            "auf."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Der Fehler trat nur nach einem kalten Start auf.",
+          "grammarNote": "The fault only appeared after a cold start."
+        },
+        {
+          "id": "degen-b1-082",
+          "lexemeId": "lex-degen-we-read-the-error-code-before-replacing-the-sensor-082",
+          "cefrLevel": "B1",
+          "topicTag": "diagnostics",
+          "type": "word_bank",
+          "promptEn": "Assemble: We read the error code before replacing the sensor.",
+          "targetTokens": [
+            "Wir",
+            "lasen",
+            "den",
+            "Fehlercode,",
+            "bevor",
+            "wir",
+            "den",
+            "Sensor",
+            "austauschten."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Wir lasen den Fehlercode, bevor wir den Sensor austauschten.",
+          "grammarNote": "We read the error code before replacing the sensor."
+        },
+        {
+          "id": "degen-b1-083",
+          "lexemeId": "lex-degen-the-symptoms-were-similar-to-a-fuel-problem-083",
+          "cefrLevel": "B1",
+          "topicTag": "diagnostics",
+          "type": "word_bank",
+          "promptEn": "Assemble: The symptoms were similar to a fuel problem.",
+          "targetTokens": [
+            "Die",
+            "Symptome",
+            "waren",
+            "ähnlich",
+            "wie",
+            "ein",
+            "Kraftstoffproblem."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Die Symptome waren ähnlich wie ein Kraftstoffproblem.",
+          "grammarNote": "The symptoms were similar to a fuel problem."
+        },
+        {
+          "id": "degen-b1-084",
+          "lexemeId": "lex-degen-i-would-check-the-wiring-first-084",
+          "cefrLevel": "B1",
+          "topicTag": "diagnostics",
+          "type": "word_bank",
+          "promptEn": "Assemble: I would check the wiring first.",
+          "targetTokens": [
+            "Ich",
+            "würde",
+            "zuerst",
+            "die",
+            "Verkabelung",
+            "überprüfen."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Ich würde zuerst die Verkabelung überprüfen.",
+          "grammarNote": "I would check the wiring first."
+        },
+        {
+          "id": "degen-b1-085",
+          "lexemeId": "lex-degen-the-computer-showed-an-intermittent-fault-085",
+          "cefrLevel": "B1",
+          "topicTag": "diagnostics",
+          "type": "word_bank",
+          "promptEn": "Assemble: The computer showed an intermittent fault.",
+          "targetTokens": [
+            "Das",
+            "Computer",
+            "zeigte",
+            "ein",
+            "intermittierendes",
+            "Problem."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Das Computer zeigte ein intermittierendes Problem.",
+          "grammarNote": "The computer showed an intermittent fault."
+        },
+        {
+          "id": "degen-b1-086",
+          "lexemeId": "lex-degen-unless-we-tighten-the-bolt-the-part-may-loosen-086",
+          "cefrLevel": "B1",
+          "topicTag": "quality",
+          "type": "word_bank",
+          "promptEn": "Assemble: Unless we tighten the bolt, the part may loosen.",
+          "targetTokens": [
+            "Falls",
+            "wir",
+            "den",
+            "Bolzen",
+            "nicht",
+            "festziehen,",
+            "kann",
+            "die",
+            "Einheit",
+            "locker",
+            "werden."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Falls wir den Bolzen nicht festziehen, kann die Einheit locker werden.",
+          "grammarNote": "This sentence uses the conditional tense to express a possibility."
+        },
+        {
+          "id": "degen-b1-087",
+          "lexemeId": "lex-degen-the-inspection-was-carried-out-by-two-technicians-087",
+          "cefrLevel": "B1",
+          "topicTag": "quality",
+          "type": "word_bank",
+          "promptEn": "Assemble: The inspection was carried out by two technicians.",
+          "targetTokens": [
+            "Die",
+            "Inspektion",
+            "wurde",
+            "von",
+            "zwei",
+            "Technikern",
+            "durchgeführt."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Die Inspektion wurde von zwei Technikern durchgeführt.",
+          "grammarNote": "This sentence uses the passive voice and the plural form of the noun 'Techniker' to describe the action of the inspection."
+        },
+        {
+          "id": "degen-b1-088",
+          "lexemeId": "lex-degen-if-the-seal-leaks-we-have-to-repeat-the-test-088",
+          "cefrLevel": "B1",
+          "topicTag": "quality",
+          "type": "word_bank",
+          "promptEn": "Assemble: If the seal leaks, we have to repeat the test.",
+          "targetTokens": [
+            "Wenn",
+            "der",
+            "Dichtung",
+            "tropft,",
+            "müssen",
+            "wir",
+            "den",
+            "Test",
+            "wiederholen."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Wenn der Dichtung tropft, müssen wir den Test wiederholen.",
+          "grammarNote": "This sentence uses the conditional tense to express a possibility."
+        },
+        {
+          "id": "degen-b1-089",
+          "lexemeId": "lex-degen-although-the-car-is-old-the-engine-is-reliable-089",
+          "cefrLevel": "B1",
+          "topicTag": "quality",
+          "type": "word_bank",
+          "promptEn": "Assemble: Although the car is old, the engine is reliable.",
+          "targetTokens": [
+            "Obwohl",
+            "das",
+            "Auto",
+            "alt",
+            "ist,",
+            "ist",
+            "der",
+            "Motor",
+            "zuverlässig."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Obwohl das Auto alt ist, ist der Motor zuverlässig.",
+          "grammarNote": "This sentence uses the conjunction 'Obwohl' to connect two contrasting ideas."
+        },
+        {
+          "id": "degen-b1-090",
+          "lexemeId": "lex-degen-the-report-has-been-checked-by-the-supervisor-090",
+          "cefrLevel": "B1",
+          "topicTag": "quality",
+          "type": "word_bank",
+          "promptEn": "Assemble: The report has been checked by the supervisor.",
+          "targetTokens": [
+            "Der",
+            "Bericht",
+            "wurde",
+            "vom",
+            "Chef",
+            "geprüft."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Der Bericht wurde vom Chef geprüft.",
+          "grammarNote": "This sentence uses the passive voice and the plural form of the noun 'Chef' to describe the action of the report being checked."
+        },
+        {
+          "id": "degen-b1-091",
+          "lexemeId": "lex-degen-i-have-been-working-here-since-2022-091",
+          "cefrLevel": "B1",
+          "topicTag": "workplace",
+          "type": "word_bank",
+          "promptEn": "Assemble: I have been working here since 2022.",
+          "targetTokens": [
+            "Ich",
+            "arbeite",
+            "hier",
+            "seit",
+            "2022."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Ich arbeite hier seit 2022.",
+          "grammarNote": "Subject-verb agreement"
+        },
+        {
+          "id": "degen-b1-092",
+          "lexemeId": "lex-degen-the-procedure-was-changed-after-the-audit-092",
+          "cefrLevel": "B1",
+          "topicTag": "workplace",
+          "type": "word_bank",
+          "promptEn": "Assemble: The procedure was changed after the audit.",
+          "targetTokens": [
+            "Die",
+            "Prozedur",
+            "wurde",
+            "nach",
+            "der",
+            "Prüfung",
+            "geändert."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Die Prozedur wurde nach der Prüfung geändert.",
+          "grammarNote": "Passive voice"
+        },
+        {
+          "id": "degen-b1-093",
+          "lexemeId": "lex-degen-we-were-told-to-stop-the-machine-immediately-093",
+          "cefrLevel": "B1",
+          "topicTag": "workplace",
+          "type": "word_bank",
+          "promptEn": "Assemble: We were told to stop the machine immediately.",
+          "targetTokens": [
+            "Wir",
+            "wurden",
+            "angewiesen,",
+            "die",
+            "Maschine",
+            "sofort",
+            "zu",
+            "stoppen."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Wir wurden angewiesen, die Maschine sofort zu stoppen.",
+          "grammarNote": "Indirect object"
+        },
+        {
+          "id": "degen-b1-094",
+          "lexemeId": "lex-degen-during-the-shift-three-cars-were-repaired-094",
+          "cefrLevel": "B1",
+          "topicTag": "workplace",
+          "type": "word_bank",
+          "promptEn": "Assemble: During the shift, three cars were repaired.",
+          "targetTokens": [
+            "Während",
+            "der",
+            "Schicht",
+            "wurden",
+            "drei",
+            "Autos",
+            "repariert."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Während der Schicht wurden drei Autos repariert.",
+          "grammarNote": "Time reference"
+        },
+        {
+          "id": "degen-b1-095",
+          "lexemeId": "lex-degen-he-suggested-improving-the-checklist-095",
+          "cefrLevel": "B1",
+          "topicTag": "workplace",
+          "type": "word_bank",
+          "promptEn": "Assemble: He suggested improving the checklist.",
+          "targetTokens": [
+            "Er",
+            "schlug",
+            "vor,",
+            "die",
+            "Checkliste",
+            "zu",
+            "verbessern."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Er schlug vor, die Checkliste zu verbessern.",
+          "grammarNote": "Verb conjugation"
+        },
+        {
+          "id": "degen-b1-096",
+          "lexemeId": "lex-degen-the-oil-should-be-changed-every-ten-thousand-kilometres-096",
+          "cefrLevel": "B1",
+          "topicTag": "maintenance",
+          "type": "word_bank",
+          "promptEn": "Assemble: The oil should be changed every ten thousand kilometres.",
+          "targetTokens": [
+            "Das",
+            "Öl",
+            "muss",
+            "alle",
+            "zehntausend",
+            "Kilometern",
+            "gewechselt",
+            "werden."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Das Öl muss alle zehntausend Kilometern gewechselt werden.",
+          "grammarNote": "This is a common phrase in German, and the 'every' is used to indicate a frequency."
+        },
+        {
+          "id": "degen-b1-097",
+          "lexemeId": "lex-degen-before-you-remove-the-cover-disconnect-the-battery-097",
+          "cefrLevel": "B1",
+          "topicTag": "maintenance",
+          "type": "word_bank",
+          "promptEn": "Assemble: Before you remove the cover, disconnect the battery.",
+          "targetTokens": [
+            "Bevor",
+            "du",
+            "die",
+            "Abdeckung",
+            "abgibst,",
+            "schalte",
+            "die",
+            "Batterie",
+            "aus."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Bevor du die Abdeckung abgibst, schalte die Batterie aus.",
+          "grammarNote": "This sentence uses the verb 'schalten' which means to switch off, and 'aus' means off."
+        },
+        {
+          "id": "degen-b1-098",
+          "lexemeId": "lex-degen-the-car-had-been-serviced-before-we-bought-it-098",
+          "cefrLevel": "B1",
+          "topicTag": "maintenance",
+          "type": "word_bank",
+          "promptEn": "Assemble: The car had been serviced before we bought it.",
+          "targetTokens": [
+            "Das",
+            "Auto",
+            "wurde",
+            "vor",
+            "dem",
+            "Kauf",
+            "gewartet."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Das Auto wurde vor dem Kauf gewartet.",
+          "grammarNote": "This sentence uses the past participle 'gewartet' which means 'serviced' in English."
+        },
+        {
+          "id": "degen-b1-099",
+          "lexemeId": "lex-degen-we-recommend-replacing-both-filters-099",
+          "cefrLevel": "B1",
+          "topicTag": "maintenance",
+          "type": "word_bank",
+          "promptEn": "Assemble: We recommend replacing both filters.",
+          "targetTokens": [
+            "Wir",
+            "empfehlen",
+            "die",
+            "Filter",
+            "zu",
+            "ersetzen."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Wir empfehlen die Filter zu ersetzen.",
+          "grammarNote": "This sentence uses the verb 'ersetzen' which means to replace."
+        },
+        {
+          "id": "degen-b1-100",
+          "lexemeId": "lex-degen-had-we-known-earlier-we-could-have-fixed-it-100",
+          "cefrLevel": "B1",
+          "topicTag": "maintenance",
+          "type": "word_bank",
+          "promptEn": "Assemble: Had we known earlier, we could have fixed it.",
+          "targetTokens": [
+            "Wenn",
+            "wir",
+            "früher",
+            "gewusst",
+            "hätten,",
+            "könnten",
+            "wir",
+            "es",
+            "repariert",
+            "haben."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Wenn wir früher gewusst hätten, könnten wir es repariert haben.",
+          "grammarNote": "This sentence uses the conditional perfect tense 'könnten wir' which means 'could we'."
+        },
+        {
+          "id": "degen-b1-101",
+          "lexemeId": "lex-degen-old-batteries-must-be-disposed-of-properly-101",
+          "cefrLevel": "B1",
+          "topicTag": "environment",
+          "type": "word_bank",
+          "promptEn": "Assemble: Old batteries must be disposed of properly.",
+          "targetTokens": [
+            "Altbatterien",
+            "müssen",
+            "fachgerecht",
+            "entsorgt",
+            "werden."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Altbatterien müssen fachgerecht entsorgt werden.",
+          "grammarNote": "This is a common phrase in German, and it's important to understand the meaning of the verb 'entsorgen' in this context."
+        },
+        {
+          "id": "degen-b1-102",
+          "lexemeId": "lex-degen-we-try-to-reduce-waste-in-the-workshop-102",
+          "cefrLevel": "B1",
+          "topicTag": "environment",
+          "type": "word_bank",
+          "promptEn": "Assemble: We try to reduce waste in the workshop.",
+          "targetTokens": [
+            "Wir",
+            "versuchen,",
+            "Abfall",
+            "im",
+            "Workshop",
+            "zu",
+            "reduzieren."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Wir versuchen, Abfall im Workshop zu reduzieren.",
+          "grammarNote": "This is a common phrase in German, and it's important to understand the meaning of the verb 'reduzieren' in this context."
+        },
+        {
+          "id": "degen-b1-103",
+          "lexemeId": "lex-degen-the-used-oil-is-collected-in-a-separate-tank-103",
+          "cefrLevel": "B1",
+          "topicTag": "environment",
+          "type": "word_bank",
+          "promptEn": "Assemble: The used oil is collected in a separate tank.",
+          "targetTokens": [
+            "Das",
+            "gebrauchte",
+            "Öl",
+            "wird",
+            "in",
+            "einem",
+            "separaten",
+            "Tank",
+            "gesammelt."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Das gebrauchte Öl wird in einem separaten Tank gesammelt.",
+          "grammarNote": "This is a common phrase in German, and it's important to understand the meaning of the verb 'sammeln' in this context."
+        },
+        {
+          "id": "degen-b1-104",
+          "lexemeId": "lex-degen-recycling-is-required-by-law-104",
+          "cefrLevel": "B1",
+          "topicTag": "environment",
+          "type": "word_bank",
+          "promptEn": "Assemble: Recycling is required by law.",
+          "targetTokens": [
+            "Recycling",
+            "ist",
+            "gesetzlich",
+            "vorgeschrieben."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Recycling ist gesetzlich vorgeschrieben.",
+          "grammarNote": "This is a common phrase in German, and it's important to understand the meaning of the verb 'verpflichten' in this context."
+        },
+        {
+          "id": "degen-b1-105",
+          "lexemeId": "lex-degen-the-new-system-consumes-less-energy-105",
+          "cefrLevel": "B1",
+          "topicTag": "environment",
+          "type": "word_bank",
+          "promptEn": "Assemble: The new system consumes less energy.",
+          "targetTokens": [
+            "Das",
+            "neue",
+            "System",
+            "verbraucht",
+            "weniger",
+            "Energie."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Das neue System verbraucht weniger Energie.",
+          "grammarNote": "This is a common phrase in German, and it's important to understand the meaning of the verb 'verbrauchen' in this context."
+        },
+        {
+          "id": "degen-b1-106",
+          "lexemeId": "lex-degen-i-usually-work-the-early-shift-106",
+          "cefrLevel": "B1",
+          "topicTag": "shiftwork",
+          "type": "word_bank",
+          "promptEn": "Assemble: I usually work the early shift.",
+          "targetTokens": [
+            "Ich",
+            "arbeite",
+            "normalerweise",
+            "die",
+            "frühe",
+            "Schicht."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Ich arbeite normalerweise die frühe Schicht.",
+          "grammarNote": "Subject pronoun 'ich' and verb 'arbeite' are used in the present tense. 'Frühe Schicht' means 'early shift'."
+        },
+        {
+          "id": "degen-b1-107",
+          "lexemeId": "lex-degen-my-colleague-covers-the-late-shift-on-fridays-107",
+          "cefrLevel": "B1",
+          "topicTag": "shiftwork",
+          "type": "word_bank",
+          "promptEn": "Assemble: My colleague covers the late shift on Fridays.",
+          "targetTokens": [
+            "Mein",
+            "Kollege",
+            "übernimmt",
+            "die",
+            "späte",
+            "Schicht",
+            "an",
+            "Freitage."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Mein Kollege übernimmt die späte Schicht an Freitage.",
+          "grammarNote": "The verb 'nehmen' is used in the present tense. 'Späte Schicht' means 'late shift'."
+        },
+        {
+          "id": "degen-b1-108",
+          "lexemeId": "lex-degen-we-had-to-stay-longer-because-of-the-deadline-108",
+          "cefrLevel": "B1",
+          "topicTag": "shiftwork",
+          "type": "word_bank",
+          "promptEn": "Assemble: We had to stay longer because of the deadline.",
+          "targetTokens": [
+            "Wir",
+            "mussten",
+            "länger",
+            "bleiben,",
+            "weil",
+            "der",
+            "Deadline",
+            "war."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Wir mussten länger bleiben, weil der Deadline war.",
+          "grammarNote": "The verb 'bleiben' is used in the past tense. 'Deadline' is a noun. 'War' is a past tense verb."
+        },
+        {
+          "id": "degen-b1-109",
+          "lexemeId": "lex-degen-the-handover-notes-were-incomplete-109",
+          "cefrLevel": "B1",
+          "topicTag": "shiftwork",
+          "type": "word_bank",
+          "promptEn": "Assemble: The handover notes were incomplete.",
+          "targetTokens": [
+            "Die",
+            "Übergabe",
+            "notizen",
+            "waren",
+            "unvollständig."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Die Übergabe notizen waren unvollständig.",
+          "grammarNote": "The verb 'geben' is used in the present tense. 'Übergabe notizen' means 'handover notes'."
+        },
+        {
+          "id": "degen-b1-110",
+          "lexemeId": "lex-degen-next-week-i-will-take-two-days-off-110",
+          "cefrLevel": "B1",
+          "topicTag": "shiftwork",
+          "type": "word_bank",
+          "promptEn": "Assemble: Next week I will take two days off.",
+          "targetTokens": [
+            "Ich",
+            "nehme",
+            "nächste",
+            "Woche",
+            "zwei",
+            "Tage",
+            "frei."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Ich nehme nächste Woche zwei Tage frei.",
+          "grammarNote": "The verb 'nehmen' is used in the present tense. 'Frei' means 'free'."
+        },
+        {
+          "id": "degen-b1-111",
+          "lexemeId": "lex-degen-the-customer-was-dissatisfied-with-the-result-111",
+          "cefrLevel": "B1",
+          "topicTag": "customer_service",
+          "type": "word_bank",
+          "promptEn": "Assemble: The customer was dissatisfied with the result.",
+          "targetTokens": [
+            "Der",
+            "Kunde",
+            "war",
+            "unzufrieden",
+            "mit",
+            "dem",
+            "Ergebnis."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Der Kunde war unzufrieden mit dem Ergebnis.",
+          "grammarNote": "The customer was dissatisfied with the result."
+        },
+        {
+          "id": "degen-b1-112",
+          "lexemeId": "lex-degen-we-offered-a-free-inspection-as-a-solution-112",
+          "cefrLevel": "B1",
+          "topicTag": "customer_service",
+          "type": "word_bank",
+          "promptEn": "Assemble: We offered a free inspection as a solution.",
+          "targetTokens": [
+            "Wir",
+            "boten",
+            "eine",
+            "kostenlose",
+            "Inspektion",
+            "als",
+            "Lösung",
+            "an."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Wir boten eine kostenlose Inspektion als Lösung an.",
+          "grammarNote": "We offered a free inspection as a solution."
+        },
+        {
+          "id": "degen-b1-113",
+          "lexemeId": "lex-degen-if-you-have-questions-please-contact-the-office-113",
+          "cefrLevel": "B1",
+          "topicTag": "customer_service",
+          "type": "word_bank",
+          "promptEn": "Assemble: If you have questions, please contact the office.",
+          "targetTokens": [
+            "Wenn",
+            "Sie",
+            "Fragen",
+            "haben,",
+            "kontaktieren",
+            "Sie",
+            "bitte",
+            "das",
+            "Büro."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Wenn Sie Fragen haben, kontaktieren Sie bitte das Büro.",
+          "grammarNote": "If you have questions, please contact the office."
+        },
+        {
+          "id": "degen-b1-114",
+          "lexemeId": "lex-degen-he-wanted-to-know-how-long-the-repair-would-take-114",
+          "cefrLevel": "B1",
+          "topicTag": "customer_service",
+          "type": "word_bank",
+          "promptEn": "Assemble: He wanted to know how long the repair would take.",
+          "targetTokens": [
+            "Er",
+            "wollte",
+            "wissen,",
+            "wie",
+            "lange",
+            "die",
+            "Reparatur",
+            "dauern",
+            "würde."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Er wollte wissen, wie lange die Reparatur dauern würde.",
+          "grammarNote": "He wanted to know how long the repair would take."
+        },
+        {
+          "id": "degen-b1-115",
+          "lexemeId": "lex-degen-the-complaint-was-handled-by-the-manager-115",
+          "cefrLevel": "B1",
+          "topicTag": "customer_service",
+          "type": "word_bank",
+          "promptEn": "Assemble: The complaint was handled by the manager.",
+          "targetTokens": [
+            "Die",
+            "Beschwerde",
+            "wurde",
+            "vom",
+            "Manager",
+            "bearbeitet."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Die Beschwerde wurde vom Manager bearbeitet.",
+          "grammarNote": "The complaint was handled by the manager."
+        },
+        {
+          "id": "degen-b1-116",
+          "lexemeId": "lex-degen-the-housing-is-made-of-aluminium-116",
+          "cefrLevel": "B1",
+          "topicTag": "technical",
+          "type": "word_bank",
+          "promptEn": "Assemble: The housing is made of aluminium.",
+          "targetTokens": [
+            "Die",
+            "Wohnung",
+            "ist",
+            "aus",
+            "Aluminium",
+            "gebaut."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Die Wohnung ist aus Aluminium gebaut.",
+          "grammarNote": "The noun 'Wohnung' can be used for both a house and an apartment."
+        },
+        {
+          "id": "degen-b1-117",
+          "lexemeId": "lex-degen-the-valve-opens-when-the-pressure-rises-117",
+          "cefrLevel": "B1",
+          "topicTag": "technical",
+          "type": "word_bank",
+          "promptEn": "Assemble: The valve opens when the pressure rises.",
+          "targetTokens": [
+            "Der",
+            "Ventil",
+            "öffnet",
+            "sich,",
+            "wenn",
+            "die",
+            "Druck",
+            "steigt."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Der Ventil öffnet sich, wenn die Druck steigt.",
+          "grammarNote": "The verb 'öffnet' can be used for both opening and closing."
+        },
+        {
+          "id": "degen-b1-118",
+          "lexemeId": "lex-degen-this-component-can-only-be-replaced-as-a-unit-118",
+          "cefrLevel": "B1",
+          "topicTag": "technical",
+          "type": "word_bank",
+          "promptEn": "Assemble: This component can only be replaced as a unit.",
+          "targetTokens": [
+            "Dieser",
+            "Komponente",
+            "kann",
+            "nur",
+            "als",
+            "Einheit",
+            "ausgetauscht",
+            "werden."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Dieser Komponente kann nur als Einheit ausgetauscht werden.",
+          "grammarNote": "The noun 'Komponente' can refer to a part of a larger system."
+        },
+        {
+          "id": "degen-b1-119",
+          "lexemeId": "lex-degen-the-software-was-updated-overnight-119",
+          "cefrLevel": "B1",
+          "topicTag": "technical",
+          "type": "word_bank",
+          "promptEn": "Assemble: The software was updated overnight.",
+          "targetTokens": [
+            "Die",
+            "Software",
+            "wurde",
+            "über",
+            "Nacht",
+            "aktualisiert."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Werkzeug",
+            "Motor"
+          ],
+          "ttsTextDe": "Die Software wurde über Nacht aktualisiert.",
+          "grammarNote": "The verb 'updated' can be used in the past tense and present tense."
+        },
+        {
+          "id": "degen-b1-120",
+          "lexemeId": "lex-degen-we-measured-the-voltage-at-the-connector-120",
+          "cefrLevel": "B1",
+          "topicTag": "technical",
+          "type": "word_bank",
+          "promptEn": "Assemble: We measured the voltage at the connector.",
+          "targetTokens": [
+            "Wir",
+            "haben",
+            "die",
+            "Spannung",
+            "am",
+            "Stecker",
+            "gemessen."
+          ],
+          "distractorTokens": [
+            "Hallo",
+            "Nacht",
+            "Werkzeug"
+          ],
+          "ttsTextDe": "Wir haben die Spannung am Stecker gemessen.",
+          "grammarNote": "The verb 'messt' can be used for measuring."
+        }
+      ]
+    }
+  ]
+}
