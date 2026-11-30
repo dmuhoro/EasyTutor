@@ -76,7 +76,11 @@ created for cleanup itself; the final handover records the observed result.
   published, non-draft and non-prerelease.
 - Observed before the docs change: green CI run `46298742225` on the tag SHA and
   production Vercel deployment `dpl_FQEUFjNzYzxzqpgCugZdXTKHtwc5` `READY` with HTTP `200`
-  on `/`. The post-merge SHA, CI run and deployment are bound in the follow-up docs change.
+  on `/`.
+- Observed after the docs change: PR #111 merged at `03a44ca28d5ebf0eb333377cf2721aad51d955f0`;
+  green `main` CI run `46445438455`; production deployment
+  `dpl_2SWNsFDwWTNhFHE6W418KqfFsYMR` `READY` on that SHA with alias
+  `easytutor-ten.vercel.app` and HTTP `200` on `/`. The tag remains on `7f21700`.
 - `v1.17.0` remains at tag object `96815a1f81825527392f2a912ef42e0afe78074d`, peeled
   `3940b4e1fc494d7d98b9bc9da0d81d923c15bb72`; it was not moved.
 - Evidence: `docs/evidence/S101-v1.18.0-release-closeout.md`. STATUS, CHANGELOG,
