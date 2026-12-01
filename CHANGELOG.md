@@ -18,37 +18,50 @@ instruction remain owner gates. B, C and D were not started as code: no licence-
 documents, no attached device and no authenticated live rail credential were observed.
 Evidence: `docs/evidence/S101-A-language-content-staging.md`.
 
-## [Unreleased — Layer B] — 2026-11-30 — RAG source import infrastructure (staged, not executed)
+## [Unreleased — Layer B] — 2026-12-01 — RAG source import infrastructure corrected to the real schema (staged, not executed)
 
 Owner-authorized sequential layer B after A. Added gate-safe RAG import
 infrastructure with no content imported:
 
 - `src/rag/documentProcessor.ts` — shared validation (API key, JWT, GitHub token,
-  email, phone, card-like PII detection) and deterministic chunking
-  (`chunk-{docId}-{sha256}`, unique IDs, sequential indices, overlap splitting)
+  email, phone, card-like PII detection) and deterministic chunking. Rejection
+  messages name the pattern only and never echo matched secret/PII material.
+  Chunk IDs include the chunk ordinal so repeated identical paragraphs cannot
+  collide.
 - `scripts/rag/import-documents.mjs` — pure Node ESM import plan generator;
   reads `.txt`/`.md` from `docs/rag-sources/`, validates, chunks, emits JSON plan;
   requires `--license-confirmed` (fail-closed, no output without it)
-- `scripts/rag/governedImporter.ts` — writes the plan through
-  `Database.governedWrite` to `documents` + `document_chunks`; every row stamped
-  `source_status: 'USER_PRIVATE'`, `provenance: 'user_imported'`, owner `user_id`,
-  portal type; idempotent upsert via `matchFields`; fails closed on write error
-- `tests/rag/documentImport.test.ts` — adversarial tests: secret/PII rejection,
-  deterministic unique chunk IDs, USER_PRIVATE marking, owner/portal stamping,
-  idempotent upsert, fail-closed on write error, all three portal types
+- `scripts/rag/governedImporter.ts` — routes the plan through the shipped
+  `storeChunks` ingestion path (`lib/knowledge.ts` → `Database.governedWrite`)
+  instead of writing invented schema columns. Document and chunk ids are
+  deterministic UUIDs; import metadata lives in the JSONB `metadata` column;
+  every row is `USER_PRIVATE`; idempotent upsert; rejects document or chunk write
+  failures explicitly.
+- `tests/rag/documentImport.test.ts` — adversarial tests: secret/PII rejection
+  without echo, deterministic unique chunk IDs including repeated paragraphs,
+  real-schema column allowlist, UUID ids, USER_PRIVATE marking, owner/portal
+  stamping, idempotent upsert, fail-closed on document and chunk write errors,
+  all three portal types
 - `docs/rag-sources/README.md` — intake rules: no documents without a written
   licence/rights basis, USER_PRIVATE default, governed boundary only,
   `--license-confirmed` required
-- `docs/evidence/S101-B-rag-import-staging.md` — staging evidence and blocker
-  documentation
+- `docs/evidence/S101-B-rag-import-staging.md` — corrected staging evidence,
+  red/green proof and blocker documentation
+
+The first Layer B merge wrote `documents.source_status`, `document_chunks.chunk_id`
+and other columns that do not exist in the committed schema; its mock accepted
+arbitrary columns, so the tests passed while the real insert would fail. The
+corrected test file against base `78f0b06` exited 1 with 5 failed / 20 passed
+(25 tests), and the corrected tree passed 25/25. No document was imported before
+or after the correction.
 
 Layer B remains **blocked on owner input**: `docs/rag-sources/` is intentionally
 empty; no licence-cleared documents, no licence/rights basis and no named human
 reviewer have been supplied. No document has been imported. No OFFICIAL or
 COMMUNITY claim is made. C and D were not started as code.
 
-Suite ratchet moved by measurement from 130 files / 697 tests to 131 files / 722 tests in
-`AGENTS.md` and CI. No threshold was lowered.
+Suite ratchet is 131 files / 722 tests in `AGENTS.md`, CI and README. No threshold
+was lowered.
 
 ## [1.18.0] — 2026-11-30 — Sprint 101 release close-out
 

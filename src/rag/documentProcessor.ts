@@ -24,19 +24,19 @@ export const MAX_DOCUMENT_BYTES = 1_048_576; // 1 MiB
 export const MAX_CHUNK_CHARS = 1200;
 export const CHUNK_OVERLAP_CHARS = 100;
 
-export const SECRET_PATTERNS: RegExp[] = [
-  /sk-[A-Za-z0-9]{20,}/g,
-  /pk_[A-Za-z0-9]{20,}/g,
-  /AKIA[0-9A-Z]{16}/g,
-  /ghp_[A-Za-z0-9]{20,}/g,
-  /eyJ[A-Za-z0-9_-]+\.eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g,
-  /[0-9a-f]{32,}/gi,
+export const SECRET_PATTERNS: ReadonlyArray<{ code: string; pattern: RegExp }> = [
+  { code: 'openai_key', pattern: /sk-[A-Za-z0-9]{20,}/g },
+  { code: 'publishable_key', pattern: /pk_[A-Za-z0-9]{20,}/g },
+  { code: 'aws_access_key', pattern: /AKIA[0-9A-Z]{16}/g },
+  { code: 'github_token', pattern: /ghp_[A-Za-z0-9]{20,}/g },
+  { code: 'jwt', pattern: /eyJ[A-Za-z0-9_-]+\.eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g },
+  { code: 'raw_hex_secret', pattern: /[0-9a-f]{32,}/gi },
 ];
 
-export const PII_PATTERNS: RegExp[] = [
-  /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g,
-  /\b\d{3}[-.]\d{3}[-.]\d{4}\b/g,
-  /\b\d{4}[-\s]\d{4}[-\s]\d{4}[-\s]\d{4}\b/g,
+export const PII_PATTERNS: ReadonlyArray<{ code: string; pattern: RegExp }> = [
+  { code: 'email', pattern: /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g },
+  { code: 'phone', pattern: /\b\d{3}[-.]\d{3}[-.]\d{4}\b/g },
+  { code: 'card_like_number', pattern: /\b\d{4}[-\s]\d{4}[-\s]\d{4}[-\s]\d{4}\b/g },
 ];
 
 export function slugify(value: string): string {
@@ -51,24 +51,22 @@ export function sha256(content: string): string {
   return createHash('sha256').update(content, 'utf8').digest('hex');
 }
 
+// Never echo matched material: a rejection message that repeats a secret or
+// PII turns a fail-closed gate into a leak. Only the pattern label is returned.
 export function findSecrets(content: string): string[] {
-  const found: string[] = [];
-  for (const pattern of SECRET_PATTERNS) {
-    for (const match of content.matchAll(pattern)) {
-      found.push(match[0].slice(0, 8) + '…');
-    }
+  const found = new Set<string>();
+  for (const { code, pattern } of SECRET_PATTERNS) {
+    if (content.match(pattern)) found.add(code);
   }
-  return found;
+  return [...found];
 }
 
 export function findPii(content: string): string[] {
-  const found: string[] = [];
-  for (const pattern of PII_PATTERNS) {
-    for (const match of content.matchAll(pattern)) {
-      found.push(match[0].slice(0, 12) + '…');
-    }
+  const found = new Set<string>();
+  for (const { code, pattern } of PII_PATTERNS) {
+    if (content.match(pattern)) found.add(code);
   }
-  return found;
+  return [...found];
 }
 
 export function validateDocument(content: string): ValidationIssue[] {
@@ -95,20 +93,22 @@ export function chunkText(text: string, docId: string): DocumentChunk[] {
   for (const para of paragraphs) {
     const trimmed = para.trim();
     if (trimmed.length <= MAX_CHUNK_CHARS) {
+      const chunkIndex = index++;
       chunks.push({
-        id: `chunk-${docId}-${sha256(trimmed).slice(0, 12)}`,
+        id: `chunk-${docId}-${sha256(`${chunkIndex}:${trimmed}`).slice(0, 12)}`,
         content: trimmed,
-        index: index++,
+        index: chunkIndex,
         size_chars: trimmed.length,
       });
     } else {
       let offset = 0;
       while (offset < trimmed.length) {
+        const chunkIndex = index++;
         const piece = trimmed.slice(offset, offset + MAX_CHUNK_CHARS);
         chunks.push({
-          id: `chunk-${docId}-${sha256(piece).slice(0, 12)}`,
+          id: `chunk-${docId}-${sha256(`${chunkIndex}:${piece}`).slice(0, 12)}`,
           content: piece,
-          index: index++,
+          index: chunkIndex,
           size_chars: piece.length,
         });
         offset += MAX_CHUNK_CHARS - CHUNK_OVERLAP_CHARS;
