@@ -143,7 +143,7 @@ npm run typecheck && npm run lint                     # exits 0
 **Daniel-only:** legal wording review.
 
 ### E5 — RLS matrix in CI  ·  P1  ·  Size S (1)  ·  Lane A  ·  deps E2
-**Goal:** 247/247 runs on every push.
+**Goal:** 251/251 runs on every push.
 **Why:** GT-11 — the strongest trust proof is manual.
 **Scope:** add `run_rls_matrix_local.sh` as a CI job; fail closed.
 **Acceptance:** `bash scripts/security/run_rls_matrix_local.sh` exits 0 in CI.

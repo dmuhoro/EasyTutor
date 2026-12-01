@@ -35,7 +35,7 @@ jobs:
       - name: Tests
         run: npm test
       - name: AGENTS.md suite count is current (fail closed on drift)
-        run: grep -q "131 files / 722 tests" AGENTS.md
+        run: grep -q "132 files / 738 tests" AGENTS.md
       - name: Production dependency audit (no critical advisories)
         run: npm audit --omit=dev --audit-level=critical
       - name: Circular dependency check
@@ -116,7 +116,7 @@ jobs:
           if-no-files-found: ignore
 
   rls-matrix:
-    name: RLS matrix (247 assertions, fail closed)
+    name: RLS matrix (251 assertions, fail closed)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -132,5 +132,5 @@ jobs:
         # deliberately insecure fixture. A vacuous gate that passes both the
         # hardened and unhardened trees must fail here.
         run: RLS_PROOF_UNHARDENED=1 bash scripts/security/run_rls_matrix_local.sh
-      - name: Prove all 247 assertions against the committed migration
+      - name: Prove all 251 assertions against the committed migration
         run: bash scripts/security/run_rls_matrix_local.sh
