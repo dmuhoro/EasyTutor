@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import {
   View, Text, ScrollView, TouchableOpacity, SafeAreaView,
-  ActivityIndicator, type StyleProp, type ViewStyle,
+  type StyleProp, type ViewStyle,
 } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
@@ -35,38 +35,11 @@ export function ProgressScreen({ className }: ProgressScreenProps) {
   } = useProgressStore();
   const { roadmaps, getRoadmapProgress } = useRoadmapStore();
 
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    let cancelled = false;
-    const init = async () => {
-      try {
-        await new Promise((resolve) => setTimeout(resolve, 300));
-        if (!cancelled) setIsLoading(false);
-      } catch {
-        if (!cancelled) setIsLoading(false);
-      }
-    };
-    init();
-    return () => { cancelled = true; };
-  }, []);
-
   const displayName = user?.email?.split('@')[0] ?? t('student');
   const level = getLevel(xpTotal);
   const totalTopics = Object.values(topicsStudied).flat().length;
   const totalWrong = wrongAnswers.length;
   const recentRoadmaps = roadmaps.slice(0, 5);
-
-  if (isLoading) {
-    return (
-      <SafeAreaView className="flex-1 bg-surface-bg">
-        <View className="flex-1 items-center justify-center px-6">
-          <ActivityIndicator color={COLORS.brand[400]} size="large" />
-          <Text className="text-text-secondary mt-4 font-dmsans text-base">{t('loadingProgress')}</Text>
-        </View>
-      </SafeAreaView>
-    );
-  }
 
   return (
     <SafeAreaView className="flex-1 bg-surface-bg">
