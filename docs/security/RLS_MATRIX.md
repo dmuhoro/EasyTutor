@@ -61,8 +61,9 @@ longer scrape the question bank or hit the answer-key-bearing literacy tables.
 
 ## Verification commands (run as governance gates)
 - `RLS_PROOF_UNHARDENED=1 bash scripts/security/run_rls_matrix_local.sh` →
-  **247/247 FAIL** (proves the harness detects the vulnerability).
-- `bash scripts/security/run_rls_matrix_local.sh` → **247/247 PASS**.
+  **73/251 pass, 178 fail** (proves the harness detects the vulnerability;
+  including a cross-owner `document_chunks` delete succeeding).
+- `bash scripts/security/run_rls_matrix_local.sh` → **251/251 PASS**.
 - `node scripts/security/run_rls_matrix_staging.sh` runs the identical
   assertions against staging (after the operator applies the migration).
 
