@@ -39,7 +39,7 @@ Single owner: daniel-muhoro. This document reflects the 2026-11-04 hardening cut
 
 ## Operator checklist — apply to staging first
 1. `psql "$STAGING_DB_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261104_rls_hardening.sql`
-2. Re-run `node scripts/security/run_rls_matrix_staging.sh` (must reach 247/247 PASS,
+2. Re-run `node scripts/security/run_rls_matrix_staging.sh` (must reach 251/251 PASS,
    or report why each BLOCKED row cannot).
 3. Run the rollback once on the throwaway fixture (already done) and again in
    staging only in an incident.
@@ -62,8 +62,8 @@ Single owner: daniel-muhoro. This document reflects the 2026-11-04 hardening cut
 ## Evidence references
 - RLS matrix: `docs/security/RLS_MATRIX.md`.
 - Live snapshot: `docs/security/live-db-audit.txt` (uncommitted; operator regenerates).
-- Local proof: `docs/evidence/` (per sprint convention) — `247/247 PASS` after
-  hardening, `177/247 FAIL` before.
+- Local proof: `docs/evidence/` (per sprint convention) — `251/251 PASS` after
+  hardening, `73/251 pass` before (178 fail) on the unhardened baseline.
 - Migration chain audit: `scripts/security/proof_migration_chain.sh`.
 
 ## Rollback

@@ -46,7 +46,7 @@ applies incremental migrations. A fresh staging project uses `db reset
 
 ```bash
 npm run audit:governance
-# RLS matrix job in CI (247 assertions) must be green on this main SHA
+# RLS matrix job in CI (251 assertions) must be green on this main SHA
 ```
 
 Write `docs/evidence/daniel-D03.md` with: the project ref, the migration count

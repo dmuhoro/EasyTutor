@@ -17,6 +17,7 @@
  */
 import { storeChunks } from '../../lib/knowledge';
 import { stableHashId } from '../../lib/stableId';
+import { Database } from '../../src/infrastructure/database';
 import type { PortalType } from '../../src/types/canonical';
 
 export interface ImportedDocument {
@@ -50,6 +51,46 @@ export interface ImportResult {
   errors: Array<{ document: string; error: string }>;
 }
 
+export interface ReplaceResult {
+  documents: Array<{ document: string; chunk_count: number; stale_deleted: number }>;
+  total_chunks: number;
+  stale_deleted: number;
+  errors: [];
+}
+
+/** Deterministic document id: same source directory + file name → same id. */
+function documentIdFor(plan: ImportPlan, doc: ImportedDocument): string {
+  return stableHashId(`${plan.source_dir}|${doc.document}`);
+}
+
+/** Map plan chunks to the governed `storeChunks` input. Shared by both entry
+ *  points so replacement writes exactly what a plain import would write. */
+function buildChunks(plan: ImportPlan, doc: ImportedDocument, documentId: string) {
+  return doc.chunks.map((chunk) => ({
+    id: stableHashId(`${documentId}|${chunk.id}`),
+    content: chunk.content,
+    metadata: {
+      chunkIndex: chunk.index,
+      sizeChars: chunk.size_chars,
+      sourceDocument: doc.document,
+      sourceDir: plan.source_dir,
+      sourceId: chunk.id,
+      generatedAt: plan.generated_at,
+      sourceStatus: doc.source_status,
+      provenance: doc.provenance,
+    },
+  }));
+}
+
+function assertPlanWritable(plan: ImportPlan): void {
+  if (!plan.license_confirmed) {
+    throw new Error('[GOVERNANCE ERROR] Import plan is not license-confirmed; refusing to write.');
+  }
+  if (plan.default_source_status !== 'USER_PRIVATE') {
+    throw new Error('[GOVERNANCE ERROR] Import plan default source_status is not USER_PRIVATE; refusing to write.');
+  }
+}
+
 /**
  * Writes an import plan through the real ingestion path. Each document gets a
  * deterministic UUID derived from its source directory and filename; each
@@ -65,32 +106,14 @@ export async function importDocumentPlan(
   portalType: PortalType,
   userId: string,
 ): Promise<ImportResult> {
-  if (!plan.license_confirmed) {
-    throw new Error('[GOVERNANCE ERROR] Import plan is not license-confirmed; refusing to write.');
-  }
-  if (plan.default_source_status !== 'USER_PRIVATE') {
-    throw new Error('[GOVERNANCE ERROR] Import plan default source_status is not USER_PRIVATE; refusing to write.');
-  }
+  assertPlanWritable(plan);
 
   const errors: Array<{ document: string; error: string }> = [];
   let totalChunks = 0;
 
   for (const doc of plan.documents) {
-    const documentId = stableHashId(`${plan.source_dir}|${doc.document}`);
-    const chunks = doc.chunks.map((chunk) => ({
-      id: stableHashId(`${documentId}|${chunk.id}`),
-      content: chunk.content,
-      metadata: {
-        chunkIndex: chunk.index,
-        sizeChars: chunk.size_chars,
-        sourceDocument: doc.document,
-        sourceDir: plan.source_dir,
-        sourceId: chunk.id,
-        generatedAt: plan.generated_at,
-        sourceStatus: doc.source_status,
-        provenance: doc.provenance,
-      },
-    }));
+    const documentId = documentIdFor(plan, doc);
+    const chunks = buildChunks(plan, doc, documentId);
 
     try {
       const result = await storeChunks({
@@ -126,6 +149,113 @@ export async function importDocumentPlan(
   return {
     documents: plan.documents.map((d) => ({ document: d.document, chunk_count: d.chunks.length })),
     total_chunks: totalChunks,
+    errors: [],
+  };
+}
+
+/**
+ * Replace a document's chunks instead of only upserting them.
+ *
+ * Order is deliberate and fail-closed:
+ *   1. write every new chunk (through `storeChunks`);
+ *   2. only if every write succeeded, read the document's existing chunk ids;
+ *   3. delete the ids that are not in the new set, in batches of at most 100.
+ *
+ * If a new write fails, no stale delete is attempted and the pre-existing
+ * chunks are preserved. If a stale delete fails, the new chunks stay, the
+ * undeleted stale chunks stay, and this function throws. It is NOT atomic:
+ * old and new chunks may briefly coexist, and a concurrent replacement is not
+ * coordinated (see ADR-013).
+ *
+ * Empty documents are rejected before any write: a replacement must never
+ * silently erase a learner's notes.
+ */
+export async function replaceDocumentPlan(
+  plan: ImportPlan,
+  portalType: PortalType,
+  userId: string,
+): Promise<ReplaceResult> {
+  assertPlanWritable(plan);
+
+  if (plan.documents.length === 0) {
+    throw new Error('[GOVERNANCE ERROR] Replacement plan has no documents; refusing to run.');
+  }
+  for (const doc of plan.documents) {
+    if (doc.chunks.length === 0) {
+      throw new Error(
+        `[GOVERNANCE ERROR] Replacement for "${doc.document}" has no chunks; refusing to erase existing content.`,
+      );
+    }
+  }
+
+  const documents: ReplaceResult['documents'] = [];
+  let totalChunks = 0;
+  let totalDeleted = 0;
+
+  for (const doc of plan.documents) {
+    const documentId = documentIdFor(plan, doc);
+    const chunks = buildChunks(plan, doc, documentId);
+
+    let write;
+    try {
+      write = await storeChunks({
+        userId,
+        portalType,
+        documentId,
+        title: doc.document,
+        chunks,
+      });
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : String(err);
+      throw new Error(
+        `[GOVERNANCE ERROR] Replacement for "${doc.document}" failed before stale cleanup: ${message}`,
+        { cause: err },
+      );
+    }
+
+    if (write.failed > 0 || write.stored !== write.total) {
+      throw new Error(
+        `[GOVERNANCE ERROR] Replacement for "${doc.document}" wrote ${write.stored}/${write.total} chunk(s); refusing to delete stale chunks.`,
+      );
+    }
+
+    const existing = (await Database.governedQuery({
+      table: 'document_chunks',
+      columns: 'id',
+      portalType,
+      userId,
+    }).eq('document_id', documentId)) as unknown as {
+      data: Array<{ id: string }> | null;
+      error: { message: string } | null;
+    };
+
+    if (existing.error) {
+      throw new Error(
+        `[GOVERNANCE ERROR] Could not read existing chunk ids for "${doc.document}": ${existing.error.message}`,
+      );
+    }
+
+    const newIds = new Set(chunks.map((chunk) => chunk.id));
+    const staleIds = (existing.data ?? [])
+      .map((row) => row.id)
+      .filter((id) => !newIds.has(id));
+
+    const deleted = await Database.governedDeleteDocumentChunks({
+      userId,
+      portalType,
+      documentId,
+      ids: staleIds,
+    });
+
+    totalChunks += write.stored;
+    totalDeleted += deleted;
+    documents.push({ document: doc.document, chunk_count: write.stored, stale_deleted: deleted });
+  }
+
+  return {
+    documents,
+    total_chunks: totalChunks,
+    stale_deleted: totalDeleted,
     errors: [],
   };
 }

@@ -133,6 +133,19 @@ unique chunk IDs, the real schema column allowlist, UUID ids, USER_PRIVATE
 marking, owner/portal stamping, idempotent upsert, fail-closed on document and
 chunk write errors and all three portal types.
 
+**Changed-content replacement** is a separate, opt-in path
+(`replaceDocumentPlan`, ADR-013). It writes all new chunks first, then deletes
+only that document's stale chunk ids through
+`Database.governedDeleteDocumentChunks` (owner + portal + document id, batched
+at most 100, unscoped calls refused). The default `storeChunks` /
+`importDocumentPlan` upsert behaviour is unchanged. Replacement is deliberately
+not atomic: a new-write failure preserves the old chunks and aborts before any
+delete; a stale-delete failure keeps new and undeleted stale chunks and throws.
+Empty documents are rejected rather than erasing content. Concurrency is not
+coordinated. `tests/rag/documentReplacement.test.ts` covers the failure order,
+partial batches, idempotency and two-user isolation; a real PostgREST/RLS
+scoped-delete proof runs in the 251-assertion RLS matrix.
+
 Layer B remains **blocked on owner input**: no licence-cleared documents have
 been supplied, `docs/rag-sources/` is intentionally empty, and no import has
 been performed. A written licence/rights basis and a named human reviewer are
@@ -229,7 +242,7 @@ All must be green before a push:
 ```bash
 npm run typecheck   # tsc --noEmit, 0 errors
 npm run lint        # eslint, 0 errors
-npm test            # vitest, 131 files / 722 tests (real-screen route smoke, one-home tab-nav, quiz reliability, Mathematics evidence gates, M1 routing/retrieval/citation proofs, answer-source + excerpt-on-tap, wired practice/tutor route truth, German pack/review/explanation/drill path, locale coverage, desktop shell + orientation, idle-startup scheduling, C13 Socratic wiring, C37 state handlers, Lighthouse and capacity controls)
+npm test            # vitest, 132 files / 738 tests (real-screen route smoke, one-home tab-nav, quiz reliability, Mathematics evidence gates, M1 routing/retrieval/citation proofs, answer-source + excerpt-on-tap, wired practice/tutor route truth, German pack/review/explanation/drill path, replacement semantics, locale coverage, desktop shell + orientation, idle-startup scheduling, C13 Socratic wiring, C37 state handlers, Lighthouse and capacity controls)
 npm run test:auth-flow  # live local Supabase Auth + Mailpit proof (needs local Supabase running)
 npm run e2e:smoke       # no-backend 390px route/PWA smoke (9 tests; also runs in CI)
 npm run e2e:full        # real 390px app + local Supabase (5 tests; needs local stack)

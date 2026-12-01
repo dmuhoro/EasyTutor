@@ -151,4 +151,37 @@ created for cleanup itself; the final handover records the observed result.
 documents, no licence/rights basis and no named human reviewer have been supplied. No document
 has been imported. No OFFICIAL or COMMUNITY claim is made. C and D were not started as code.
 
-Suite ratchet unchanged at 131 files / 722 tests.
+## Layer 9b — B: changed-content replacement semantics · IMPLEMENTED, REAL IMPORT STILL BLOCKED
+
+- Spec first: `docs/adr/ADR-013-document-replacement-semantics.md` (**Proposed**), covering
+  document identity (`source_dir|file name`), stale-id detection, the write-then-delete order,
+  failure consequences, parent-row consistency, empty-document rejection, idempotency,
+  ownership/portal/`USER_PRIVATE`, persisted chunk ids, and the non-atomic/concurrency limits.
+- `scripts/rag/governedImporter.ts` — new explicit `replaceDocumentPlan`. Default
+  `storeChunks` / `importDocumentPlan` upsert semantics are unchanged for paste and library
+  callers. Replacement writes every new chunk through `storeChunks` first and only then reads
+  and deletes the document's stale chunk ids. A new-write failure aborts before any delete; a
+  stale-delete failure keeps new and undeleted stale chunks and throws. Empty replacement is
+  rejected before any write.
+- `src/infrastructure/database/index.ts` — `Database.governedDeleteDocumentChunks`: requires
+  owner + portal + document id, refuses unscoped calls and a mismatched authenticated owner,
+  de-duplicates and batches ids at most 100 per request. RLS `et_owner_delete` remains the
+  backstop; no new migration was needed.
+- `tests/rag/documentReplacement.test.ts` — 16 tests: default path unchanged, same-plan replay,
+  shrink, same-length change, new-write failure with preserved old chunks and retry
+  convergence, stale-delete failure, partial batch failure and retry, `[100, 20]` batching,
+  empty replacement, unlicensed/non-private refusal, all three portals, repeated-paragraph
+  unique ids, two-user/two-document isolation, unscoped refusal, absent-id no-op, and no
+  content/secret/PII in errors.
+- Red control (current `importDocumentPlan` path, temporary probe): 1 failed — expected 1 row,
+  got 4 (3 stale + 1 new). Green: **16/16**.
+- Real stack: `supabase db reset --no-seed` exit 0; `bash scripts/security/run_rls_matrix_local.sh`
+  → `rows=251 pass=251 fail=0 blocked=0`, including new owner/cross-owner scoped-delete
+  assertions for the exact filter shape the boundary issues. Negative control still reproduces
+  the defect (`pass=73 fail=178` without hardening).
+- Evidence: `docs/evidence/S101-B-rag-import-staging.md`.
+
+**Still blocked on owner input:** no licence-cleared document, no written rights basis and no
+named reviewer. No real import was performed and no `OFFICIAL`/`COMMUNITY` provenance is claimed.
+
+Suite ratchet moved by measurement from 131 files / 722 tests to 132 files / 738 tests.

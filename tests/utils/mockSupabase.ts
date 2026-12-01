@@ -46,7 +46,8 @@ type TableName =
 
 type Db = Record<TableName, Row[]>;
 type Failure = { table: string; action: string; error: Error };
-type Filter = { column: string; op: 'eq' | 'ilike' | 'lt'; value: any };
+type DeleteFailure = { table: string; skip: number; error: Error };
+type Filter = { column: string; op: 'eq' | 'ilike' | 'lt' | 'in'; value: any };
 
 export const TEST_USER_ID = '11111111-1111-4111-8111-111111111111';
 
@@ -231,6 +232,7 @@ class QueryBuilder {
   private filters: Filter[] = [];
   private limitCount: number | null = null;
   private orders: { column: string; ascending: boolean }[] = [];
+  private operation: 'select' | 'delete' = 'select';
 
   constructor(private readonly table: TableName) {}
 
@@ -250,6 +252,16 @@ class QueryBuilder {
 
   lt(column: string, value: any) {
     this.filters.push({ column, op: 'lt' as any, value });
+    return this;
+  }
+
+  in(column: string, values: any[]) {
+    this.filters.push({ column, op: 'in', value: values });
+    return this;
+  }
+
+  delete(_options?: { count?: string }) {
+    this.operation = 'delete';
     return this;
   }
 
@@ -287,7 +299,7 @@ class QueryBuilder {
   }
 
   then(resolve: (value: any) => void) {
-    resolve(this.executeSelect());
+    resolve(this.operation === 'delete' ? this.executeDelete() : this.executeSelect());
   }
 
   private applyFilters(rows: Row[]) {
@@ -296,6 +308,9 @@ class QueryBuilder {
       next = next.filter((row) => {
         if (filter.op === 'eq') return row[filter.column] === filter.value;
         if (filter.op === 'lt') return row[filter.column] < filter.value;
+        if (filter.op === 'in') {
+          return Array.isArray(filter.value) && filter.value.includes(row[filter.column]);
+        }
         return String(row[filter.column] ?? '').toLowerCase() === String(filter.value).toLowerCase();
       });
     }
@@ -324,6 +339,23 @@ class QueryBuilder {
     }
 
     return { data: clone(this.applyFilters(mockSupabase.db[this.table])), error: null };
+  }
+
+  private executeDelete() {
+    const failure =
+      mockSupabase.getFailure(this.table, 'delete') ?? mockSupabase.getDeleteFailure(this.table);
+    if (failure) {
+      testLog('[TEST_FAILURE]', 'delete failed', { table: this.table, error: failure.message });
+      return { data: null, error: failure, count: 0 };
+    }
+
+    const rows = mockSupabase.db[this.table];
+    const matched = this.applyFilters(rows);
+    const matchedSet = new Set(matched);
+    const ids = matched.map((row) => row.id);
+    mockSupabase.db[this.table] = rows.filter((row) => !matchedSet.has(row));
+    mockSupabase.deletes.push({ table: this.table, ids, filters: clone(this.filters) });
+    return { data: null, error: null, count: matched.length };
   }
 
   private async write(action: 'insert' | 'upsert', payload: Row | Row[], options?: { onConflict?: string }) {
@@ -393,7 +425,9 @@ export const mockSupabase = {
   db: createSeedDb(),
   writes: [] as Array<{ table: string; action: string; payload: Row | Row[] }>,
   reads: [] as Array<{ table: string; filters: Filter[] }>,
+  deletes: [] as Array<{ table: string; ids: any[]; filters: Filter[] }>,
   failures: [] as Failure[],
+  deleteFailures: [] as DeleteFailure[],
   rpcResults: {} as Record<string, { data: unknown; error?: { message: string } }>,
   user: {
     id: TEST_USER_ID,
@@ -431,7 +465,9 @@ export const mockSupabase = {
     this.db = createSeedDb();
     this.writes = [];
     this.reads = [];
+    this.deletes = [];
     this.failures = [];
+    this.deleteFailures = [];
     this.rpcResults = {};
     this.user = {
       id: TEST_USER_ID,
@@ -453,5 +489,24 @@ export const mockSupabase = {
     const index = this.failures.findIndex((failure) => failure.table === table && failure.action === action);
     if (index < 0) return null;
     return this.failures.splice(index, 1)[0].error;
+  },
+  /**
+   * Fail the delete call that happens AFTER `skip` successful deletes for a
+   * table. Used to prove partial-batch behaviour: earlier batches commit, the
+   * failing batch and later batches do not.
+   */
+  failDeleteAfter(table: string, skip: number, message: string) {
+    this.deleteFailures.push({ table, skip, error: new Error(message) });
+  },
+  getDeleteFailure(table: string) {
+    const index = this.deleteFailures.findIndex((failure) => failure.table === table);
+    if (index < 0) return null;
+    const failure = this.deleteFailures[index];
+    if (failure.skip > 0) {
+      failure.skip -= 1;
+      return null;
+    }
+    this.deleteFailures.splice(index, 1);
+    return failure.error;
   },
 };

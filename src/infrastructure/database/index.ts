@@ -5,6 +5,7 @@ import { PortalType } from '../../types/canonical';
 import { buildPortalScopedQuery, PortalScopedQueryInput } from './governedQueries';
 import { executeGovernedWrite, GovernedWriteInput } from './governedWrites';
 import { ownerColumnFor } from './tableGovernance';
+import { assertPortalType } from './portalFilters';
 import { GovernedPayload, TaxonomyScope } from './taxonomyGuards';
 import type { RetrievalPolicy } from './retrievalPolicies';
 
@@ -139,6 +140,72 @@ export class Database {
     }
     const { error } = await this.getClient().from(table).delete().eq(ownerColumn, user.id);
     if (error) throw new Error(`[DB DELETE FAILURE] [${table}] ${error.message}`);
+  }
+
+  /**
+   * Delete a bounded set of `document_chunks` rows that belong to one owner,
+   * one portal and one document.
+   *
+   * Fail-closed contract:
+   * - an owner, a portal and a document id are required; an unscoped call throws;
+   * - the supplied owner must be the authenticated user, so a caller cannot
+   *   target another learner;
+   * - ids are de-duplicated and sent in batches of at most 100 per request;
+   * - deleting an already-absent id is a no-op (PostgREST returns a count of 0);
+   * - RLS (`et_owner_delete` on `document_chunks`, owner `user_id`) remains the
+   *   database-level backstop.
+   */
+  static async governedDeleteDocumentChunks(input: {
+    userId: string;
+    portalType: PortalType;
+    documentId: string;
+    ids: readonly string[];
+  }): Promise<number> {
+    const portalType = assertPortalType(input.portalType);
+
+    if (!input.userId) {
+      throw new Error('[GOVERNANCE ERROR] Chunk delete requires an owner; refusing an unscoped delete.');
+    }
+    if (!input.documentId) {
+      throw new Error('[GOVERNANCE ERROR] Chunk delete requires a document id; refusing an unscoped delete.');
+    }
+
+    const ownerColumn = ownerColumnFor('document_chunks');
+    if (!ownerColumn) {
+      throw new Error(
+        '[GOVERNANCE ERROR] "document_chunks" has no owner column; refusing to delete chunks.',
+      );
+    }
+
+    const user = await this.getAuthenticatedUser();
+    if (user.id !== input.userId) {
+      throw new Error(
+        '[GOVERNANCE ERROR] Chunk delete owner does not match the authenticated user; refusing to delete.',
+      );
+    }
+
+    const uniqueIds = [...new Set(input.ids.filter((id) => Boolean(id)))];
+    if (uniqueIds.length === 0) return 0;
+
+    const client = this.getClient();
+    let deleted = 0;
+    for (let offset = 0; offset < uniqueIds.length; offset += 100) {
+      const batch = uniqueIds.slice(offset, offset + 100);
+      const { error, count } = await client
+        .from('document_chunks')
+        .delete({ count: 'exact' })
+        .eq(ownerColumn, user.id)
+        .eq('portal_type', portalType)
+        .eq('document_id', input.documentId)
+        .in('id', batch);
+      if (error) {
+        throw new Error(`[DB DELETE FAILURE] [document_chunks] ${error.message}`);
+      }
+      // A driver that omits the count still deleted the rows it was given;
+      // an id that was already absent is a no-op.
+      deleted += count ?? batch.length;
+    }
+    return deleted;
   }
 
   static async governedWrite<T>(
