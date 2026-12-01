@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Intervention, generateInterventions, prioritizeInterventions, rankNextBestActions } from './interventionEngine';
 import { WeaknessPrediction, predictWeaknesses, getWeaknessPredictionStore } from './weaknessPredictionEngine';
-import { getDueReviews, getAtRiskKnowledge, RetentionProfileStore, getRetentionStore, RetentionProfile } from './spacedRepetitionEngine';
+import { getDueReviews, getAtRiskKnowledge, getRetentionStore, RetentionProfile } from './spacedRepetitionEngine';
 import { LearningPlan, computeAndPersistLearningPlan } from './learningPlanEngine';
 import { LearningIdentity, getIdentity } from './learningIdentityEngine';
 import { KnowledgePath, getActiveKnowledgePath, getAllKnowledgeNodes, KnowledgeNode } from './knowledgeGraphEngine';

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   View, Text, ScrollView, TouchableOpacity, SafeAreaView,
   type StyleProp, type ViewStyle,
@@ -8,9 +8,6 @@ import { useRouter } from 'expo-router';
 import { useAuthStore } from '../../store/authStore';
 import { useProgressStore } from '../../store/progressStore';
 import { useRoadmapStore } from '../../store/roadmapStore';
-import { Badge } from '../../components/ui/Badge';
-import { EmptyState } from '../../components/ui/EmptyState';
-import { Skeleton } from '../../components/ui/Skeleton';
 import { COLORS } from '../../src/design/tokens';
 import { cn } from '../../lib/utils';
 import { t } from '../../src/locales';
