@@ -12,6 +12,9 @@ const { ROOT, assertClassified, walkScanned } = require('../architecture/sourceR
 // clear error message but no production caller may invoke it.
 const forbidden = /\bcallAnthropic\s*\(/;
 const directEndpoints = /api\.groq\.com|api\.anthropic\.com/;
+// Direct fetch() to any AI provider endpoint bypasses the governed reliability
+// rail (timeout, retry, fallback, explicit source).
+const directAIFetch = /fetch\s*\(.*(?:api\.openai\.com|generativelanguage\.googleapis\.com|api\.cohere\.ai|api\.anthropic\.com|api\.groq\.com)/;
 const violations = [];
 
 assertClassified();
@@ -28,6 +31,11 @@ for (const file of files) {
   }
   if (directEndpoints.test(source)) {
     violations.push(`${rel} (direct provider endpoint)`);
+    continue;
+  }
+  if (directAIFetch.test(source)) {
+    violations.push(`${rel} (direct AI fetch bypasses governed rail)`);
+    continue;
   }
 }
 

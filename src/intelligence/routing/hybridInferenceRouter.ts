@@ -129,7 +129,7 @@ export class HybridInferenceRouter {
         [{ role: 'user', content: request.prompt }],
         {
           provider: selection.provider,
-          timeoutMs: 12_000,
+          timeoutMs: 1_500,
           retries: 1,
           fallbackPlaceholder: '',
           context: {
