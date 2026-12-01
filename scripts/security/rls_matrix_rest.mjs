@@ -18,6 +18,9 @@
  *                    RLS_REST_URL, RLS_JWT_SECRET, RLS_ANON_KEY,
  *                    RLS_LEARNER_A_ID, RLS_LEARNER_B_ID,
  *                    RLS_TOPIC_ID, RLS_SUBJECT_ID.
+ *     Local mode additionally proves the scoped replacement-delete contract
+ *     (owner + portal + document + id set) that ADR-013 relies on. Staging
+ *     users have no synthetic replacement fixture, so that section is local-only.
  *
  * It never prints token, key, email, or password values. It only prints
  * table/operation/expected/actual/verdict, and exits non-zero on any FAIL.
@@ -643,6 +646,133 @@ async function runReference(spec, { anonMayRead }) {
   else fail(spec.table, 'authenticated delete', '401/403', `${del.status}, ${affected(del)} rows`);
 }
 
+/**
+ * Prove the exact delete filter shape `Database.governedDeleteDocumentChunks`
+ * issues: owner + portal + document + id set. A synthetic fixture owned by A
+ * includes a second document and a second portal so over-broad deletes are
+ * visible; a second learner proves RLS still blocks a cross-owner delete.
+ */
+async function runScopedReplacementDelete() {
+  const portalA = 'high_school';
+  const portalA2 = 'university';
+
+  const createDocument = async (learner, title) => {
+    const res = await call(baseUrl, 'POST', '/documents', {
+      token: learner.token,
+      apikey,
+      body: { user_id: learner.id, title, portal_type: portalA },
+      prefer: 'return=representation',
+    });
+    if (!isSuccess(res.status) || !Array.isArray(res.json) || !res.json[0]?.id) {
+      throw new Error(`scoped-delete proof: parent document insert failed (status ${res.status})`);
+    }
+    return res.json[0].id;
+  };
+
+  const seedChunk = async (learner, documentId, portal, content) => {
+    const id = randomUUID();
+    const res = await call(baseUrl, 'POST', '/document_chunks', {
+      token: learner.token,
+      apikey,
+      body: {
+        id,
+        document_id: documentId,
+        user_id: learner.id,
+        content,
+        portal_type: portal,
+        curriculum_scope: 'USER_PRIVATE',
+      },
+      prefer: 'return=representation',
+    });
+    if (!isSuccess(res.status)) {
+      throw new Error(`scoped-delete proof: chunk insert failed (status ${res.status})`);
+    }
+    return id;
+  };
+
+  const count = async (token, query) => {
+    const res = await call(baseUrl, 'GET', `/document_chunks?select=id&${query}`, { token, apikey });
+    return isSuccess(res.status) ? affected(res) : -1;
+  };
+
+  const documentA = await createDocument(learnerA, `replacement-a-${suffix}`);
+  const documentA2 = await createDocument(learnerA, `replacement-a2-${suffix}`);
+  const documentB = await createDocument(learnerB, `replacement-b-${suffix}`);
+
+  const idsA = [];
+  for (let i = 0; i < 3; i += 1) idsA.push(await seedChunk(learnerA, documentA, portalA, `A chunk ${i}`));
+  const idsA2 = [];
+  for (let i = 0; i < 2; i += 1) idsA2.push(await seedChunk(learnerA, documentA2, portalA2, `A2 chunk ${i}`));
+  const idsB = [];
+  for (let i = 0; i < 2; i += 1) idsB.push(await seedChunk(learnerB, documentB, portalA, `B chunk ${i}`));
+
+  const scopeA = `user_id=eq.${learnerA.id}&portal_type=eq.${portalA}&document_id=eq.${documentA}`;
+  const deleteStale = await call(baseUrl, 'DELETE', `/document_chunks?${scopeA}&id=in.(${idsA[0]},${idsA[1]})`, {
+    token: learnerA.token,
+    apikey,
+    prefer: 'return=representation',
+  });
+  const remainingA = await count(learnerA.token, `document_id=eq.${documentA}`);
+  const untouchedA2 = await count(learnerA.token, `document_id=eq.${documentA2}`);
+  const untouchedB = await count(learnerB.token, `document_id=eq.${documentB}`);
+  if (affected(deleteStale) === 2 && remainingA === 1 && untouchedA2 === 2 && untouchedB === 2) {
+    pass('document_chunks', 'replacement delete own scope', '2 deleted, siblings intact', `${affected(deleteStale)} deleted`);
+  } else {
+    fail(
+      'document_chunks',
+      'replacement delete own scope',
+      '2 deleted, siblings intact',
+      `${affected(deleteStale)} deleted, docA=${remainingA}, docA2=${untouchedA2}, docB=${untouchedB}`,
+    );
+  }
+
+  const deleteOther = await call(
+    baseUrl,
+    'DELETE',
+    `/document_chunks?user_id=eq.${learnerB.id}&portal_type=eq.${portalA}&document_id=eq.${documentB}&id=in.(${idsB[0]},${idsB[1]})`,
+    { token: learnerA.token, apikey, prefer: 'return=representation' },
+  );
+  const otherRemaining = await count(learnerB.token, `document_id=eq.${documentB}`);
+  if (denied(deleteOther.status, affected(deleteOther)) && otherRemaining === 2) {
+    pass('document_chunks', 'replacement delete other owner', 'denied, 2 rows remain', `${deleteOther.status}, ${affected(deleteOther)} deleted`);
+  } else {
+    fail('document_chunks', 'replacement delete other owner', 'denied, 2 rows remain', `${deleteOther.status}, ${affected(deleteOther)} deleted, remaining=${otherRemaining}`);
+  }
+
+  const deleteAgain = await call(baseUrl, 'DELETE', `/document_chunks?${scopeA}&id=in.(${idsA[0]},${idsA[1]})`, {
+    token: learnerA.token,
+    apikey,
+    prefer: 'return=representation',
+  });
+  if (affected(deleteAgain) === 0) {
+    pass('document_chunks', 'replacement delete already-absent', '0 deleted (no-op)', '0 deleted');
+  } else {
+    fail('document_chunks', 'replacement delete already-absent', '0 deleted (no-op)', `${affected(deleteAgain)} deleted`);
+  }
+
+  const wrongPortal = await call(
+    baseUrl,
+    'DELETE',
+    `/document_chunks?user_id=eq.${learnerA.id}&portal_type=eq.${portalA2}&document_id=eq.${documentA}&id=in.(${idsA[2]})`,
+    { token: learnerA.token, apikey, prefer: 'return=representation' },
+  );
+  const wrongPortalRemaining = await count(learnerA.token, `document_id=eq.${documentA}`);
+  if (affected(wrongPortal) === 0 && wrongPortalRemaining === 1) {
+    pass('document_chunks', 'replacement delete wrong portal', '0 deleted, row remains', '0 deleted');
+  } else {
+    fail('document_chunks', 'replacement delete wrong portal', '0 deleted, row remains', `${affected(wrongPortal)} deleted, remaining=${wrongPortalRemaining}`);
+  }
+
+  // Owners clean up their own fixture; cascade removes the chunks.
+  for (const [learner, documentId] of [
+    [learnerA, documentA],
+    [learnerA, documentA2],
+    [learnerB, documentB],
+  ]) {
+    await call(baseUrl, 'DELETE', `/documents?id=eq.${documentId}`, { token: learner.token, apikey });
+  }
+}
+
 // ── main ─────────────────────────────────────────────────────────────────────
 async function main() {
   console.log(`RLS matrix REST proof — mode=${MODE}`);
@@ -668,6 +798,8 @@ async function main() {
 
   // profiles was provisioned above; still prove cross-owner denial on it.
   await runUser({ table: 'profiles', kind: 'user', owner: 'id', seed: () => ({ email: `et-proof-${suffix}@example.test` }), patch: { xp_total: 424242 }, alreadyProvisioned: true });
+
+  if (MODE === 'local') await runScopedReplacementDelete();
 
   console.log('-'.repeat(140));
   const total = rows.length;
