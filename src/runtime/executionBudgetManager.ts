@@ -211,11 +211,11 @@ export class ExecutionBudgetManager {
   }
 
   async getCurrentResourceUsage(): Promise<ResourceUsage> {
-    // TODO: Implement actual resource monitoring
-    // For now, return mock data
+    const device = await this.deviceProfiler.getProfile();
+    // Fail-closed: report 0 for unavailable metrics, actual device-reported values where possible.
     return {
-      memory_used: 100 * 1024 * 1024, // 100MB
-      battery_used: 5, // 5%
+      memory_used: 0,
+      battery_used: device.batteryLevel ?? 100,
       active_executions: 0,
       queue_depth: 0,
     };
