@@ -66,7 +66,6 @@ export function useConnectionStatus() {
 
 /** Extract download Mbps from NetInfo state details when available. */
 function extractMbps(state: NetInfoState): number | null {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const details: any = (state as any).details;
   if (!details) return null;
   const linkSpeed = details.linkSpeed; // Mbps on wifi

@@ -147,19 +147,8 @@ export class CognitiveExecutionGraph {
   }
 
   private async executeCloud(execution: RuntimeExecution): Promise<ExecutionResult> {
-    // TODO: Implement cloud execution
-    // For now, simulate cloud call
-    await this.simulateNetworkDelay(500);
-
-    return {
-      success: true,
-      data: { type: 'cloud_result', execution_id: execution.runtime_id },
-      fallback_used: false,
-      memory_used: 10 * 1024 * 1024, // 10MB
-      battery_impact: 5, // 5% battery
-      cache_hit: false,
-      execution_path: [],
-    };
+    // Cloud execution not implemented — fail closed rather than simulating success.
+    throw new Error('[RUNTIME ERROR] Cloud execution not implemented; use offline, local, or hybrid mode.');
   }
 
   private async executeHybrid(execution: RuntimeExecution, path: string[]): Promise<ExecutionResult> {

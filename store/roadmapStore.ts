@@ -10,7 +10,6 @@ import { resolveTopicIdOrThrow } from '../lib/resolveTopicId';
 import { portalFromMode, type LearningMode } from '../src/domain/learning/portal';
 import { stableHashId } from '../lib/stableId';
 import { getLearningPort } from './learningGateway';
-import { useActiveProfileStore } from './activeProfileStore';
 
 export { portalFromMode };
 export type { LearningMode };

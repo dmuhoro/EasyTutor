@@ -199,8 +199,13 @@ export class RuntimeScheduler {
 
   private async getMemoryPressure(): Promise<number> {
     const device = await this.deviceProfiler.getProfile();
-    // TODO: Implement actual memory monitoring
-    return 0.5; // Mock 50% memory usage
+    // Memory pressure from device profile when available; fail-closed conservative default otherwise.
+    const total = device.memoryTotal ?? 0;
+    if (total > 0) {
+      // Conservative estimate: low memory class = high pressure
+      return device.memoryClass === 'low' ? 0.8 : device.memoryClass === 'medium' ? 0.5 : 0.3;
+    }
+    return 0.7; // Conservative: assume high pressure when unknown
   }
 
   private generateExecutionId(): string {

@@ -1,7 +1,7 @@
 import { t } from '../src/locales';
 import { LEGACY_COLORS } from '../src/design/legacyPalette';
 import React, { useState, useMemo } from "react";
-import { View, Text, TextInput, ScrollView, TouchableOpacity, FlatList } from "react-native";
+import { View, Text, TextInput, TouchableOpacity, FlatList } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 import Ionicons from '@expo/vector-icons/Ionicons';

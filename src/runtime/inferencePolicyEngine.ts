@@ -189,13 +189,16 @@ export class InferencePolicyEngine {
       return this.networkCache.status;
     }
 
-    // TODO: Implement actual network detection
-    // For now, assume online with good conditions
+    // Network status from device profiler; fail-closed conservative defaults when unavailable.
+    const profile = await this.deviceProfiler.getProfile();
+    const netType = profile.capabilities.network.type;
+    const speed = profile.capabilities.network.speed;
+    const isMetered = profile.capabilities.network.metered;
     const status: NetworkStatus = {
-      status: 'online',
-      latency: 100,
-      bandwidth: 1000000, // 1Mbps
-      reliability: 0.95,
+      status: netType === 'none' ? 'offline' : 'online',
+      latency: speed === 'slow' ? 500 : 100,
+      bandwidth: speed === 'slow' ? 100000 : speed === 'fast' ? 1000000 : 500000,
+      reliability: isMetered ? 0.8 : 0.95,
     };
 
     this.networkCache = { status, timestamp: Date.now() };
