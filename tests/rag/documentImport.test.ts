@@ -5,13 +5,35 @@ import {
   findPii,
   chunkText,
   sha256,
-  MAX_DOCUMENT_BYTES,
-  MAX_CHUNK_CHARS,
   CHUNK_OVERLAP_CHARS,
 } from '../../src/rag/documentProcessor';
 import { mockSupabase, TEST_USER_ID } from '../utils/mockSupabase';
 import { importDocumentPlan } from '../../scripts/rag/governedImporter';
 import type { ImportPlan } from '../../scripts/rag/governedImporter';
+
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const DOCUMENT_COLUMNS = new Set(['id', 'user_id', 'title', 'portal_type', 'updated_at', 'created_at']);
+const CHUNK_COLUMNS = new Set([
+  'id',
+  'document_id',
+  'user_id',
+  'content',
+  'embedding',
+  'metadata',
+  'portal_type',
+  'taxonomy_scope',
+  'curriculum_scope',
+  'school_scope',
+  'vector_namespace',
+  'created_at',
+  'content_tsv',
+]);
+
+function expectOnlyColumns(row: Record<string, unknown>, allowed: Set<string>) {
+  for (const key of Object.keys(row)) {
+    expect(allowed.has(key)).toBe(true);
+  }
+}
 
 function makePlan(overrides: Partial<ImportPlan> = {}): ImportPlan {
   return {
@@ -72,18 +94,33 @@ describe('document validation', () => {
     expect(issues.some((i) => i.code === 'PII_DETECTED')).toBe(true);
   });
 
-  it('findSecrets returns abbreviated matches', () => {
+  it('findSecrets returns pattern labels without echoing key material', () => {
     const keyPrefix = 'sk-';
     const keyBody = '1234567890abcdef1234567890abcdef';
-    const found = findSecrets(keyPrefix + keyBody);
-    expect(found.length).toBe(2);
-    expect(found[0]).toBe('sk-12345…');
+    const raw = keyPrefix + keyBody;
+    const found = findSecrets(raw);
+    expect(found).toContain('openai_key');
+    expect(found.join(' ')).not.toContain(keyBody);
+    expect(found.join(' ')).not.toContain(keyPrefix);
+
+    const detail = validateDocument(`My key is ${raw}.`).find((issue) => issue.code === 'SECRET_DETECTED')?.detail;
+    expect(detail).toBeDefined();
+    expect(detail).not.toContain(keyBody);
+    expect(detail).not.toContain(keyPrefix);
   });
 
-  it('findPii returns abbreviated matches', () => {
-    const found = findPii('user@example.com');
-    expect(found.length).toBe(1);
-    expect(found[0]).toBe('user@example…');
+  it('findPii returns pattern labels without echoing PII', () => {
+    const raw = 'user@example.com';
+    const found = findPii(raw);
+    expect(found).toEqual(['email']);
+    expect(found.join(' ')).not.toContain(raw);
+
+    const detail = validateDocument(`Contact me at ${raw} for details.`).find(
+      (issue) => issue.code === 'PII_DETECTED',
+    )?.detail;
+    expect(detail).toBeDefined();
+    expect(detail).not.toContain(raw);
+    expect(detail).not.toContain('user@');
   });
 
   it('does not flag normal German words as secrets', () => {
@@ -102,11 +139,12 @@ describe('deterministic chunking', () => {
     expect(a).toEqual(b);
   });
 
-  it('produces unique chunk IDs', () => {
-    const text = 'Paragraph one.\n\nParagraph two.\n\nParagraph three.';
+  it('produces unique chunk IDs, including repeated identical paragraphs', () => {
+    const text = 'Paragraph one.\n\nParagraph two.\n\nSame paragraph.\n\nSame paragraph.';
     const chunks = chunkText(text, 'doc-test-abc123');
     const ids = chunks.map((c) => c.id);
     expect(new Set(ids).size).toBe(ids.length);
+    expect(chunks).toHaveLength(4);
   });
 
   it('assigns sequential chunk indices starting at 0', () => {
@@ -175,7 +213,7 @@ describe('governed importer', () => {
     expect(mockSupabase.db.document_chunks).toHaveLength(0);
   });
 
-  it('writes each document through the governed boundary with USER_PRIVATE marking', async () => {
+  it('writes each document through the governed boundary using only real schema columns', async () => {
     const plan = makePlan();
     const result = await importDocumentPlan(plan, 'knowledge_explorer', TEST_USER_ID);
 
@@ -183,33 +221,39 @@ describe('governed importer', () => {
     expect(result.errors).toHaveLength(0);
 
     const docRow = mockSupabase.db.documents[0];
+    expect(docRow.id).toMatch(UUID_PATTERN);
     expect(docRow.title).toBe('sample.txt');
-    expect(docRow.source_status).toBe('USER_PRIVATE');
-    expect(docRow.provenance).toBe('user_imported');
     expect(docRow.user_id).toBe(TEST_USER_ID);
     expect(docRow.portal_type).toBe('knowledge_explorer');
-    expect(docRow.size_bytes).toBe(42);
+    expectOnlyColumns(docRow, DOCUMENT_COLUMNS);
   });
 
-  it('writes each chunk through the governed boundary with USER_PRIVATE marking', async () => {
+  it('writes each chunk through the governed boundary with UUID ids, owner portal and USER_PRIVATE scope', async () => {
     const plan = makePlan();
     await importDocumentPlan(plan, 'knowledge_explorer', TEST_USER_ID);
 
+    const docRow = mockSupabase.db.documents[0];
     const chunkRows = mockSupabase.db.document_chunks;
     expect(chunkRows).toHaveLength(2);
 
     for (const row of chunkRows) {
-      expect(row.source_status).toBe('USER_PRIVATE');
-      expect(row.provenance).toBe('user_imported');
+      expect(row.id).toMatch(UUID_PATTERN);
+      expect(row.document_id).toBe(docRow.id);
       expect(row.user_id).toBe(TEST_USER_ID);
       expect(row.portal_type).toBe('knowledge_explorer');
-      expect(row.chunk_id).toMatch(/^chunk-/);
+      expect(row.curriculum_scope).toBe('USER_PRIVATE');
+      expect(row.metadata.sourceStatus).toBe('USER_PRIVATE');
+      expect(row.metadata.provenance).toBe('user_imported');
+      // These fields are stamped by the real storeChunks ingestion path, so
+      // their presence proves the importer did not write a private schema.
+      expect(row.metadata.source).toBe('knowledge_explorer');
+      expect(row.vector_namespace).toBe('portal:knowledge_explorer');
       expect(typeof row.content).toBe('string');
-      expect(typeof row.chunk_index).toBe('number');
+      expectOnlyColumns(row, CHUNK_COLUMNS);
     }
 
-    expect(chunkRows[0].chunk_index).toBe(0);
-    expect(chunkRows[1].chunk_index).toBe(1);
+    expect(chunkRows[0].metadata.chunkIndex).toBe(0);
+    expect(chunkRows[1].metadata.chunkIndex).toBe(1);
   });
 
   it('uses matchFields for idempotent upsert on documents', async () => {
@@ -223,15 +267,26 @@ describe('governed importer', () => {
     expect(mockSupabase.db.document_chunks).toHaveLength(2);
   });
 
-  it('fails closed when a governed write fails', async () => {
-    mockSupabase.failNext('documents', 'upsert', 'row-level security policy violation', '42501');
+  it('fails closed when a document or chunk governed write fails', async () => {
     const plan = makePlan();
 
+    mockSupabase.failNext('documents', 'upsert', 'row-level security policy violation', '42501');
     await expect(importDocumentPlan(plan, 'knowledge_explorer', TEST_USER_ID)).rejects.toThrow(
       /GOVERNANCE ERROR/,
     );
-    // No partial data should remain because the document write failed
+    // No partial data should remain because the document write failed.
     expect(mockSupabase.db.documents).toHaveLength(0);
+
+    mockSupabase.reset();
+    mockSupabase.failNext('document_chunks', 'upsert', 'row-level security policy violation', '42501');
+    mockSupabase.failNext('document_chunks', 'upsert', 'row-level security policy violation', '42501');
+    await expect(importDocumentPlan(plan, 'knowledge_explorer', TEST_USER_ID)).rejects.toThrow(
+      /GOVERNANCE ERROR/,
+    );
+    // storeChunks records the chunk failure instead of silently dropping it;
+    // the importer turns that into an explicit rejection. The parent document
+    // row may exist, but no chunk was silently accepted.
+    expect(mockSupabase.db.document_chunks).toHaveLength(0);
   });
 
   it('works across all three portal types', async () => {

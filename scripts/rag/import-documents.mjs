@@ -27,18 +27,18 @@ const MAX_CHUNK_CHARS = 1200;
 const CHUNK_OVERLAP_CHARS = 100;
 
 const SECRET_PATTERNS = [
-  /sk-[A-Za-z0-9]{20,}/g,          // OpenAI-style keys
-  /pk_[A-Za-z0-9]{20,}/g,          // Publishable keys
-  /AKIA[0-9A-Z]{16}/g,             // AWS access keys
-  /ghp_[A-Za-z0-9]{20,}/g,         // GitHub personal tokens
-  /eyJ[A-Za-z0-9_-]+\.eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g, // JWT
-  /[0-9a-f]{32,}/gi,               // raw hex secrets
+  { code: 'openai_key', pattern: /sk-[A-Za-z0-9]{20,}/g },
+  { code: 'publishable_key', pattern: /pk_[A-Za-z0-9]{20,}/g },
+  { code: 'aws_access_key', pattern: /AKIA[0-9A-Z]{16}/g },
+  { code: 'github_token', pattern: /ghp_[A-Za-z0-9]{20,}/g },
+  { code: 'jwt', pattern: /eyJ[A-Za-z0-9_-]+\.eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g },
+  { code: 'raw_hex_secret', pattern: /[0-9a-f]{32,}/gi },
 ];
 
 const PII_PATTERNS = [
-  /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g,   // email
-  /\b\d{3}[-.]\d{3}[-.]\d{4}\b/g,                       // US phone
-  /\b\d{4}[-\s]\d{4}[-\s]\d{4}[-\s]\d{4}\b/g,          // card-like numbers
+  { code: 'email', pattern: /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g },
+  { code: 'phone', pattern: /\b\d{3}[-.]\d{3}[-.]\d{4}\b/g },
+  { code: 'card_like_number', pattern: /\b\d{4}[-\s]\d{4}[-\s]\d{4}[-\s]\d{4}\b/g },
 ];
 
 function slugify(value) {
@@ -61,19 +61,21 @@ function chunkText(text, docId) {
   for (const para of paragraphs) {
     const trimmed = para.trim();
     if (trimmed.length <= MAX_CHUNK_CHARS) {
+      const chunkIndex = index++;
       chunks.push({
-        id: `chunk-${docId}-${sha256(trimmed).slice(0, 12)}`,
+        id: `chunk-${docId}-${sha256(`${chunkIndex}:${trimmed}`).slice(0, 12)}`,
         content: trimmed,
-        index: index++,
+        index: chunkIndex,
       });
     } else {
       let offset = 0;
       while (offset < trimmed.length) {
+        const chunkIndex = index++;
         const piece = trimmed.slice(offset, offset + MAX_CHUNK_CHARS);
         chunks.push({
-          id: `chunk-${docId}-${sha256(piece).slice(0, 12)}`,
+          id: `chunk-${docId}-${sha256(`${chunkIndex}:${piece}`).slice(0, 12)}`,
           content: piece,
-          index: index++,
+          index: chunkIndex,
         });
         offset += MAX_CHUNK_CHARS - CHUNK_OVERLAP_CHARS;
       }
@@ -84,23 +86,19 @@ function chunkText(text, docId) {
 }
 
 function findSecrets(content) {
-  const found = [];
-  for (const pattern of SECRET_PATTERNS) {
-    for (const match of content.matchAll(pattern)) {
-      found.push(match[0].slice(0, 8) + '…');
-    }
+  const found = new Set();
+  for (const { code, pattern } of SECRET_PATTERNS) {
+    if (content.match(pattern)) found.add(code);
   }
-  return found;
+  return [...found];
 }
 
 function findPii(content) {
-  const found = [];
-  for (const pattern of PII_PATTERNS) {
-    for (const match of content.matchAll(pattern)) {
-      found.push(match[0].slice(0, 12) + '…');
-    }
+  const found = new Set();
+  for (const { code, pattern } of PII_PATTERNS) {
+    if (content.match(pattern)) found.add(code);
   }
-  return found;
+  return [...found];
 }
 
 function validateDocument(filePath, content) {
