@@ -8,8 +8,6 @@ export type NormalizedProfile = {
   is_beta_user: boolean;
 };
 
-type RawProfile = Record<string, unknown>;
-
 function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null;
 }
