@@ -1,3 +1,13 @@
+## [Unreleased — dependency security] — 2026-12-01 — cross-spawn production audit fix
+
+Pinned the transitive `cross-spawn` dependency to `7.1.2` through an npm override.
+A newly published advisory (GHSA-ghv9-86vm-4v8m) marks `7.0.0 - 7.0.6` as
+critical for command injection on Windows; the CI production audit gate began
+failing on the existing lockfile. `npm audit --omit=dev --audit-level=critical`
+now reports 0 critical vulnerabilities (9 remaining: 5 high, 4 moderate, with
+no non-breaking fix available for the rest). No product source behaviour
+changed.
+
 ## [Unreleased — Layer A] — 2026-11-30 — staged German content generation
 
 Owner explicitly selected A and authorised sequential work through B, C and D. Added
