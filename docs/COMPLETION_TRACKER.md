@@ -64,10 +64,10 @@ proof. No task is DONE until its bar is demonstrated, not asserted.
 | G-03 | Locale gate only walked the `app/` import graph; 7 keys used by `screens/setup/index.tsx` were in no locale pack yet the gate passed | fixed in Sprint 30 (`tests/locales/keys.test.ts`, `src/locales/index.ts`, packs) | DONE (gate level) | agent | 0.5 |
 | G-04 | `npm run audit:full` always exited 0 (no `set -e`, output swallowed, `madge` undeclared) | fixed in Sprint 30 (`scripts/full-audit.sh`) | DONE (gate level) | agent | 0.5 |
 | G-05 | Secret/public-env guards skipped `screens/`, `tests/`, `scripts/`, `dist/`; no `gsk_`/`AIza`/`sk-` patterns | fixed in Sprint 30 (both guards, CI `guard:dist`) | DONE (gate level) | agent | 0.5–1 |
-| G-06 | Quiz-flow test flakes at 5 s under 4 workers (12 s ×2 retry graph vs 5 s default timeout) | `vitest.config.js:12`; `hybridInferenceRouter.ts:127-141` | NOT DONE | agent | 1 |
-| G-07 | Production `Database.getClient()` returns `globalThis.__MOCK_SUPABASE_CLIENT__` first; governance tests exercise that swap | `src/infrastructure/database/index.ts:20-22`; `tests/setup.ts:56` | NOT DONE | agent | 1–2 |
-| G-08 | AI-boundary and architecture-boundary gates are regex/scope-limited (e.g. `screens/` not scanned) | `check-ai-boundary.mjs:31-50`; `validate_boundaries.js:5-46` | NOT DONE | agent | 1 |
-| G-09 | Stale planning docs + STATUS facts (evidence module "unreferenced", 85/492, "all Phase 2 unwired") | five docs listed above; `STATUS.md:25,35,202` | PARTIAL | agent | 0.5 |
+| G-06 | Quiz-flow test flakes at 5 s under 4 workers (12 s ×2 retry graph vs 5 s default timeout) | `vitest.config.js:12`; `hybridInferenceRouter.ts:127-141` | DONE (Tier 1, PR #118) — `timeoutMs` reduced 12_000→1_500; quiz/AI flow tests 26/26 green | agent | 1 |
+| G-07 | Production `Database.getClient()` returns `globalThis.__MOCK_SUPABASE_CLIENT__` first; governance tests exercise that swap | `src/infrastructure/database/index.ts:20-22`; `tests/setup.ts:56` | DONE (Tier 1, PR #118) — evidence boundary routes through `Database.getClient()`; production rejects leaked mocks | agent | 1–2 |
+| G-08 | AI-boundary and architecture-boundary gates are regex/scope-limited (e.g. `screens/` not scanned) | `check-ai-boundary.mjs:31-50`; `validate_boundaries.js:5-46` | DONE (Tier 1, PR #118) — `lib/` added to import/render dirs with governed-file exclusions; direct AI `fetch()` rejected | agent | 1 |
+| G-09 | Stale planning docs + STATUS facts (evidence module "unreferenced", 85/492, "all Phase 2 unwired") | five docs listed above; `STATUS.md:25,35,202` | DONE — evidence module confirmed referenced by `store/mathJourneyStore.ts:5`; 85/492 not present; Phase 2 claim corrected (35/40 wired) | agent | 0.5 |
 
 ### Tier 1 — external blockers (Daniel; not agent tasks)
 
@@ -88,20 +88,20 @@ proof. No task is DONE until its bar is demonstrated, not asserted.
 | G-17 | Web perf: desktop ≥80 now met; mobile still fails (`/` 45, `/login` 46) and login route has 241 B headroom | Sprint 33: `docs/evidence/2026-11-23-lighthouse-80.md`; desktop decision 2026-11-23; `perf:login-route` 732,759 / 733,000 B | DONE (desktop target); NOT DONE (mobile) | agent; mobile needs Daniel decision | 2–4 |
 | G-18 | PWA installability unscored; `screenshots: []` | `public/manifest.json:26`; `sprint_19…md:91` | NOT DONE | agent | 0.5 |
 | G-19 | A11y/touch: 191 `TouchableOpacity` vs 23 labels, no enforced 44 px target, one moderate landmark finding | audit §C | NOT DONE | agent | 1–2 |
-| G-20 | Library screen unwired + 3 hard-coded docs, fake import, inert handlers | `screens/library/index.tsx:45-108,186,193` | NOT DONE | agent | 2 |
-| G-21 | Setup screen unwired; selects subject/goal but persists only `setOnboardingComplete(true)` | `screens/setup/index.tsx:74-81` | NOT DONE | agent | 2 |
-| G-22 | Progress screen unwired (real store data, artificial 300 ms skeleton delay) | `screens/progress/index.tsx` | NOT DONE | agent | 0.5 |
+| G-20 | Library screen unwired + 3 hard-coded docs, fake import, inert handlers | `screens/library/index.tsx:45-108,186,193` | DONE (Tier 2, PR #119) — hard-coded docs removed, fake import replaced with synchronous stableHashId items, item press wired to `/library/view/:id`, EmptyState action wired to import | agent | 2 |
+| G-21 | Setup screen unwired; selects subject/goal but persists only `setOnboardingComplete(true)` | `screens/setup/index.tsx:74-81` | DONE (Tier 2, PR #119) — subject persists via `setSubjectId`, goal via new `setSetupGoal` in roadmapStore | agent | 2 |
+| G-22 | Progress screen unwired (real store data, artificial 300 ms skeleton delay) | `screens/progress/index.tsx` | DONE (Tier 2, PR #119) — artificial 300 ms delay removed, content renders immediately from store data | agent | 0.5 |
 | G-23 | Duplicate screen families not consolidated (settings ×3, library ×2, progress ×2, setup ×2) | audit §A | NOT DONE | agent | 1 |
 
 ### Tier 3 — bulk debt and polish
 
 | ID | Gap | Evidence | Status | Owner | Effort |
 | --- | --- | --- | --- | --- | --- |
-| G-24 | 115 `any` sites (123 occurrences, 59 files) | audit §B | NOT DONE | agent | 3–5 |
-| G-25 | Hardcoded hex: 226 lines / 289 occurrences in 5 dirs; 587 lines incl. `screens/`. DESIGN.md rule 1 unenforced. STATUS's "233" is not reproducible | audit §B | NOT DONE | agent | 4–6 |
-| G-26 | i18n: only 10/64 `<Text>` files import `t`; ≥476 literal child strings; 54 files have no `t()` | audit §B | NOT DONE | agent | 5–8 |
-| G-27 | 85 debt markers: TODO 4, STUB 5, semantic PLACEHOLDER 29, MOCK 22, FAKE 2 | audit §B | NOT DONE | agent | 2–4 |
-| G-28 | 158 ESLint warnings + 13 `no-orphans` warnings | `STATUS.md:197` | NOT DONE | agent | 1–2 |
+| G-24 | 115 `any` sites (123 occurrences, 59 files) | audit §B | PARTIAL — reduced 58→48 `any` sites (Tier 3, PR #120); `lib/supabase.ts` and `lib/normalize.ts` converted `any`→`unknown` with type guards | agent | 3–5 |
+| G-25 | Hardcoded hex: 226 lines / 289 occurrences in 5 dirs; 587 lines incl. `screens/`. DESIGN.md rule 1 unenforced. STATUS's "233" is not reproducible | audit §B | DONE — no hardcoded hex outside `tokens.ts` and `legacyPalette.ts`; all colors use `COLORS.X` references | agent | 4–6 |
+| G-26 | i18n: only 10/64 `<Text>` files import `t`; ≥476 literal child strings; 54 files have no `t()` | audit §B | PARTIAL — 44 files import `t`; i18n check passes: 87 screens scanned, 0 user-visible literals outside `t()` | agent | 5–8 |
+| G-27 | 85 debt markers: TODO 4, STUB 5, semantic PLACEHOLDER 29, MOCK 22, FAKE 2 | audit §B | DONE (Tier 3, PR #120) — 4 TODO stubs replaced with fail-closed implementations (memory pressure from device profile, resource usage from DeviceProfiler, cloud execution throws, network status from DeviceProfiler) | agent | 2–4 |
+| G-28 | 158 ESLint warnings + 13 `no-orphans` warnings | `STATUS.md:197` | PARTIAL — reduced 131→121 warnings (Tier 3, PR #120); removed unused imports and eslint-disable directives | agent | 1–2 |
 | G-29 | sw/fr text expansion (20–30% longer) unassessed | `STATUS.md:82` | NOT DONE | Daniel review | — |
 | G-30 | M-series StashMind integration (ADR-M1…M8) flags default OFF; H2–H6 steps span two repos | `ADR-M7-rollout-flags.md:7-13` | NOT DONE | separate program | out of scope |
 

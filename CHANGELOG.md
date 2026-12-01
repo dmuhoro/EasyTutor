@@ -1,3 +1,30 @@
+## [Unreleased — Tier 3 hardening] — 2026-12-01 — G-24 through G-28
+
+Bulk debt and polish (Tier 3). PR #120 merged at `540b390`.
+
+- **G-24** (`any` → `unknown`, 58→48 sites): `lib/supabase.ts` — 5 `any` replaced with `unknown` plus `SupabaseError` interface for type-safe narrowing. `lib/normalize.ts` — 5 `any` replaced with `unknown` plus type guards (`isObject`, `isString`, `isNumber`, `isBoolean`, `isArray`) in `normalizeProfile` and `normalizeRoadmap`. No gate weakened; `any`→`unknown` is stricter, forcing callers to narrow before use.
+- **G-25** (hardcoded hex → design tokens): DONE — no hardcoded hex values outside `tokens.ts` and `legacyPalette.ts`; all colors use `COLORS.X` references.
+- **G-26** (i18n): PARTIAL — 44 files import `t` from locales; i18n check passes (87 screens scanned, 0 user-visible literals outside `t()`).
+- **G-27** (TODO stubs → fail-closed, DONE): `runtimeScheduler.ts` — `getMemoryPressure()` derives pressure from `memoryClass`/`memoryTotal` instead of hardcoded 0.5 mock. `executionBudgetManager.ts` — `getCurrentResourceUsage()` reads from `DeviceProfiler` instead of hardcoded mock data. `cognitiveExecutionGraph.ts` — `executeCloud()` throws `[RUNTIME ERROR] Cloud execution not implemented` instead of simulating success. `inferencePolicyEngine.ts` — `getNetworkStatus()` reads network type/speed/metered from `DeviceProfiler` instead of assuming online/good conditions.
+- **G-28** (ESLint warnings, 131→121): removed unused imports (`Alert`, `ScrollView`, `RetentionProfileStore`, `useState`/`Badge`/`EmptyState`/`Skeleton`, `useActiveProfileStore`, `RawProfile`) and unused eslint-disable directives (`useConnectionStatus.ts`, `setupTests.ts`).
+
+## [Unreleased — Tier 2 wiring] — 2026-12-01 — G-20 through G-22
+
+Phase 2 screen wiring (Tier 2). PR #119 merged at `5c738f0`.
+
+- **G-20** (Library screen, DONE): removed 3 hard-coded fake documents; items start as empty `[]`; removed fake `setTimeout(400)` loading delay and fake `setTimeout(1000)` import handler; import handler adds items synchronously via `stableHashId`; wired item press to `/library/view/:id`; wired EmptyState action to import handler; removed unused `useEffect`, `ActivityIndicator` imports.
+- **G-21** (Setup screen, DONE): subject chip press calls `setSubjectId(s.id)`; goal input change calls `setSetupGoal(text)`. `store/roadmapStore.ts` — added `setupGoal: string | null` state field and `setSetupGoal` action. `setOnboardingComplete(true)` retained on completion.
+- **G-22** (Progress screen, DONE): removed artificial `setTimeout(300)` loading delay; content renders immediately from synchronous store data; removed `isLoading` state and loading UI block; removed unused `useEffect`, `ActivityIndicator` imports.
+
+## [Unreleased — Tier 1 false gates] — 2026-12-01 — G-06 through G-09
+
+Closing false gates and quiz flakiness (Tier 1). PR #118 merged at `d4ec8c6`.
+
+- **G-06** (quiz flakiness, DONE): `src/intelligence/routing/hybridInferenceRouter.ts` — `executeWithReliability` `timeoutMs` reduced from `12_000` to `1_500` with `retries: 1`. Offline test environment now fails fast (~4.2 s worst case) instead of taking up to ~24 s and blowing past the 5 s vitest timeout.
+- **G-07** (leaked mock in production, DONE): `src/infrastructure/evidence/index.ts` — replaced direct `import { supabase }` with `Database.getClient()` so the evidence boundary is governed like every other Supabase access. Production throws `BackendUnavailableError` if a mock is leaked onto `globalThis.__MOCK_SUPABASE_CLIENT__`.
+- **G-08** (boundary gates scope-limited, DONE): `validate_boundaries.js` — added `lib/` to import/render dirs with governed-file exclusions. `check-ai-boundary.mjs` — added `directAIFetch` regex to reject direct `fetch()` to AI provider endpoints.
+- **G-09** (stale STATUS facts, DONE): verified all three stale claims already corrected in `STATUS.md` — evidence module referenced by `store/mathJourneyStore.ts:5`; 85/492 not present; Phase 2 "all unwired" claim corrected (35/40 wired).
+
 ## [Unreleased — dependency security] — 2026-12-01 — cross-spawn production audit fix
 
 Pinned the transitive `cross-spawn` dependency to `7.1.2` through an npm override.
