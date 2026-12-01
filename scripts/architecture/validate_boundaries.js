@@ -1,11 +1,16 @@
 const fs = require('fs');
+const path = require('path');
 const { ROOT, assertClassified, walkScanned } = require('./sourceRoots');
 
 // Rule applicability is explicit. Every source root is classified by
 // sourceRoots.js; a new top-level root fails closed before these rules run.
 const RENDER_DIRS = ['app', 'components', 'screens'];
-const IMPORT_DIRS = ['app', 'components', 'screens', 'hooks'];
+const IMPORT_DIRS = ['app', 'components', 'screens', 'hooks', 'lib'];
 const STORE_DIRS = ['store'];
+
+// Files that are the governed Supabase layer itself; allowed to import
+// @supabase/supabase-js directly.
+const GOVERNED_SUPPABASE_FILES = new Set(['lib/supabase.ts', 'lib/supabaseOps.ts']);
 
 const FORBIDDEN_IMPORTS = [
   {
@@ -47,6 +52,8 @@ let violations = 0;
 
 FORBIDDEN_IMPORTS.forEach((rule) => {
   walkScanned((filePath) => {
+    const rel = path.relative(ROOT, filePath).replace(/\\/g, '/');
+    if (GOVERNED_SUPPABASE_FILES.has(rel)) return;
     const content = fs.readFileSync(filePath, 'utf8');
     if (rule.pattern.test(content)) {
       console.error(`[VIOLATION] ${filePath}: ${rule.message}`);
