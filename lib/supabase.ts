@@ -15,10 +15,16 @@ type SupabaseInitStatus = {
 type LoggedRequest = {
   table?: string;
   action: string;
-  payload?: any;
+  payload?: unknown;
   url: string;
   method: string;
 };
+
+interface SupabaseError extends Error {
+  hint?: string;
+  details?: string;
+  code?: string;
+}
 
 const url = process.env.EXPO_PUBLIC_SUPABASE_URL?.trim() ?? '';
 const key = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY?.trim() ?? '';
@@ -66,7 +72,7 @@ function getTable(requestUrl: string): string | undefined {
   }
 }
 
-function parsePayload(body?: BodyInit | null): any {
+function parsePayload(body?: BodyInit | null): unknown {
   if (!body || typeof body !== 'string') return undefined;
   try {
     return redactPayload(JSON.parse(body));
@@ -75,7 +81,7 @@ function parsePayload(body?: BodyInit | null): any {
   }
 }
 
-function redactPayload(value: any): any {
+function redactPayload(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(redactPayload);
   if (!value || typeof value !== 'object') return value;
 
@@ -96,14 +102,15 @@ function redactPayload(value: any): any {
   );
 }
 
-function normalizeError(error: any, status?: number): Record<string, any> {
+function normalizeError(error: unknown, status?: number): Record<string, unknown> {
   if (error && typeof error === 'object') {
+    const supabaseError = error as SupabaseError;
     return {
       status,
-      message: error.message,
-      hint: error.hint,
-      details: error.details,
-      code: error.code,
+      message: supabaseError.message,
+      hint: supabaseError.hint,
+      details: supabaseError.details,
+      code: supabaseError.code,
       raw: error,
     };
   }
@@ -140,7 +147,7 @@ function createLoggedFetch() {
 
       if (!response.ok) {
         const responseText = await response.clone().text();
-        let parsedError: any = responseText;
+        let parsedError: unknown = responseText;
 
         try {
           parsedError = JSON.parse(responseText);
