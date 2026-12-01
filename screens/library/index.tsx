@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import {
   View, Text, TouchableOpacity, ScrollView, SafeAreaView,
-  ActivityIndicator, type StyleProp, type ViewStyle,
+  type StyleProp, type ViewStyle,
 } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
@@ -14,6 +14,7 @@ import { Input } from '../../components/ui/Input';
 import { t } from '../../src/locales';
 import { COLORS } from '../../src/design/tokens';
 import { cn } from '../../lib/utils';
+import { stableHashId } from '../../lib/stableId';
 
 export interface LibraryScreenProps {
   className?: StyleProp<ViewStyle>;
@@ -39,64 +40,18 @@ export function LibraryScreen({ className }: LibraryScreenProps) {
   const router = useRouter();
   const { user } = useAuthStore();
 
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
   const [importing, setImporting] = useState(false);
   const [newFileName, setNewFileName] = useState('');
-  const [items, setItems] = useState<ImportedItem[]>([
-    {
-      id: '1',
-      title: t('kcseMathNotes'),
-      type: 'notes',
-      size: '2.4 MB',
-      date: '2 hours ago',
-      pages: 45,
-      chunks: 120,
-      private: true,
-    },
-    {
-      id: '2',
-      title: t('physicsForm3'),
-      type: 'book',
-      size: '5.1 MB',
-      date: '1 day ago',
-      pages: 120,
-      chunks: 340,
-      private: true,
-    },
-    {
-      id: '3',
-      title: t('biologyRevisionGuide'),
-      type: 'pdf',
-      size: '1.8 MB',
-      date: '3 days ago',
-      pages: 30,
-      chunks: 85,
-      private: true,
-    },
-  ]);
-
-  useEffect(() => {
-    let cancelled = false;
-    const init = async () => {
-      try {
-        await new Promise((resolve) => setTimeout(resolve, 400));
-        if (!cancelled) setIsLoading(false);
-      } catch {
-        if (!cancelled) setIsLoading(false);
-      }
-    };
-    init();
-    return () => { cancelled = true; };
-  }, []);
+  const [items, setItems] = useState<ImportedItem[]>([]);
 
   const handleImport = async () => {
     if (!newFileName.trim()) return;
     setImporting(true);
     try {
-      await new Promise((resolve) => setTimeout(resolve, 1000));
       setItems(prev => [
         {
-          id: String(Date.now()),
+          id: stableHashId(newFileName),
           title: newFileName,
           type: 'notes',
           size: '0.5 MB',
@@ -115,17 +70,6 @@ export function LibraryScreen({ className }: LibraryScreenProps) {
   };
 
   const privateCount = items.filter(i => i.private).length;
-
-  if (isLoading) {
-    return (
-      <SafeAreaView className="flex-1 bg-surface-bg">
-        <View className="flex-1 items-center justify-center px-6">
-          <ActivityIndicator color={COLORS.brand[400]} size="large" />
-          <Text className="text-text-secondary mt-4 font-dmsans text-base">{t('loadingLibrary')}</Text>
-        </View>
-      </SafeAreaView>
-    );
-  }
 
   return (
     <SafeAreaView className="flex-1 bg-surface-bg">
@@ -177,20 +121,20 @@ export function LibraryScreen({ className }: LibraryScreenProps) {
             <CardTitle>{t('yourMaterials')}</CardTitle>
             <Badge variant="neutral" size="sm">{items.length} {t('items')}</Badge>
           </View>
-          {items.length === 0 ? (
-            <EmptyState
-              icon="book"
-              title={t('noMaterialsYet')}
-              message={t('importFirstNotes')}
-              actionLabel={t('importFile')}
-              onAction={() => {}}
-            />
-          ) : (
+              {items.length === 0 ? (
+    <EmptyState
+      icon="book"
+      title={t('noMaterialsYet')}
+      message={t('importFirstNotes')}
+      actionLabel={t('importFile')}
+      onAction={handleImport}
+    />
+  ) : (
             <View className="space-y-3">
               {items.map((item) => (
                 <TouchableOpacity
                   key={item.id}
-                  onPress={() => {}}
+                  onPress={() => router.push(`/library/view/${item.id}`)}
                   className="bg-surface-card p-4 rounded-xl border border-surface-border flex-row items-center justify-between"
                   activeOpacity={0.8}
                 >
