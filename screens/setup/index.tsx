@@ -42,7 +42,7 @@ const SUBJECTS = [
  */
 export function SetupWizard({ className }: SetupWizardProps) {
   const router = useRouter();
-  const { setOnboardingComplete } = useRoadmapStore();
+  const { setOnboardingComplete, setSubjectId, setSetupGoal } = useRoadmapStore();
 
   const [step, setStep] = useState(0);
   const [selectedSubject, setSelectedSubject] = useState<string | null>(null);
@@ -55,7 +55,7 @@ export function SetupWizard({ className }: SetupWizardProps) {
     return (
       <TouchableOpacity
         key={s.id}
-        onPress={() => setSelectedSubject(s.id)}
+        onPress={() => { setSubjectId(s.id); setSelectedSubject(s.id); }}
         activeOpacity={0.8}
         className={`w-[44%] h-20 rounded-xl border flex-row items-center justify-center gap-2 ${
           isSelected
@@ -148,7 +148,7 @@ export function SetupWizard({ className }: SetupWizardProps) {
               label={t('goal')}
               placeholder={t('goalPlaceholder')}
               value={goal}
-              onChangeText={setGoal}
+              onChangeText={(text) => { setGoal(text); setSetupGoal(text); }}
               containerClassName="mb-4"
             />
             <Text className="text-text-muted font-dmsans text-sm">

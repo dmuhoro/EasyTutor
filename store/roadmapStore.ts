@@ -45,6 +45,7 @@ interface RoadmapState {
   onboardingComplete: boolean;
   subjectId: string | null;
   topicId: string | null;
+  setupGoal: string | null;
    
   setUserId: (id: string | null) => void;
   setProfileId: (id: string | null) => void;
@@ -58,6 +59,7 @@ interface RoadmapState {
   setOnboardingComplete: (val: boolean) => void;
   setSubjectId: (id: string | null) => void;
   setTopicId: (id: string | null) => void;
+  setSetupGoal: (goal: string | null) => void;
   markRoadmapOpened: (roadmapId: string) => void;
    
   getRoadmapProgress: (roadmapId: string) => number;
@@ -81,6 +83,7 @@ export const useRoadmapStore = create<RoadmapState>()(
       onboardingComplete: false,
       subjectId: null,
       topicId: null,
+      setupGoal: null,
       pendingTaskSyncs: [],
       
       setUserId: (userId) => {
@@ -117,6 +120,7 @@ export const useRoadmapStore = create<RoadmapState>()(
       setOnboardingComplete: (onboardingComplete) => set({ onboardingComplete }),
       setSubjectId: (subjectId) => set({ subjectId }),
       setTopicId: (topicId) => set({ topicId }),
+      setSetupGoal: (goal: string | null) => set({ setupGoal: goal }),
 
       markRoadmapOpened: (roadmapId) => {
         set((state) => ({
