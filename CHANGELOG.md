@@ -28,6 +28,47 @@ instruction remain owner gates. B, C and D were not started as code: no licence-
 documents, no attached device and no authenticated live rail credential were observed.
 Evidence: `docs/evidence/S101-A-language-content-staging.md`.
 
+## [Unreleased — Layer B replacement] — 2026-12-01 — changed-content replacement semantics for private RAG imports
+
+Spec first: `docs/adr/ADR-013-document-replacement-semantics.md` (**Proposed**).
+Adds an explicit, opt-in replacement path without changing the shipped
+`storeChunks` / `importDocumentPlan` upsert behaviour that paste and library
+callers rely on.
+
+- `scripts/rag/governedImporter.ts` — `replaceDocumentPlan` writes every new
+  chunk through `storeChunks` first; only if every write succeeds does it read
+  the document's existing chunk ids and delete the stale ones. A new-write
+  failure aborts before any delete and preserves the old chunks; a stale-delete
+  failure keeps the new and undeleted stale chunks and throws. Empty replacement
+  is rejected before any write. Replaying a plan deletes nothing.
+- `src/infrastructure/database/index.ts` — `Database.governedDeleteDocumentChunks`
+  requires an owner, a portal and a document id; refuses an unscoped call and a
+  supplied owner that is not the authenticated user; de-duplicates ids and sends
+  at most 100 per request. RLS `et_owner_delete` remains the backstop. No
+  migration was needed and no hosted write was made.
+- `tests/rag/documentReplacement.test.ts` — 16 tests covering default-path
+  preservation, same-plan replay, shrink, same-length change, new-write failure
+  with preserved old chunks and retry convergence, stale-delete failure, partial
+  batch failure and retry, `[100, 20]` batching, empty replacement, unlicensed
+  or non-private refusal, all three portals, repeated-paragraph unique ids,
+  two-user/two-document isolation, unscoped refusal, absent-id no-op and error
+  hygiene (no content, secret or PII echoed).
+- Real stack: `supabase db reset --no-seed` exit 0;
+  `bash scripts/security/run_rls_matrix_local.sh` → `rows=251 pass=251 fail=0`,
+  including owner and cross-owner deletes using the exact
+  `user_id` + `portal_type` + `document_id` + `id=in.(…)` filter shape the
+  boundary issues. The unhardened negative control still reproduces the defect
+  (`pass=73 fail=178`).
+- Red control against the current `importDocumentPlan` path: 1 failed, expected
+  1 row but got 4 (3 stale + 1 new). Green: 16/16. Suite ratchet moved by
+  measurement from 131 files / 722 tests to 132 files / 738 tests.
+
+Replacement is deliberately **not atomic** and does not coordinate concurrent
+replacements of the same document; both limits are recorded in ADR-013. No
+document was imported, no `OFFICIAL`/`COMMUNITY` provenance is claimed, and no
+version bump, tag or release was made. The Layer B owner gate (licence-cleared
+documents, written rights basis, named reviewer) remains open.
+
 ## [Unreleased — Layer B] — 2026-12-01 — RAG source import infrastructure corrected to the real schema (staged, not executed)
 
 Owner-authorized sequential layer B after A. Added gate-safe RAG import
@@ -70,8 +111,8 @@ empty; no licence-cleared documents, no licence/rights basis and no named human
 reviewer have been supplied. No document has been imported. No OFFICIAL or
 COMMUNITY claim is made. C and D were not started as code.
 
-Suite ratchet is 131 files / 722 tests in `AGENTS.md`, CI and README. No threshold
-was lowered.
+Suite ratchet after that change was 131 files / 722 tests in `AGENTS.md`, CI and
+README. No threshold was lowered.
 
 ## [1.18.0] — 2026-11-30 — Sprint 101 release close-out
 
