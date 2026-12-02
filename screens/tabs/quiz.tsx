@@ -107,8 +107,8 @@ export default function QuizTab() {
     let target: ReturnType<typeof resolveTargetTopic>;
     try {
       target = resolveTargetTopic();
-    } catch (err: any) {
-      setError(err?.message || 'Failed to prepare the quiz. Please try again.');
+    } catch (err) {
+      setError(err instanceof Error && err.message ? err.message : 'Failed to prepare the quiz. Please try again.');
       setLoading(false);
       return;
     }
@@ -151,8 +151,8 @@ export default function QuizTab() {
       } else {
         setError(t('je'));
       }
-    } catch (err: any) {
-      setError(err.message || 'Failed to generate quiz question. Please check your connection and try again.');
+    } catch (err) {
+      setError(err instanceof Error && err.message ? err.message : 'Failed to generate quiz question. Please check your connection and try again.');
     } finally {
       setLoading(false);
       setCalcVerification(null);

@@ -428,7 +428,7 @@ export default function AILiteracyScreen() {
             </Text>
             <TouchableOpacity
               className="bg-legacy-blue-ribbon py-2.5 rounded-xl items-center"
-              onPress={() => router.push(portalBridge.route as any)}
+              onPress={() => router.push(portalBridge.route)}
             >
               <Text className="text-white font-bold font-syne">{t('kk')} {portalBridge.title}</Text>
             </TouchableOpacity>
@@ -575,7 +575,7 @@ export default function AILiteracyScreen() {
                 {masteryCelebration.showPortalBridge && portalBridge ? (
                   <TouchableOpacity
                     className="bg-legacy-blue-ribbon py-3 rounded-xl items-center mt-4"
-                    onPress={() => router.push(portalBridge.route as any)}
+                    onPress={() => router.push(portalBridge.route)}
                   >
                     <Text className="text-white font-bold font-syne">{portalBridge.message}</Text>
                   </TouchableOpacity>
