@@ -14,6 +14,7 @@ import { SyncIndicator } from "../../../components/SyncIndicator";
 import { logEvent } from "../../../lib/logEvent";
 import { isUuid } from "../../../lib/supabaseOps";
 import { useRoadmapGeneration } from "../../../hooks/useOrchestration";
+import { readRoadmapOutput } from "../../../lib/pipelineOutputs";
 
 export default function HighSchoolRoadmap() {
   const router = useRouter();
@@ -30,7 +31,7 @@ export default function HighSchoolRoadmap() {
   const statusMessages = ["Analyzing your goal...", "Building learning path...", "Structuring roadmap..."];
 
   useEffect(() => {
-    let interval: any;
+    let interval: ReturnType<typeof setInterval> | undefined;
     if (loading || generating) {
       interval = setInterval(() => {
         setStatusIndex((prev) => (prev + 1) % statusMessages.length);
@@ -76,7 +77,7 @@ export default function HighSchoolRoadmap() {
       });
 
       if (result?.pipeline?.output) {
-        const roadmapData = result.pipeline.output as any;
+        const roadmapData = readRoadmapOutput(result.pipeline.output);
         const newRoadmap = {
           id: Date.now().toString(),
           topic: topic,

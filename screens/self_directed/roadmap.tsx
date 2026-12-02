@@ -29,7 +29,7 @@ export default function SelfDirectedRoadmap() {
   const [startTime] = useState(Date.now());
 
   useEffect(() => {
-    let interval: any;
+    let interval: ReturnType<typeof setInterval> | undefined;
     if (loading) {
       interval = setInterval(() => {
         setStatusIndex((prev) => (prev + 1) % statusMessages.length);
@@ -112,7 +112,7 @@ export default function SelfDirectedRoadmap() {
       } else {
         setError(res.error || "Failed to generate roadmap.");
       }
-    } catch (err: any) {
+    } catch (err) {
       console.error('Generation Error:', err);
     } finally {
       setLoading(false);

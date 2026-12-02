@@ -26,7 +26,7 @@ export default function UniversityRoadmap() {
   const [startTime] = useState(Date.now());
 
   useEffect(() => {
-    let interval: any;
+    let interval: ReturnType<typeof setInterval> | undefined;
     if (loading) {
       interval = setInterval(() => {
         setStatusIndex((prev) => (prev + 1) % statusMessages.length);
@@ -89,7 +89,7 @@ export default function UniversityRoadmap() {
       } else {
         setError(res.error || "Failed to generate roadmap.");
       }
-    } catch (err: any) {
+    } catch (err) {
       console.error('Generation Error:', err);
     } finally {
       setLoading(false);

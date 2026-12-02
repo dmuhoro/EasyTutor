@@ -9,6 +9,7 @@ import { useRoadmapStore } from "../../store/roadmapStore";
 import * as Haptics from '../../lib/haptics';
 import { useRoadmapGeneration } from "../../hooks/useOrchestration";
 import { stableHashId } from "../../lib/stableId";
+import { readRoadmapOutput } from "../../lib/pipelineOutputs";
 
 export default function CreateRoadmap() {
   const router = useRouter();
@@ -33,7 +34,7 @@ export default function CreateRoadmap() {
       });
 
       if (result?.pipeline?.output) {
-        const roadmapData = result.pipeline.output as any;
+        const roadmapData = readRoadmapOutput(result.pipeline.output);
         const id = stableHashId(trimmed);
         const newRoadmap = {
           id,
