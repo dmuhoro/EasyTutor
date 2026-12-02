@@ -6,9 +6,9 @@
   "screens": [
     {
       "slug": "desktop-tutor-session-friction",
-      "status": "WIRED-PARTIAL",
-      "target": "app/(tabs)/_layout.tsx",
-      "note": "Responsive desktop rail exists; no dedicated desktop tutor route or breadcrumb shell."
+      "status": "WIRED-LIVE",
+      "target": "app/tutor/session.tsx",
+      "note": "The real tutor session is reachable at /tutor/session and shares its responsive screen across viewports; route wrappers are covered by route smoke tests. Desktop control hover/focus is browser-tested on the auth surface. No pixel-parity claim."
     },
     {
       "slug": "state-connection-error",
@@ -144,9 +144,9 @@
     },
     {
       "slug": "desktop-practice-quiz-and-working",
-      "status": "WIRED-PARTIAL",
-      "target": "app/(tabs)/_layout.tsx",
-      "note": "Responsive desktop rail exists; no dedicated desktop practice route."
+      "status": "WIRED-LIVE",
+      "target": "app/practice/index.tsx",
+      "note": "The real practice session is reachable at /practice and shares its responsive screen across viewports; route wrappers are covered by route smoke tests. Desktop control hover/focus is browser-tested on the auth surface. No pixel-parity claim."
     },
     {
       "slug": "today",

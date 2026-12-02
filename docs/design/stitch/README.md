@@ -120,8 +120,8 @@ One pair fails AA for small text and must not be used that way: `#6e4600` on the
 ## Coverage map (design → product)
 
 The authoritative, machine-readable map is [`coverage.json`](./coverage.json), checked by
-`tests/design/stitchCoverage.test.ts`. It classifies all 35 references as **17
-`WIRED-LIVE`** (a shipped route or real in-screen state) and **18 `WIRED-PARTIAL`**
+`tests/design/stitchCoverage.test.ts`. It classifies all 35 references as **19
+`WIRED-LIVE`** (a shipped route or real in-screen state) and **16 `WIRED-PARTIAL`**
 (a counterpart exists but the reference is not fully realised). No visual or pixel
 parity is claimed: these remain reference assets, not runtime code.
 
@@ -135,9 +135,9 @@ parity is claimed: these remain reference assets, not runtime code.
 | Sign in + check email | `/(auth)/login` → `screens/auth/login.tsx`; `/(auth)/check-email` is wired to successful sign-up |
 | You (profile + settings) | `/you` → `screens/tabs/you.tsx` (settings is a separate deep link) |
 | Offline / connection / tutor-limit states | root layout and tutor route, driven by real connectivity and the server cap |
-| Desktop variants | responsive rail in `app/(tabs)/_layout.tsx`; no dedicated desktop tutor/practice route |
+| Desktop variants | `/practice` and `/tutor/session` use the shipped responsive screens; the tab rail/content cap is in `app/(tabs)/_layout.tsx`; route mapping and the auth surface's desktop hover/focus behavior are tested |
 | Français / Kiswahili variants | locale packs in `src/locales`; no screen-level locale selector yet |
 
 Still not produced: a dedicated sign-up screen, an "Add to weak spots" confirmation
-state, a citation modal, per-screen dark variants, a dedicated desktop tutor/practice
-route, and a study-packs collection. They are recorded as gaps, not claimed as done.
+state, a citation modal, per-screen dark variants, desktop-only visual compositions,
+and a study-packs collection. They are recorded as gaps, not claimed as done.

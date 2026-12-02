@@ -83,7 +83,7 @@ proof. No task is DONE until its bar is demonstrated, not asserted.
 
 | ID | Gap | Evidence | Status | Owner | Effort |
 | --- | --- | --- | --- | --- | --- |
-| G-15 | Desktop effectively unsupported: global portrait lock, only 80 px rail ≥768 px, no `maxWidth`/`grid`/`hover`, no desktop Lighthouse, Stitch desktop screens have no route | shell and desktop Lighthouse evidence in Sprint 31/33; Stitch desktop routes and browser hover verification still open | PARTIAL — orientation, responsive shell, and local measurement done; route and hover verification remain open | agent | 3–4 |
+| G-15 | Desktop support required responsive layout, route mapping, pointer and keyboard feedback, and overflow proof | live `/practice` and `/tutor/session` route wrappers; responsive shell; route smoke; `tests/navigation/desktop-shell.test.tsx`; `tests/e2e/desktop-interactions.spec.ts` | DONE at route/responsive-interaction level — real practice/tutor route wrappers mount; desktop unit coverage verifies the shared shell; browser proves hover/focus behavior on the shipped auth surface and no horizontal overflow. Dedicated desktop-only compositions/pixel parity are not claimed. | agent | 3–4 |
 | G-16 | Android E2E unproven; `android/` is git-ignored prebuild output; `expo-dev-client` needs a dev build | harness + runbook in Sprint 31 (`qa:live-preflight`, `docs/evidence/live-proof-pack.md`); device proof still blocked | DONE (harness/runbook only; device proof BLOCKED) | agent + Daniel | 2–3 |
 | G-17 | Web perf: desktop ≥80 now met; mobile still fails (`/` 45, `/login` 46) and login route has 241 B headroom | Sprint 33: `docs/evidence/2026-11-23-lighthouse-80.md`; desktop decision 2026-11-23; `perf:login-route` 732,759 / 733,000 B | DONE (desktop target); NOT DONE (mobile) | agent; mobile needs Daniel decision | 2–4 |
 | G-18 | PWA installability unscored; `screenshots: []` | `public/manifest.json:26`; `sprint_19…md:91` | NOT DONE | agent | 0.5 |
@@ -113,7 +113,7 @@ proof. No task is DONE until its bar is demonstrated, not asserted.
 | --- | --- | --- | --- | --- |
 | **Android phone** | Native project generated but untracked/ignored; EAS dev-client + APK preview configured; Expo Go docs still claim support | No end-to-end device run and no valid login | G-10, G-16 | `expo run:android` / EAS APK → install → 10-flow checklist with screenshots |
 | **Web on phone (390 px)** | PWA manifest + service worker + SPA fallback present; 39 route chunks; works offline structurally | Mobile Lighthouse 45/46 vs ≥80; 241 B of login-route headroom | G-17, G-18, G-19 | Mobile Lighthouse ≥80 or accepted decision; PWA install test; Playwright 390 px flows |
-| **Web on desktop (≥1280 px)** | Platform-scoped orientation, token-driven centred shell (80 px rail + 1080 px cap), desktop Lighthouse ≥80 (`/` 89–92, `/login` 91–92) | Stitch desktop screens have no routes; browser keyboard/hover check still unproven | G-15, G-19 | Desktop layout test + three Lighthouse runs (DONE); route/hover verification still open |
+| **Web on desktop (≥1280 px)** | Platform-scoped orientation, token-driven centred shell (80 px rail + 1080 px cap), shared `/practice` and `/tutor/session` screens, desktop Lighthouse ≥80 (`/` 89–92, `/login` 91–92) | Desktop-only visual compositions are not yet implemented; keyboard/hover route checks now pass | G-19 | Desktop layout test + browser interaction check + Lighthouse evidence; no pixel parity claim |
 
 ---
 

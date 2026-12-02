@@ -50,3 +50,15 @@ without that proof.
   store; route tests cover setup completion and all canonical owners.
 - Targeted verification: 14 tests across six files passed; typecheck and
   architecture boundary validation passed.
+
+## Layer 2 — G-15 desktop routes and interactions
+
+- Mapped the existing responsive practice and tutor routes in the design
+  coverage ledger and added assertions for both real route wrappers.
+- Added desktop hover and `:focus-visible` states, respecting reduced-motion
+  preferences. Added a desktop-only Playwright check to CI.
+- Verification: route/shell/Stitch tests 15/15; Playwright desktop Chromium
+  1/1 at 1280×800; web export, typecheck, and no-raw-hex scan passed.
+- Scope is precise: shared responsive routes and browser interactions are
+  proven; dedicated desktop-only visual compositions and pixel parity remain
+  outside the G-15 route/hover acceptance and are not claimed.

@@ -10,6 +10,8 @@ describe('canonical Phase 2 screen route owners', () => {
     ['app/(tabs)/library.tsx', "import('../../screens/tabs/library')"],
     ['app/(tabs)/progress.tsx', "import('../../screens/tabs/progress')"],
     ['app/setup-wizard/index.tsx', "import('../../screens/setup-wizard/index')"],
+    ['app/practice/index.tsx', "import('../../screens/practice/index')"],
+    ['app/tutor/session.tsx', "import('../../screens/tutor/session')"],
   ])('%s lazy-loads its canonical screen', (route, importPath) => {
     expect(fs.readFileSync(path.join(root, route), 'utf8')).toContain(importPath);
   });

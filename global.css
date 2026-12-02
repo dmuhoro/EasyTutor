@@ -1,3 +1,21 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:where(a, button, [role='button'], [role='link'], input, textarea, select):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :where(a, button, [role='button']):not([aria-disabled='true']):hover {
+    filter: brightness(1.06);
+    transition: filter 120ms ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(a, button, [role='button']) {
+    transition-duration: 0ms !important;
+  }
+}

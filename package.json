@@ -32,6 +32,7 @@
     "e2e:full": "playwright test -c playwright.demo.config.js",
     "test:e2e:a11y": "playwright test -c playwright.demo.config.js",
     "e2e:smoke": "playwright test -c playwright.config.js tests/e2e/e2e.test.ts --project=mobile-390",
+    "test:e2e:desktop": "playwright test -c playwright.config.js tests/e2e/desktop-interactions.spec.ts --project=desktop-1280",
     "guard:public-env": "node scripts/security/check_public_env_allowlist.mjs",
     "guard:secret-exposure": "node scripts/security/check_secret_exposure.mjs",
     "check:imports": "node scripts/qa/check-declared-imports.mjs",

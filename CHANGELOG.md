@@ -21,6 +21,9 @@ below are historical snapshots, not the current state.
   fields and resource-usage values are still simulated/zero placeholders.
 - Current local evidence: 133 files / 742 tests, typecheck and web export pass;
   lint warnings and all remaining limits are recorded in the evidence report.
+- G-15 desktop proof maps the shared `/practice` and `/tutor/session` routes,
+  adds hover/focus-visible/reduced-motion behavior, and runs a 1280 px Playwright
+  interaction check in CI.
 
 ## [Unreleased — Tier 3 hardening] — 2026-12-01 — G-24 through G-28
 
