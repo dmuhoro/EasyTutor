@@ -23,5 +23,20 @@
       "purpose": "any maskable"
     }
   ],
-  "screenshots": []
+  "screenshots": [
+    {
+      "src": "/screenshots/easytutor-mobile.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "EasyTutor signed-out mobile experience"
+    },
+    {
+      "src": "/screenshots/easytutor-desktop.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "EasyTutor signed-out desktop experience"
+    }
+  ]
 }

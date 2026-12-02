@@ -8,6 +8,7 @@
 import { createServer } from 'node:http';
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { extname, join, normalize, sep } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const ROOT = process.cwd();
 const DIST = join(ROOT, 'dist');
@@ -129,17 +130,19 @@ async function verify(port) {
   return true;
 }
 
-const argv = process.argv.slice(2);
-const serveMode = argv.includes('--serve');
-const port = Number(process.env.PORT || (serveMode ? 4173 : 0));
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const argv = process.argv.slice(2);
+  const serveMode = argv.includes('--serve');
+  const port = Number(process.env.PORT || (serveMode ? 4173 : 0));
 
-const server = createSpaServer();
-server.listen(port, '127.0.0.1', async () => {
-  const actual = server.address().port;
-  if (serveMode) {
-    console.log(`[SPA] serving dist/ with SPA fallback → http://127.0.0.1:${actual}`);
-    return;
-  }
-  const ok = await verify(actual);
-  server.close(() => process.exit(ok ? 0 : 1));
-});
+  const server = createSpaServer();
+  server.listen(port, '127.0.0.1', async () => {
+    const actual = server.address().port;
+    if (serveMode) {
+      console.log(`[SPA] serving dist/ with SPA fallback → http://127.0.0.1:${actual}`);
+      return;
+    }
+    const ok = await verify(actual);
+    server.close(() => process.exit(ok ? 0 : 1));
+  });
+}

@@ -92,6 +92,15 @@ test.describe('EasyTutor End-to-End', () => {
       expect(body.name).toBe('EasyTutor');
       expect(body.start_url).toBe('/');
       expect(body.display).toBe('standalone');
+      expect(body.screenshots).toEqual(expect.arrayContaining([
+        expect.objectContaining({ form_factor: 'narrow', sizes: '390x844' }),
+        expect.objectContaining({ form_factor: 'wide', sizes: '1280x800' }),
+      ]));
+      for (const screenshot of body.screenshots) {
+        const asset = await page.request.get(screenshot.src);
+        expect(asset.status(), `${screenshot.src} should be served`).toBe(200);
+        expect(asset.headers()['content-type']).toContain('image/png');
+      }
     });
 
     test('service-worker.js is served', async ({ page }) => {

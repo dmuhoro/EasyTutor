@@ -54,6 +54,8 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Web export
         run: npm run build
+      - name: PWA installability assets
+        run: npm run pwa:audit
       - name: Secret exposure guard (exported bundle)
         run: npm run guard:dist
       - name: Web entry size budget

@@ -46,6 +46,8 @@
     "test:flows": "vitest run -c vitest.config.js",
     "test:auth-flow": "vitest run -c vitest.integration.config.js tests/integration/authFlow.integration.test.ts",
     "build": "npx expo export --platform web && node scripts/pwa-assets.mjs",
+    "pwa:capture": "node scripts/pwa/capture-install-screenshots.mjs",
+    "pwa:audit": "node scripts/pwa/audit-installability.mjs",
     "verify:spa": "node scripts/serve-dist-spa.mjs",
     "serve:dist": "node scripts/serve-dist-spa.mjs --serve",
     "audit:full": "./scripts/full-audit.sh",
