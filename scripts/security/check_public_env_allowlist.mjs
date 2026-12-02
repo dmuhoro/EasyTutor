@@ -33,7 +33,7 @@ const CLIENT_DIRS = [
   'supabase',
   'public',
 ];
-const EXCLUDE_DIRS = new Set(['node_modules', '.git', 'dist', 'archive', 'coverage', '.expo', '.next']);
+const EXCLUDE_DIRS = new Set(['node_modules', '.git', 'archive', 'coverage', '.expo', '.next']);
 const EXTENSIONS = new Set(['.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs', '.json', '.sql']);
 
 function walk(dir, out) {

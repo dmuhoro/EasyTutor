@@ -25,12 +25,12 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 const ROOT = process.cwd();
-const INCLUDE_DIST = process.argv.includes('--include-dist');
 
 // Everything that can reach a user's device. All rules apply.
 const SHIPPED_DIRS = [
   'app',
   'components',
+  'dist',
   'hooks',
   'lib',
   'screens',
@@ -45,7 +45,6 @@ const SHIPPED_DIRS = [
 ];
 // Tooling, tests and server-only Edge Functions. Value rules apply.
 const REPO_DIRS = ['tests', 'scripts', 'supabase'];
-if (INCLUDE_DIST) SHIPPED_DIRS.push('dist');
 
 const EXCLUDE_DIRS = new Set(['node_modules', '.git', 'archive', 'coverage', '.expo', '.next']);
 const TEXT_EXTENSIONS = new Set([
@@ -144,5 +143,5 @@ if (violations.length) {
   process.exit(1);
 }
 
-const scope = INCLUDE_DIST ? 'shipped source + exported bundle + repo tooling' : 'shipped source + repo tooling';
+const scope = 'shipped source + exported bundle + repo tooling';
 console.log(`Secret exposure guard passed: ${files.length} file(s) scanned in ${scope}.`);
