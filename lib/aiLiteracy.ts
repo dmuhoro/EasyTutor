@@ -82,7 +82,7 @@ export type WeakestSectionResult = {
 export type PortalBridgeRecommendation = {
   mode: 'high_school' | 'university' | 'self_directed';
   title: string;
-  route: string;
+  route: '/university' | '/self-directed' | '/high-school';
   message: string;
 };
 
