@@ -1,5 +1,4 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 
 vi.mock('../lib/analytics', () => ({
   track: vi.fn(),

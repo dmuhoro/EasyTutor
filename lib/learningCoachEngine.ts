@@ -7,7 +7,6 @@ import { getSubjectMastery, MasteryRecord } from './mastery';
 import { getWeaknessPredictionStore, WeaknessPrediction } from './weaknessPredictionEngine';
 import { getLearningTrendOverview, LearningTrendOverview } from './trendEngine';
 import { getAllPerformanceProfiles, PerformanceProfile, FluencyLevel } from './performanceEngine';
-import { getRetentionStore } from './spacedRepetitionEngine';
 
 export interface LearnerStrength {
   topic: string;
@@ -77,7 +76,7 @@ const COACH_ANALYSIS_CACHE = 'learning_coach_analysis_v2';
 const COACH_ANALYSIS_TABLE = 'learning_coach_reports';
 
 /** Analyzes learner confidence levels across performance data */
-function analyzeConfidence(profiles: PerformanceProfile[], masteryData: MasteryRecord[]): { hasConfidenceIssue: boolean; evidence: string[] } {
+function analyzeConfidence(profiles: PerformanceProfile[]): { hasConfidenceIssue: boolean; evidence: string[] } {
   const evidence: string[] = [];
   
   if (profiles.length > 0) {
@@ -196,7 +195,7 @@ async function analyzePrerequisiteGaps(
   const evidence: string[] = [];
 
   // Find topics that learner is attempting but lacks prerequisites
-  for (const [nodeId, node] of nodeMap) {
+  for (const [, node] of nodeMap) {
     // If not mastered, check if it's an "active" or "attempted" node in some context
     // For now, check all nodes where prerequisites are missing
     const missingPrereqs = node.prerequisites.filter(prereqId => !masteredTopics.has(prereqId));
@@ -470,7 +469,7 @@ export async function analyzeAndCoach(userId: string, identity: LearningIdentity
   // Analyze root causes
   const rootCauses: RootCauseAnalysis[] = [];
 
-  const { hasConfidenceIssue, evidence: confidenceEvidence } = analyzeConfidence(performanceProfiles, masteryData);
+  const { hasConfidenceIssue, evidence: confidenceEvidence } = analyzeConfidence(performanceProfiles);
   if (hasConfidenceIssue) {
     rootCauses.push({
       cause_type: 'confidence_issue',

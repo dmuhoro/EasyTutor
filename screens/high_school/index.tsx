@@ -8,8 +8,6 @@ import { SubjectGrid, SubjectData } from "../../components/SubjectGrid";
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRoadmapStore } from "../../store/roadmapStore";
 import { getLocalSubjects, getRecommendedTopic, getWeakTopics } from "../../data/knowledgeStore";
-import { useAuthStore } from "../../store/authStore";
-import { useProgressStore } from "../../store/progressStore";
 import { SyncIndicator } from "../../components/SyncIndicator";
 import { PortalHeader } from "../../components/PortalHeader";
 import { Section } from "@/components/ui/Section";
@@ -19,8 +17,6 @@ import { Text } from "@/components/ui/text";
 export default function HighSchoolSyllabus() {
   const router = useRouter();
   const { setSubjectId, setTopicId, roadmaps, fetchSavedRoadmaps } = useRoadmapStore();
-  const { user } = useAuthStore();
-  const { studyStreak } = useProgressStore();
   
   const [subjects, setSubjects] = useState<SubjectData[]>([]);
   const [recommendation, setRecommendation] = useState<{ subjectId: string; topicId: string; reason: string } | null>(null);

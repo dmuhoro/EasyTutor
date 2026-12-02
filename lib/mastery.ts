@@ -24,7 +24,6 @@ export const getMasteryBand = (mastery: number) => evaluateMasteryBand(mastery);
 
 const CACHE_PREFIX = 'mastery_cache_';
 const WEAK_THRESHOLD = 50; // Below 50% is weak
-const STRONG_THRESHOLD = 80; // 80% and above is strong
 
 export const updateMastery = async (
   userId: string | undefined,

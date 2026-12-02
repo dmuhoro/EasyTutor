@@ -29,7 +29,7 @@ export const AgeGate = ({ onComplete }: { onComplete: (age: number) => void }) =
     try {
       await recordAgeVerification(ageNum);
       onComplete(ageNum);
-    } catch (err) {
+    } catch {
       setError('Failed to save age. Please try again.');
     } finally {
       setSubmitting(false);

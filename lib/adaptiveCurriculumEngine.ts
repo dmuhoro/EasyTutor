@@ -164,12 +164,21 @@ export async function buildAccelerationPath(path: KnowledgeNode[], learnerId: st
 }
 
 export async function estimateTimeToGoal(path: KnowledgeNode[], learnerId: string): Promise<{ days: number; confidence: number }> {
-  const totalMins = path.reduce((sum, node) => sum + (node.estimated_mastery_time_mins || 30), 0);
+  // Ground the estimate in observed mastery instead of a fixed confidence.
+  // `confidence` is the fraction of the path the learner has already mastered;
+  // `days` only counts the remaining nodes.
+  const masteryRecords = await getSubjectMastery(learnerId, '');
+  const masteredTitles = new Set(
+    masteryRecords.filter((record) => record.mastery_percent >= 60).map((record) => record.topic)
+  );
+  const remaining = path.filter((node) => !masteredTitles.has(node.title));
+  const totalMins = remaining.reduce((sum, node) => sum + (node.estimated_mastery_time_mins || 30), 0);
   const days = Math.ceil(totalMins / 60); // Assuming 1 hour of study per day
-  
+  const confidence = path.length === 0 ? 0 : (path.length - remaining.length) / path.length;
+
   return {
     days: days > 0 ? days : 1,
-    confidence: 0.85
+    confidence: Math.round(confidence * 100) / 100,
   };
 }
 

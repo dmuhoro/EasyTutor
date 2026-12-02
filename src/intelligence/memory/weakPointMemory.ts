@@ -1,6 +1,5 @@
-import { MasteryRecord, PortalType } from '../../types/canonical';
+
 import { MasteryMemory } from './masteryMemory';
-import { PortalContextResolver } from '../../infrastructure/contextResolver';
 
 export interface WeakPointEntry {
   node_id: string;

@@ -14,11 +14,10 @@ export default function Onboarding() {
   const router = useRouter();
   const { user } = useAuthStore();
   const { isOffline, syncPendingAuth } = useAuthStore();
-  const { setLearningMode, setOnboardingComplete } = useRoadmapStore();
+  const { setLearningMode } = useRoadmapStore();
 
   const [selectedMode, setSelectedMode] = useState<LearningMode | null>(null);
   const [loading, setLoading] = useState(false);
-  const [showSuccess, setShowSuccess] = useState(false);
 
   const MODES: { id: LearningMode; title: string; subtitle: string; icon: any; color: string }[] = [
     {
@@ -142,20 +141,6 @@ export default function Onboarding() {
         <View className="absolute -top-40 -right-40 w-80 h-80 bg-legacy-blue-ribbon/5 rounded-full blur-[100px]" />
       </SafeAreaView>
 
-      {showSuccess && (
-        <View className="absolute inset-0 bg-legacy-night-canvas items-center justify-center z-50 px-8">
-          <LinearGradient
-             colors={[LEGACY_COLORS.blueRibbon, LEGACY_COLORS.purple500Bright]}
-             className="w-24 h-24 rounded-[32px] items-center justify-center mb-8 shadow-2xl shadow-legacy-blue-ribbon/40"
-          >
-             <Ionicons name="sparkles" size={48} color="white" />
-          </LinearGradient>
-          <Text className="text-white text-4xl font-bold font-syne text-center mb-4">{t('youreAllSet')}</Text>
-          <Text className="text-legacy-night-text-muted text-xl font-dmsans text-center leading-8">
-            {t('jq')}
-          </Text>
-        </View>
-      )}
     </LinearGradient>
   );
 }

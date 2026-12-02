@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import { View, Text, ScrollView, TouchableOpacity, ActivityIndicator, RefreshControl } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
-import { SubjectGrid, SubjectData } from "../../components/SubjectGrid";
+import { SubjectGrid } from "../../components/SubjectGrid";
 import { useRoadmapStore } from "../../store/roadmapStore";
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { CANONICAL_CURRICULUM } from "../../src/knowledge/taxonomies/curriculum";
@@ -12,7 +12,7 @@ import { PortalHeader } from "../../components/PortalHeader";
 
 export default function UniversityFaculties() {
   const router = useRouter();
-  const { setSubjectId, roadmaps, fetchSavedRoadmaps } = useRoadmapStore();
+  const { roadmaps, fetchSavedRoadmaps } = useRoadmapStore();
   const [schools, setSchools] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);

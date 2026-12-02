@@ -37,11 +37,21 @@ Production browser Lighthouse on this host was **below 80** (`/` 65→71, `/logi
 **Sprint 104 local verification (2026-12-02):** G-27's live runtime metrics were
 corrected to report observed connectivity and explicit unknowns for unavailable
 hardware/resource measurements. Local model/cache misses and unsupported offline
-operations fail closed instead of returning synthesized learning content. Full
-gates passed: typecheck, lint (0 errors / 106 warnings), Vitest (137 files / 756
-tests), architecture, QA runner and Expo web export. `lint:cycles` remains at 13
-orphan warnings. See `docs/evidence/sprint104-g27-truthful-runtime.md`. G-27
-remains partial because broader semantic debt-marker cleanup is not yet complete.
+operations fail closed instead of returning synthesized learning content. G-28 then
+removed the 106 `no-unused-vars` lint warnings: 96 were dead bindings/clauses
+(safely removed), and the remainder exposed real defects that were fixed with
+tests — a prerequisite cycle guard, fail-closed ownership/query errors, correct
+`user_id` attribution on delayed event flushes, validated `recordAgeVerification`,
+and quiz difficulty now seeded from stored topic mastery instead of a pinned 50.
+Three callerless `prefetch` no-op stubs were removed rather than left claiming a
+capability they did not provide. Full gates passed: typecheck, lint (**0 errors /
+0 warnings**), Vitest (**138 files / 759 tests**), architecture, QA runner and Expo
+web export. `lint:cycles` is at 0 errors / 6 orphan warnings; the graph was
+strengthened (`tsPreCompilationDeps`) so type-only imports count, and the 6
+remaining orphans are genuine unwired modules documented below. See
+`docs/evidence/sprint104-g27-truthful-runtime.md` and
+`docs/evidence/sprint104-g28-lint-debt.md`. G-27 remains partial because broader
+semantic debt-marker cleanup is not yet complete.
 
 **Sprint 103 progress (2026-12-02):** G-18 now has real narrow/wide screenshots,
 an exported-artifact installability audit, CI and mobile browser asset checks.
@@ -231,7 +241,7 @@ remote. The published tag is not moved. The owner's exact `TAG v1.18.0` instruct
 | Quiz reliability (W1-4/T5) | `npx vitest run -c vitest.config.js tests/flows/quiz.reliability.test.tsx` | ✅ 7/7 — offline short-circuit (orchestrator never called), friendly provider error with bounded retries, 30 s deadline abort for a never-settling promise, cancel + unmount abort with no stale state, real-screen error/Retry UI; all 5 original gaps failed before the fix |
 | Live auth flow (W1-4/T6) | `npm run test:auth-flow` | ✅ 4/4 — sign-up→signed-in, Mailpit confirmation link→`/update-password` with session, password reset→`updateUser`, OAuth return path; injected wrong-route defect rejected 2/4. Pinned to easytutor 54331/54325 (never `supabase status`) |
 | Production web export | `npm run build` | Historical Sprint 23: ✅ exit 0 (1,752 modules, 41 bundles, 37 assets). Current M1: exit 0 — 1,750 modules, 40 JS bundles, 37 assets; `dist/` is git-ignored and the tree stayed clean. |
-| Circular dependencies | `npm run lint:cycles` | ✅ 0 errors / 13 `no-orphans` warnings (324 modules, 1170 dependencies) |
+| Circular dependencies | `npm run lint:cycles` | ✅ 0 errors / 6 `no-orphans` warnings (368 modules, 1,450 dependencies; type-aware graph via `tsPreCompilationDeps`) |
 | Architecture boundaries | `node scripts/architecture/validate_boundaries.js` | Historical Sprint 23: ✅ 0 violations. Current M1: 0 violations. |
 | Local RLS matrix (W1-3) | self-checking `psql -f` harness on throwaway Supabase PG 17 | ✅ 104/104 cases; anon refused on 7/7 user tables, cross-user 0 rows |
 | Two-user RPC privacy (W1-3) | real SQL on both retrieval RPCs | ✅ 9/9 cases; A↔B isolated, claim-less caller 0 rows |
@@ -370,8 +380,10 @@ offline/online without losing data.
 ## Known gaps
 
 - `any`-typed sites remain in `src/`/`lib/` (tracked backlog; no new `any` permitted).
-- 148 ESLint warnings (0 errors) on current `HEAD` (historically 158); 13 dependency-cruiser
-  `no-orphans` warnings (historical).
+- ESLint is at **0 errors / 0 warnings** on current `HEAD` (Sprint 104 G-28 cleared the
+  last 106 `no-unused-vars` warnings). 6 dependency-cruiser `no-orphans` warnings remain;
+  they are genuine unwired modules documented in
+  `docs/evidence/sprint104-g28-lint-debt.md`, not lint noise.
 - Mobile-preset Lighthouse remains NOT MET (`/` 45, `/login` 46). Desktop ≥80 was closed in
   Sprint 33 per the user's 2026-11-23 decision; the mobile preset was not relabelled or
   hidden. `docs/evidence/2026-11-23-lighthouse-80.md`.

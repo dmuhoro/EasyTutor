@@ -76,7 +76,7 @@ export default function SelfDirectedMission() {
           `Stored ${result.stored}/${result.total} chunks. ${result.failed} failed — embedding was unavailable (is Ollama reachable and embedding-capable?).`
         );
       }
-    } catch (err) {
+    } catch {
       Alert.alert(
         t('oa'),
         t('mi')
@@ -195,7 +195,7 @@ export default function SelfDirectedMission() {
         existing: Math.min(existingCount, stored),
       });
       setImportFileName(null);
-    } catch (err) {
+    } catch {
       Alert.alert(t('v'), t('c'));
     } finally {
       setImporting(false);

@@ -51,4 +51,14 @@ describe('prerequisites engine (C19)', () => {
       'functions>calculus',
     ]);
   });
+
+  it('terminates on a cyclic edge set instead of recursing forever', () => {
+    const cyclic: Edge[] = [
+      { from: 'a', to: 'b' },
+      { from: 'b', to: 'a' },
+    ];
+    // No chain reaches a leaf, so the guarded traversal returns no paths.
+    expect(paths('a', cyclic)).toEqual([]);
+    expect(paths('b', cyclic)).toEqual([]);
+  });
 });

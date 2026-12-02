@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { mockSupabase, TEST_USER_ID } from '../utils/mockSupabase';
+import { mockSupabase } from '../utils/mockSupabase';
 import { Database } from '../../src/infrastructure/database';
 
 const USER_A = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';

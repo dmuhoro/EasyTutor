@@ -102,13 +102,8 @@ export class OfflineLessonCache {
     try {
       const keys = await AsyncStorage.getAllKeys();
       return keys.filter(key => key.startsWith(this.CACHE_PREFIX)).length;
-    } catch (error) {
+    } catch {
       return 0;
     }
-  }
-
-  async prefetch(canonicalId: string): Promise<void> {
-    // No-op stub for prefetch compatibility; real implementation would fetch and store
-    return;
   }
 }

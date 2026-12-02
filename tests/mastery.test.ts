@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { updateMastery, getSubjectMastery, getWeakTopics } from '../lib/mastery';
+import { updateMastery, getWeakTopics } from '../lib/mastery';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { track } from '../lib/analytics';
 

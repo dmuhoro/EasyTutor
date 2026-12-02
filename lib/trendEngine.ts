@@ -293,7 +293,6 @@ const summariseGroup = (
   stagnationStreakDays: number,
 ): TrendWindowSummary => {
   const currentAverageResponseTime = average(currentSnapshots.map((snapshot) => snapshot.average_response_time_ms));
-  const previousAverageResponseTime = average(previousSnapshots.map((snapshot) => snapshot.average_response_time_ms));
   const currentConfidence = average(currentSnapshots.map((snapshot) => snapshot.confidence_score));
   const previousConfidence = average(previousSnapshots.map((snapshot) => snapshot.confidence_score));
   const currentAccuracy = average(currentSnapshots.map((snapshot) => snapshot.accuracy_score));

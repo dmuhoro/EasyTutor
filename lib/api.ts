@@ -332,7 +332,7 @@ export async function generateQuizQuestion(
       provider: result.provider,
       selectedProvider: result.selectedProvider,
     };
-  } catch (error: unknown) {
+  } catch {
     try {
       const raw = await AsyncStorage.getItem(cacheKey);
       const cachedArray: QuizQuestion[] = raw ? JSON.parse(raw) : [];

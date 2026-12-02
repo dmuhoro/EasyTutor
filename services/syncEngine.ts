@@ -1,6 +1,6 @@
 import { logEvent } from '../lib/logEvent';
 import { useSyncQueueStore, SyncQueueItem } from '../store/syncQueueStore';
-import { assertRequiredWriteFields, getAuthenticatedUser, getSupabaseClient, isUuid, logSupabaseError } from '../lib/supabaseOps';
+import { assertRequiredWriteFields, getAuthenticatedUser, getSupabaseClient, logSupabaseError } from '../lib/supabaseOps';
 import { resolveTopicIdOrThrow } from '../lib/resolveTopicId';
 
 

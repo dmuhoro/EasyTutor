@@ -2,11 +2,11 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { supabase } from './supabase';
 import { logSupabaseError } from './supabaseOps';
-import { getSubjectMastery, MasteryRecord } from './mastery';
-import { getAllPerformanceProfiles, PerformanceProfile } from './performanceEngine';
-import { getLearningTrendOverview, type LearningTrendSnapshot } from './trendEngine';
-import { getRetentionStore, RetentionProfile } from './spacedRepetitionEngine';
-import { predictWeaknesses, WeaknessPrediction } from './weaknessPredictionEngine';
+import { getSubjectMastery } from './mastery';
+import { getAllPerformanceProfiles } from './performanceEngine';
+import { getLearningTrendOverview } from './trendEngine';
+import { getRetentionStore } from './spacedRepetitionEngine';
+import { predictWeaknesses } from './weaknessPredictionEngine';
 import { generateInterventions, rankNextBestActions } from './interventionEngine';
 import { buildPortalScopedQuery } from '../src/infrastructure/database/governedQueries';
 import { executeGovernedWrite } from '../src/infrastructure/database/governedWrites';
@@ -81,7 +81,7 @@ export async function generateLearningPlan(userId: string): Promise<LearningPlan
   const topInterventions = rankNextBestActions(rawInterventions);
 
   // 2️⃣ Map top interventions to daily tasks
-  const dailyTasks: DailyLearningTask[] = topInterventions.map((i, idx) => ({
+  const dailyTasks: DailyLearningTask[] = topInterventions.map((i) => ({
     topicId: i.topicId,
     subjectId: i.subjectId,
     action: i.type.replace('_', ' '),

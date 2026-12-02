@@ -1,4 +1,4 @@
-import { RetrievalContext, PortalType } from '../../types/canonical';
+import { RetrievalContext } from '../../types/canonical';
 import { LearningHistoryGraph } from '../memory/learningHistoryGraph';
 
 export class PrerequisiteReasoner {

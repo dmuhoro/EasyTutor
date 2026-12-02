@@ -92,6 +92,14 @@ export class RuntimeGovernor {
       // Apply canonical_id filter and limit
       const { data, error } = await (query as any).eq('canonical_id', canonicalId).limit(1);
 
+      if (error) {
+        // Fail closed: a failed ownership query is not evidence of ownership.
+        return {
+          valid: false,
+          reason: `Canonical ownership query failed for ${canonicalId} in portal ${portalType}: ${error.message ?? 'unknown error'}`,
+        };
+      }
+
       const rows = data ?? [];
 
       if (!rows || rows.length === 0) {

@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { getQuizBatch, preloadNextBatch } from '../../lib/quizProvider';
 import * as aiQuiz from '../../lib/aiQuiz';
-import { setCachedQuiz, getCachedQuiz } from '../../lib/quizCache';
+import { setCachedQuiz } from '../../lib/quizCache';
 import { mockSupabase } from '../utils/mockSupabase';
 
 vi.mock('../../lib/supabaseOps', () => ({

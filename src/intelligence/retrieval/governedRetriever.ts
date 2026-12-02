@@ -1,5 +1,4 @@
-import { Database } from '../../infrastructure/database';
-import { RetrievalContext, CanonicalContentNode, PortalType } from '../../types/canonical';
+import { RetrievalContext, CanonicalContentNode } from '../../types/canonical';
 import { assertRetrievalContext, buildRetrievalPolicy } from '../../infrastructure/database/retrievalPolicies';
 import { SemanticSearchEngine } from './semanticSearchEngine';
 import { RetrievalTelemetry } from './retrievalTelemetry';

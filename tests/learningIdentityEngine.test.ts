@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { createIdentity, updateIdentity, getIdentity } from '../lib/learningIdentityEngine';
+import { createIdentity, updateIdentity } from '../lib/learningIdentityEngine';
 
 vi.mock('@react-native-async-storage/async-storage', () => ({
   default: {

@@ -2,7 +2,7 @@ import { LEGACY_COLORS } from '../../src/design/legacyPalette';
 import React, { useState, useEffect } from 'react';
 import {
   View, Text, TextInput, TouchableOpacity, SafeAreaView, ScrollView,
-  Switch, type StyleProp, type ViewStyle,
+  Switch,
 } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
@@ -10,8 +10,6 @@ import { useAuthStore } from '../../store/authStore';
 import { useProgressStore } from '../../store/progressStore';
 import { useSettingsStore } from '../../store/settingsStore';
 import { Badge } from '../../components/ui/Badge';
-import { Button } from '../../components/ui/Button';
-import { Input } from '../../components/ui/Input';
 import { PortalSwitcher } from '../../components/ui/PortalSwitcher';
 import { PrivacySection } from '../../components/privacy/PrivacySection';
 import {
@@ -38,10 +36,6 @@ const ALL_UNKNOWN: Record<OllamaModelRole, OllamaModelStatus> = {
   embedding: 'unknown',
 };
 
-export interface ProfileScreenProps {
-  className?: StyleProp<ViewStyle>;
-}
-
 type IconName = React.ComponentProps<typeof Ionicons>['name'];
 
 /**
@@ -49,7 +43,7 @@ type IconName = React.ComponentProps<typeof Ionicons>['name'];
  * Token-driven colours, honest states, no dark patterns.
  * All user-facing strings via t() locale lookups.
  */
-export function ProfileScreen({ className }: ProfileScreenProps) {
+export function ProfileScreen() {
   const router = useRouter();
   const { user, signOut } = useAuthStore();
   const { studyStreak, xpTotal, getLevel } = useProgressStore();

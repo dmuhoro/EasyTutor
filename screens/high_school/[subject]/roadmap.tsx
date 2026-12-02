@@ -1,7 +1,7 @@
 import { t } from '../../../src/locales';
 import { LEGACY_COLORS } from '../../../src/design/legacyPalette';
 import React, { useEffect, useState } from "react";
-import { View, Text, TouchableOpacity, ActivityIndicator, Alert } from "react-native";
+import { View, Text, TouchableOpacity, ActivityIndicator } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { RoadmapView } from "../../../components/RoadmapView";
@@ -12,7 +12,6 @@ import { trackEvent } from "../../../lib/analytics";
 import * as Haptics from '../../../lib/haptics';
 import { SyncIndicator } from "../../../components/SyncIndicator";
 import { logEvent } from "../../../lib/logEvent";
-import { getAllProgress, getWeakTopics } from "../../../data/knowledgeStore";
 import { isUuid } from "../../../lib/supabaseOps";
 import { useRoadmapGeneration } from "../../../hooks/useOrchestration";
 
@@ -24,7 +23,6 @@ export default function HighSchoolRoadmap() {
   const { generateRoadmap, loading: generating } = useRoadmapGeneration();
   const activeTopicId = typeof routeTopicId === 'string' ? routeTopicId : topicId;
   
-  const [saving, setSaving] = useState(false);
   
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -117,20 +115,6 @@ export default function HighSchoolRoadmap() {
       performGeneration();
     }
   }, [topic]);
-
-  const handleSave = async () => {
-    if (!existingRoadmap) return;
-    setSaving(true);
-    try {
-      await saveRoadmap(existingRoadmap, 'high_school');
-      Haptics.notificationAsync('success');
-      Alert.alert(t('mv'), t('mz'));
-    } catch (err) {
-      Alert.alert(t('ep'), t('de'));
-    } finally {
-      setSaving(false);
-    }
-  };
 
   const handleToggle = (day: number, task: string) => {
     if (!existingRoadmap) return;

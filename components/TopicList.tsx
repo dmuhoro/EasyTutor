@@ -37,7 +37,7 @@ export const TopicList: React.FC<TopicListProps> = ({ topics, onPress, container
 
   return (
     <View style={containerStyle}>
-      {safeTopics.map((topic, index) => {
+      {safeTopics.map((topic) => {
         const isMastered = (topic.mastery || 0) >= 80;
         const hasStarted = (topic.mastery || 0) > 0;
 

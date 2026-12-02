@@ -1,4 +1,3 @@
-import { MasteryRecord } from '../../types/canonical';
 import { MasteryMemory } from './masteryMemory';
 
 export interface RecommendationMemoryEntry {

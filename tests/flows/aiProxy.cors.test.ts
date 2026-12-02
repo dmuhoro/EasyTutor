@@ -24,7 +24,7 @@ function env(overrides: Partial<ProxyEnv> = {}): ProxyEnv {
 
 function stubFetch(opts: { callCount?: number; upstreamStatus?: number } = {}) {
   const urls: string[] = [];
-  const impl = async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
+  const impl = async (input: RequestInfo | URL, _init?: RequestInit): Promise<Response> => {
     const url = String(input);
     urls.push(url);
     if (url.endsWith('/auth/v1/user')) {

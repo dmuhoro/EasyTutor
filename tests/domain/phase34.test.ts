@@ -7,7 +7,7 @@ describe('phase3 diagnostic', () => {
   it('identifies gaps and prereqs', () => {
     const items=[{id:'q1',skillId:'alg',difficulty:1},{id:'q2',skillId:'frac',difficulty:1}];
     const res=[{itemId:'q1',correct:false,confidence:0.2,hints:2,independent:false},{itemId:'q2',correct:true,confidence:0.8,hints:0,independent:true}];
-    const r=evaluateDiagnostic(items,res,s=>['arith']);
+    const r=evaluateDiagnostic(items,res,()=>['arith']);
     expect(r.gaps).toContain('alg');
     expect(r.strengths).toContain('frac');
     expect(r.missingPrereqs).toContain('arith');

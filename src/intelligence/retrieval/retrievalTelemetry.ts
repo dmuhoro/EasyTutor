@@ -1,4 +1,4 @@
-import { RetrievalContext, TelemetryEventType } from '../../types/canonical';
+import { RetrievalContext } from '../../types/canonical';
 import { Telemetry } from '../../observability/telemetry';
 import { RetrievalPolicy } from '../../infrastructure/database/retrievalPolicies';
 

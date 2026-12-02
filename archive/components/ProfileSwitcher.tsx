@@ -12,7 +12,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useAuthStore } from '../store/authStore';
 import { useActiveProfileStore } from '../store/activeProfileStore';
-import { getActiveProfile, loadProfiles, switchProfile, createProfile, profileHasPin, verifyPin, deleteProfile } from '../lib/auth/localProfiles';
+import { loadProfiles, createProfile, profileHasPin, verifyPin, deleteProfile } from '../lib/auth/localProfiles';
 
 export const ProfileSwitcher = () => {
   const { activeProfileId, setActiveProfileId, switchToProfile, isLoading } = useActiveProfileStore();

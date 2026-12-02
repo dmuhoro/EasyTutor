@@ -1,4 +1,3 @@
-import { PortalType } from '../../types/canonical';
 import { PortalContextResolver } from '../../infrastructure/contextResolver';
 
 export interface DependencyEdge {

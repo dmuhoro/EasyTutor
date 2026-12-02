@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { MasteryRecord, PortalType } from '../../types/canonical';
+import { MasteryRecord } from '../../types/canonical';
 import { PortalContextResolver } from '../../infrastructure/contextResolver';
 
 export class MasteryMemory {

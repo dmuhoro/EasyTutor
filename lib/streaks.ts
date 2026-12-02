@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { track } from './analytics';
-import { getSubjectMastery, MasteryRecord } from './mastery';
+import { getSubjectMastery } from './mastery';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Types

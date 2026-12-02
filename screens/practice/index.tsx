@@ -2,23 +2,17 @@ import { LEGACY_COLORS } from '../../src/design/legacyPalette';
 import React, { useState, useEffect, useRef } from 'react';
 import {
   View, Text, TouchableOpacity, ScrollView, SafeAreaView,
-  type StyleProp, type ViewStyle,
 } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { useProgressStore, type WrongAnswerRecord } from '../../store/progressStore';
 import { useQuizQuestionGeneration } from '../../hooks/useOrchestration';
-import { Timer } from '../../components/ui/Timer';
 import { QuizOption } from '../../components/ui/QuizOption';
 import { Badge } from '../../components/ui/Badge';
 import { EmptyState } from '../../components/ui/EmptyState';
 import { Skeleton } from '../../components/ui/Skeleton';
 import { COLORS } from '../../src/design/tokens';
 import { t } from '../../src/locales';
-
-export interface PracticeScreenProps {
-  className?: StyleProp<ViewStyle>;
-}
 
 interface QuizQuestion {
   question: string;
@@ -44,7 +38,7 @@ interface GovernedQuestionOutput {
  * timed mode, honest states. Token-driven colours, 44px+ touch targets.
  * All user-facing strings via t() locale lookups.
  */
-export function PracticeScreen({ className }: PracticeScreenProps) {
+export function PracticeScreen() {
   const router = useRouter();
   const params = useLocalSearchParams<{
     topic?: string;

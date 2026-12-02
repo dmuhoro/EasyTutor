@@ -107,6 +107,11 @@ export const isConsented = async (): Promise<boolean> => {
  * Record age verification.
  */
 export const recordAgeVerification = async (age: number): Promise<void> => {
+  // Validate the supplied age, but do not persist it: only the verification
+  // flag is stored (data minimisation). Invalid input fails closed.
+  if (!Number.isInteger(age) || age < 0 || age > 120) {
+    throw new Error('Invalid age supplied for verification');
+  }
   const current = await getConsent();
   await saveConsent({
     ...current,

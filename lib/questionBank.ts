@@ -45,7 +45,7 @@ export const getQuestionsBySubject = async (subject: string): Promise<QuestionBa
       track('question_bank_completed', { scope: 'subject', subject, count: data.length });
       return data as unknown as QuestionBankItem[];
     }
-  } catch (err) {
+  } catch {
     // log error via analytics (already captured in supabase client)
   }
 
@@ -72,7 +72,7 @@ export const getQuestionsByTopic = async (subject: string, topic: string): Promi
       track('question_bank_completed', { scope: 'topic', subject, topic, count: data.length });
       return data as unknown as QuestionBankItem[];
     }
-  } catch (err) {
+  } catch {
     // handled by supabase logging
   }
 

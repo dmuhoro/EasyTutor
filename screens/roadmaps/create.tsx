@@ -55,7 +55,7 @@ export default function CreateRoadmap() {
       } else {
         Alert.alert(t('ep'), t('ps'));
       }
-    } catch (err) {
+    } catch {
       Alert.alert(t('ep'), t('dc'));
     } finally {
       setLoading(false);

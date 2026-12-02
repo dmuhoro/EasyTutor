@@ -174,7 +174,7 @@ const sendEventToSupabase = async (entry: QueuedEvent): Promise<void> => {
   const user = await getAuthenticatedUser();
     
     const { error } = await client.from('user_events').insert({
-      user_id: user.id,
+      user_id: user_id ?? user.id,
       event_name: entry.event,
       learning_mode: learning_mode || 'unknown',
       metadata,

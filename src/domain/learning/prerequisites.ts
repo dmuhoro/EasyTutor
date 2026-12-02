@@ -43,12 +43,19 @@ export function findGaps(targetSkill: string, knownSkills: Set<string>, edges: r
 }
 
 export function paths(target: string, edges: Edge[], current: Set<string> = new Set()): string[][] {
+  // Cycle guard: a prerequisite chain must never revisit a skill. `hasCycle`
+  // rejects cyclic graphs elsewhere, but this function is also exported and
+  // must terminate on malformed input instead of recursing unbounded.
+  if (current.has(target)) return [];
+  const next = new Set(current);
+  next.add(target);
+
   // all prerequisite closure chains from leaves to target
   const pres = prerequisitesOf(target, edges);
   if (pres.length === 0) return [[target]];
   const out: string[][] = [];
   for (const p of pres) {
-    for (const sub of paths(p, edges)) out.push([...sub, target]);
+    for (const sub of paths(p, edges, next)) out.push([...sub, target]);
   }
   return out;
 }

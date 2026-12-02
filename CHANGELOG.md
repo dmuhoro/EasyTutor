@@ -1,3 +1,24 @@
+## [Unreleased — Sprint 104 G-28 lint debt] — 2026-12-02
+
+- Cleared all 106 `@typescript-eslint/no-unused-vars` warnings: 96 were dead
+  bindings, unused imports, unused catch bindings, and an unreachable success
+  overlay; they were removed with no behaviour change.
+- Ten warnings exposed real defects, fixed at the source with failing-first
+  tests: `paths()` now has a prerequisite cycle guard; the runtime governor and
+  active-path lookup fail closed on query errors; queued analytics events keep
+  their own `user_id` on delayed flush; `recordAgeVerification` validates its
+  age and stores only the flag; `estimateTimeToGoal` derives confidence from
+  observed mastery instead of a fixed 0.85; and quiz difficulty is seeded from
+  stored topic mastery instead of a pinned 50.
+- Archived the unreferenced duplicate `components/ProfileSwitcher.tsx` and
+  removed three callerless `prefetch` no-op stubs that claimed a capability the
+  code did not provide.
+- Strengthened the dependency graph (`tsPreCompilationDeps`); `no-orphans` fell
+  13 → 6, with the remaining 6 genuine unwired modules documented rather than
+  deleted. Verified: 138 files / 759 tests; typecheck; lint (0 errors / 0
+  warnings); architecture; QA runner; Expo web export. Evidence:
+  `docs/evidence/sprint104-g28-lint-debt.md`.
+
 ## [Unreleased — Sprint 104 truthful runtime metrics] — 2026-12-02
 
 - Device profiling reads connectivity lazily through the installed NetInfo

@@ -40,6 +40,19 @@ G-27 is **PARTIAL**, not DONE: fabricated live metrics and local inference
 success-shaped fallbacks are removed, while the broader repository marker audit
 and cleanup remain open.
 
+## G-28 completion record (2026-12-02)
+
+Follow-on lint and orphan debt was cleared in the same sprint. Full lint moved
+from 106 warnings to **0 errors / 0 warnings**; 96 were dead bindings and 10
+exposed real defects that were fixed with failing-first tests: the `paths()`
+cycle guard, fail-closed ownership/query errors, queued-event `user_id`
+attribution, validated `recordAgeVerification`, mastery-grounded
+`estimateTimeToGoal`, and quiz difficulty seeded from stored mastery. The
+dependency graph was strengthened (`tsPreCompilationDeps`) so type-only imports
+count; `no-orphans` fell 13 → 6, and the remaining 6 are genuine unwired modules
+recorded (not deleted) in `docs/evidence/sprint104-g28-lint-debt.md`. Suite is now
+138 files / 759 tests. See that evidence file for exact command results.
+
 ## Guardrails
 
 - The production path is `HybridInferenceRouter` → `HybridRuntime` → policy,

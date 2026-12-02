@@ -16,12 +16,11 @@ export interface LowDataBannerProps {
  * screen where network-bound features are used.
  */
 export function LowDataBanner({ className }: LowDataBannerProps) {
-  const { lowDataMode, setLowDataMode, dataUseKB, addDataUseKB } =
+  const { lowDataMode, setLowDataMode, dataUseKB } =
     useSettingsStore((s) => ({
       lowDataMode: s.lowDataMode,
       setLowDataMode: s.setLowDataMode,
       dataUseKB: s.dataUseKB,
-      addDataUseKB: s.addDataUseKB,
     }));
 
   const kb = Math.max(0, dataUseKB);

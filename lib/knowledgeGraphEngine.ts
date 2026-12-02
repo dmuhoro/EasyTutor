@@ -215,7 +215,7 @@ export async function persistKnowledgePath(path: KnowledgePath): Promise<Knowled
         if (data) {
           finalPath = data as KnowledgePath;
         }
-      } catch (error) {
+      } catch {
         // failed
       }
     }
@@ -223,7 +223,7 @@ export async function persistKnowledgePath(path: KnowledgePath): Promise<Knowled
     updated.push(finalPath);
     await AsyncStorage.setItem(cacheKey, JSON.stringify(updated));
     return finalPath;
-  } catch (err) {
+  } catch {
     return path; // best effort fallback
   }
 }
@@ -249,7 +249,8 @@ export async function getActiveKnowledgePath(userId: string): Promise<KnowledgeP
     })
       .eq('status', 'active')
       .single();
-      
+
+    if (error) return null; // fail closed: no path when the query failed
     if (data) return data as unknown as KnowledgePath;
   } catch { /* best-effort: fall through to fallback */ }
 

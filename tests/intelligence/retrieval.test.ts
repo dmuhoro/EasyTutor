@@ -1,6 +1,5 @@
 import { describe, it, expect } from 'vitest';
 import { GovernedRetriever } from '../../src/intelligence/retrieval/governedRetriever';
-import { RetrievalContext } from '../../src/types/canonical';
 
 describe('Governed Retriever', () => {
   it('throws when retrieval context is incomplete', async () => {

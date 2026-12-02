@@ -9,7 +9,6 @@
 import { useProgressStore } from '../../store/progressStore';
 import { useRoadmapStore } from '../../store/roadmapStore';
 import { useAuthStore } from '../../store/authStore';
-import { useActiveProfileStore } from '../../store/activeProfileStore';
 
 export interface UserDataExport {
   exportedAt: string;
@@ -103,7 +102,6 @@ export const downloadUserData = async (): Promise<boolean> => {
   try {
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
-    const urlObj = new URL(url);
     const filename = `easytutor-data-export-${new Date().toISOString().split('T')[0]}.json`;
 
     // Create a download link

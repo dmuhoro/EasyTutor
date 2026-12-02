@@ -88,6 +88,22 @@ describe('Adaptive Curriculum Engine', () => {
     expect(gaps[0].title).toBe('Basic Algebra');
   });
 
+  it('estimateTimeToGoal grounds confidence in observed mastery', async () => {
+    (mastery.getSubjectMastery as any).mockResolvedValue([
+      { topic: 'Basic Algebra', mastery_percent: 90 },
+      { topic: 'Advanced Algebra', mastery_percent: 40 },
+    ]);
+
+    const estimate = await curriculumEngine.estimateTimeToGoal(
+      [mockNodes[0], mockNodes[1]],
+      'user1',
+    );
+
+    // Basic Algebra (90%) is mastered; only Advanced Algebra (45 min) remains.
+    expect(estimate.confidence).toBe(0.5);
+    expect(estimate.days).toBe(1);
+  });
+
   it('buildAdaptiveLearningPath should build a full deterministic path', async () => {
     (mastery.getSubjectMastery as any).mockResolvedValue([
       { topic: 'Basic Algebra', mastery_percent: 65 } // not mastered (>=80), but strong (>=60)

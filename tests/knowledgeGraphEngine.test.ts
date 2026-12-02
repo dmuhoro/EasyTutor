@@ -1,6 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { generateLearningPath, KnowledgeNode } from '../lib/knowledgeGraphEngine';
+import { generateLearningPath } from '../lib/knowledgeGraphEngine';
 import { getSubjectMastery } from '../lib/mastery';
 
 vi.mock('@react-native-async-storage/async-storage', () => ({

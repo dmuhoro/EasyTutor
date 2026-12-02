@@ -97,14 +97,9 @@ export class OfflineQuizCache {
     try {
       const keys = await AsyncStorage.getAllKeys();
       return keys.filter(key => key.startsWith(this.CACHE_PREFIX)).length;
-    } catch (err) {
+    } catch {
       return 0;
     }
-  }
-
-  async prefetch(canonicalId: string): Promise<void> {
-    // No-op stub for prefetch compatibility
-    return;
   }
 
   async clearExpired(): Promise<void> {

@@ -1,6 +1,5 @@
 import { RetrievalContext, CanonicalContentNode } from '../../types/canonical';
 import { DifficultyCalibrator } from './difficultyCalibrator';
-import { PrerequisiteReasoner } from './prerequisiteReasoner';
 import { RemediationPlanner, RemediationPlan } from './remediationPlanner';
 
 export interface AdaptiveTutorPlan {
@@ -14,7 +13,6 @@ export class AdaptiveTutorReasoner {
   static reason(context: RetrievalContext, content: CanonicalContentNode[]): AdaptiveTutorPlan {
     const difficulty = DifficultyCalibrator.calibrate(context);
     const remediation = RemediationPlanner.plan(context);
-    const gaps = PrerequisiteReasoner.recommendedNext(context);
 
     return {
       difficulty,

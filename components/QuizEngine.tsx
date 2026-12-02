@@ -6,6 +6,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { getQuizBatch, preloadNextBatch } from "../lib/quizProvider";
 import { getDifficultyLevel } from "../lib/difficulty";
 import { adjustDifficulty, getBatchSize } from "../lib/sessionIntelligence";
+import { getTopicMastery } from "../lib/mastery";
 import { generateExplanation } from "../lib/ai";
 import { updateStreak } from "../lib/habits";
 import { Card, CardTitle, CardDescription } from "./ui/Card";
@@ -158,7 +159,21 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
         return;
       }
 
-      const difficulty = currentDifficulty || getDifficultyLevel(masteryLevel);
+      // Seed the adaptive difficulty from the learner's stored mastery for this
+      // topic instead of the hardcoded 50 default. Without this, mastery was
+      // pinned at "intermediate" and `setMasteryLevel` was never called, so the
+      // quiz could never start at the right level. Offline lookups return null
+      // and fall back to the previous level.
+      let seededMastery = masteryLevel;
+      if (userId && subjectId && topicId) {
+        const record = await getTopicMastery(userId, subjectId, topicId);
+        if (record) {
+          seededMastery = record.mastery_percent;
+          setMasteryLevel(record.mastery_percent);
+        }
+      }
+
+      const difficulty = currentDifficulty || getDifficultyLevel(seededMastery);
       if (!currentDifficulty) {
         setCurrentDifficulty(difficulty);
       }
@@ -209,7 +224,7 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
       } else {
         setError('Failed to start quiz. Please try again.');
       }
-    } catch (err) {
+    } catch {
       setError('Failed to start quiz. Please try again.');
     }
 

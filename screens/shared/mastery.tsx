@@ -2,7 +2,7 @@ import { t } from '../../src/locales';
 import { LEGACY_COLORS } from '../../src/design/legacyPalette';
 import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, ActivityIndicator } from 'react-native';
-import { getSubjectMastery, getWeakTopics, MasteryRecord } from '../../lib/mastery';
+import { getSubjectMastery, MasteryRecord } from '../../lib/mastery';
 import { useAuthStore } from '../../store/authStore';
 
 export default function MasteryDashboardScreen() {

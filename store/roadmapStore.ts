@@ -233,7 +233,6 @@ export const useRoadmapStore = create<RoadmapState>()(
           };
         });
         
-        const state = get();
         void get().saveTaskProgressToCloud(roadmapId).catch((err) => {
           logError('ROADMAP_remove_sync_trigger_failed', err);
         });
@@ -261,7 +260,7 @@ export const useRoadmapStore = create<RoadmapState>()(
       },
 
       saveRoadmap: async (roadmap, mode) => {
-        const { userId, profileId, subjectId } = get();
+        const { userId } = get();
         if (!userId) return;
 
         const isFreeForm = mode === 'self_directed' || !roadmap.subjectId;

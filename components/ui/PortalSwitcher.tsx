@@ -59,7 +59,7 @@ export function PortalSwitcher() {
       } else {
         Alert.alert('Error', 'Failed to switch portal. Please try again.');
       }
-    } catch (err) {
+    } catch {
       Alert.alert('Error', 'An unexpected error occurred.');
     }
   };

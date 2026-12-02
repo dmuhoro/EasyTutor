@@ -125,7 +125,7 @@ export default function RootLayout() {
     throw new Error('Max retries reached');
   };
 
-  const syncProfile = async (userId: string) => {
+  const syncProfile = async () => {
     setIsProfileLoading(true);
     setIsOfflineMode(false);
     try {
@@ -241,7 +241,7 @@ export default function RootLayout() {
           setSession(session);
           setProgressUserId(session.user.id);
           setRoadmapUserId(session.user.id);
-          await syncProfile(session.user.id);
+          await syncProfile();
           
           await awardLoginXP();
         } else {
@@ -353,7 +353,7 @@ export default function RootLayout() {
               {profileError}
             </Text>
             <TouchableOpacity
-              onPress={() => syncProfile(session.user.id)}
+              onPress={() => syncProfile()}
               className="bg-legacy-red900 px-3 py-2 rounded-xl"
             >
               <Text className="text-white font-bold font-syne text-xs">{t('retry')}</Text>

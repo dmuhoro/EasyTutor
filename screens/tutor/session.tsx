@@ -2,7 +2,6 @@ import React, { useEffect, useState, useRef } from 'react';
 import {
   View, Text, ScrollView, TouchableOpacity, SafeAreaView,
   KeyboardAvoidingView, Platform, ActivityIndicator,
-  type StyleProp, type ViewStyle,
 } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter, useLocalSearchParams } from 'expo-router';
@@ -27,10 +26,6 @@ import { StageStepper, type StageStep } from '../../components/ui/StageStepper';
 import { COLORS } from '../../src/design/tokens';
 import { t } from '../../src/locales';
 
-export interface TutorScreenProps {
-  className?: StyleProp<ViewStyle>;
-}
-
 const STAGES: StageStep[] = [
   { label: t('understand'), status: 'active' },
   { label: t('practice'), status: 'pending' },
@@ -44,7 +39,7 @@ const STAGES: StageStep[] = [
  * the rail that actually answered is recorded on the message. Token-driven
  * colours, 44px+ touch targets. All user-facing strings via t() locale lookups.
  */
-export function TutorScreen({ className }: TutorScreenProps) {
+export function TutorScreen() {
   const router = useRouter();
   const params = useLocalSearchParams<{ subject?: string; topic?: string; prefill?: string }>();
   const { chatHistory, addMessage } = useStudyStore();
@@ -187,7 +182,7 @@ export function TutorScreen({ className }: TutorScreenProps) {
           source: response.provider,
         });
       }
-    } catch (err) {
+    } catch {
       addMessage(topicId, {
         id: `assistant-${Date.now()}`,
         role: 'assistant',

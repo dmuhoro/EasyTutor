@@ -26,7 +26,7 @@ export class Telemetry {
       context = params.portalType && params.userId
         ? { portal_type: params.portalType, user_context: params.userId }
         : PortalContextResolver.resolve();
-    } catch (err) {
+    } catch {
       context = { portal_type: params.portalType || 'high_school' as any, user_context: params.userId || 'ANONYMOUS' };
     }
     

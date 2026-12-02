@@ -4,7 +4,7 @@ import React, { useEffect } from "react";
 import { View, Text, ScrollView, TouchableOpacity, Alert } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useRoadmapStore, CustomRoadmap, RoadmapDay } from "../../store/roadmapStore";
+import { useRoadmapStore } from "../../store/roadmapStore";
 import Ionicons from '@expo/vector-icons/Ionicons';
 import * as Haptics from '../../lib/haptics';
 

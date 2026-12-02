@@ -3,7 +3,7 @@ import { LEGACY_COLORS } from '../../src/design/legacyPalette';
 import React, { useState, useCallback, useEffect } from "react";
 import { View, Text, TouchableOpacity, ActivityIndicator, Alert, TextInput, ScrollView } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useRouter, useLocalSearchParams } from "expo-router";
+import { useLocalSearchParams } from "expo-router";
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useAuthStore } from "../../store/authStore";
 import { useRoadmapStore, LearningMode } from "../../store/roadmapStore";
@@ -82,7 +82,6 @@ const STEP_LABELS: Record<SetupStep, string> = {
 const STEP_ORDER: SetupStep[] = ['country', 'level', 'track', 'goal', 'schedule', 'preferences', 'review', 'done'];
 
 export default function SetupWizard() {
-  const router = useRouter();
   const params = useLocalSearchParams<{ level?: string }>();
   const { user } = useAuthStore();
   const { setLearningMode, setOnboardingComplete, setSetupGoal } = useRoadmapStore();
