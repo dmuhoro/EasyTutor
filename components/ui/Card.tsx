@@ -36,7 +36,7 @@ export function Card({ className, elevated = false, interactive = false, variant
         variant === 'success' && 'border-success bg-success/10',
         className
       )}
-      {...(props as any)}
+      {...props}
     />
   );
 }

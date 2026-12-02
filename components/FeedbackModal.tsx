@@ -137,11 +137,11 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({ isVisible, onClose
                   ].map((item) => (
                     <TouchableOpacity
                       key={item.id}
-                      onPress={() => setRating(item.id as any)}
+                      onPress={() => setRating(item.id as 'bad' | 'okay' | 'good')}
                       className={`items-center p-4 rounded-3xl border-2 transition-all ${rating === item.id ? 'bg-legacy-night-surface border-legacy-blue-ribbon' : 'border-transparent bg-legacy-night-canvas'}`}
                     >
                       <Ionicons
-                        name={item.icon as any}
+                        name={item.icon as React.ComponentProps<typeof Ionicons>['name']}
                         size={32}
                         color={rating === item.id ? LEGACY_COLORS.blueRibbon : item.color}
                       />
