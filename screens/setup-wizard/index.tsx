@@ -85,7 +85,7 @@ export default function SetupWizard() {
   const router = useRouter();
   const params = useLocalSearchParams<{ level?: string }>();
   const { user } = useAuthStore();
-  const { setLearningMode, setOnboardingComplete } = useRoadmapStore();
+  const { setLearningMode, setOnboardingComplete, setSetupGoal } = useRoadmapStore();
   const { setLowDataMode } = useSettingsStore();
 
   const [step, setStep] = useState<SetupStep>('country');
@@ -123,7 +123,7 @@ export default function SetupWizard() {
     }
   };
 
-  const setField = (key: keyof SetupFormData, value: any) => {
+  const setField = <Key extends keyof SetupFormData>(key: Key, value: SetupFormData[Key]) => {
     setForm(prev => ({ ...prev, [key]: value }));
   };
 
@@ -175,6 +175,7 @@ export default function SetupWizard() {
     setLowDataMode(form.dataMode === 'low');
     setLearningMode(form.level === 'self_directed' ? 'self_directed' : form.level as LearningMode);
     setOnboardingComplete(true);
+    setSetupGoal(form.goal.trim());
 
     track('setup_wizard_completed', {
       user_id: user.id,

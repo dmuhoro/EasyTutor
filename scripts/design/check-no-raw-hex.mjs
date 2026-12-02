@@ -11,9 +11,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT = process.cwd();
-const SOURCE_DIRS = ['app', 'components', 'lib', 'screens', 'src', 'store'];
-const EXTRA_FILES = ['tailwind.config.js'];
-const EXTENSIONS = new Set(['.js', '.jsx', '.mjs', '.ts', '.tsx']);
+const SOURCE_DIRS = [
+  'app', 'components', 'constants', 'data', 'hooks', 'lib', 'public',
+  'screens', 'services', 'src', 'store', 'types',
+];
+const EXTRA_FILES = ['global.css', 'tailwind.config.js'];
+const EXTENSIONS = new Set(['.css', '.js', '.jsx', '.mjs', '.ts', '.tsx']);
 const REQUIRED_TOKEN_FILES = ['src/design/tokens.ts', 'tailwind.config.js'];
 const ALLOWED_TOKEN_FILES = new Set([
   ...REQUIRED_TOKEN_FILES,

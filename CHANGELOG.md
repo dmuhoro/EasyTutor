@@ -1,3 +1,27 @@
+## [Unreleased — Sprint 102 verification corrections] — 2026-12-02
+
+Independent verification of the merged KiloCode tiers found that some report
+claims overstated the code behavior or scanner coverage. Corrections are in
+`docs/COMPLETION_TRACKER.md` and `STATUS.md`; the original Sprint 32 results
+below are historical snapshots, not the current state.
+
+- Restored the live hybrid inference timeout to 12,000 ms. Quiz flake work is
+  verified at the deterministic test seam; seven targeted runs are recorded
+  in `docs/evidence/sprint102-kilo-report-verification.md`.
+- The earlier Library import change landed on an unrouted duplicate; the live
+  `/library` route already used governed private-note import/list calls. The
+  duplicate is archived and live-route tests now verify the production path.
+- The earlier Setup/Progress changes also targeted unrouted duplicates. Sprint
+  103 wires goal persistence into the live setup wizard; the live progress route
+  already renders store data without an artificial delay.
+- Widened the raw-hex scanner to 348 shipped source files. i18n remains partial:
+  87 app/screen files pass the existing gate, while 98 visible literals remain
+  across 37 component TSX files.
+- G-27 remains partial: cloud execution fails closed, while profiler network
+  fields and resource-usage values are still simulated/zero placeholders.
+- Current local evidence: 133 files / 742 tests, typecheck and web export pass;
+  lint warnings and all remaining limits are recorded in the evidence report.
+
 ## [Unreleased — Tier 3 hardening] — 2026-12-01 — G-24 through G-28
 
 Bulk debt and polish (Tier 3). PR #120 merged at `540b390`.

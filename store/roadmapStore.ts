@@ -90,7 +90,17 @@ export const useRoadmapStore = create<RoadmapState>()(
         if (userId === prev) return;
         if (prev) {
           // Genuine user switch: drop cached state so no two identities mix.
-          set({ userId, roadmaps: [], checkedTasks: {}, onboardingComplete: false, learningMode: null, pendingTaskSyncs: [] });
+          set({
+            userId,
+            roadmaps: [],
+            checkedTasks: {},
+            onboardingComplete: false,
+            learningMode: null,
+            subjectId: null,
+            topicId: null,
+            setupGoal: null,
+            pendingTaskSyncs: [],
+          });
           setActivePortalContext({ userId, learningMode: null });
         } else {
           // First boot / post-logout restore: keep locally-persisted state
@@ -105,7 +115,16 @@ export const useRoadmapStore = create<RoadmapState>()(
         if (profileId === prev) return;
         if (prev) {
           // Profile switch: drop cached data so no two profiles mix.
-          set({ profileId, roadmaps: [], checkedTasks: {}, learningMode: null, onboardingComplete: false, subjectId: null, topicId: null });
+          set({
+            profileId,
+            roadmaps: [],
+            checkedTasks: {},
+            learningMode: null,
+            onboardingComplete: false,
+            subjectId: null,
+            topicId: null,
+            setupGoal: null,
+          });
         } else {
           // First boot / profile restore: keep locally-persisted state.
           set({ profileId });

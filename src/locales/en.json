@@ -246,7 +246,7 @@
   "importNewMaterial": "Import New Material",
   "importNotes": "Import Notes",
   "notInNotesMessage": "Import notes about {{topic}} to ask questions. The AI tutor can only answer from your uploaded study materials.",
-  "importMaterialDescription": "Import notes, books, or PDFs. Your files stay private to your account — no other user can read them.",
+  "importMaterialDescription": "Paste notes or copied book text. Imported text stays private to your account.",
   "ab": "Import result",
   "nw": "Import Study Pack (JSONL)",
   "importFirstNotes": "Import your first notes or book to start building your personal study library.",
@@ -680,5 +680,18 @@
   "germanDrillAiHosted": "AI explanation: hosted tutor",
   "germanDrillAiLocal": "AI explanation: on-device model",
   "germanDrillAiCache": "AI explanation: cached",
-  "germanDrillAiPack": "Pack grammar note: AI unavailable ({{reason}})"
+  "germanDrillAiPack": "Pack grammar note: AI unavailable ({{reason}})",
+  "materialTitle": "Material title",
+  "notesText": "Notes text",
+  "pasteNotesPlaceholder": "Paste the note text you want to study",
+  "selectLearningModeFirst": "Choose a learning mode before opening your library.",
+  "signInToOpenLibrary": "Sign in to open your private library.",
+  "signInAndSelectModeBeforeImport": "Sign in and choose a learning mode before importing notes.",
+  "selectSubjectBeforeImport": "Choose a subject in Setup before importing notes.",
+  "enterTitleAndNotes": "Enter a title and paste note text before importing.",
+  "libraryLoadFailed": "Could not load your private library.",
+  "libraryImportFailed": "Could not import these notes.",
+  "notesImported": "Imported {{count}} note chunks.",
+  "notesPartiallyImported": "Stored {{stored}} of {{total}} note chunks; {{failed}} failed.",
+  "someNoteChunksFailed": "Some note chunks were not saved. Re-importing is safe."
 }

@@ -28,6 +28,7 @@ const SCANNED_DIRS = Object.freeze([
 // a new top-level directory and stops both gates until it is classified.
 const EXCLUDED_DIRS = Object.freeze({
   '.agents': 'agent configuration, not shipped source',
+  '.aws': 'execution-environment credentials/configuration, not shipped source; never scanned or read',
   '.expo': 'generated Expo output',
   '.git': 'version-control metadata',
   '.github': 'CI configuration and templates, not app source',

@@ -246,7 +246,7 @@
   "importNewMaterial": "Importer un nouveau document",
   "importNotes": "Importer des Notes",
   "notInNotesMessage": "Importez des notes sur {{topic}} pour poser des questions. Le tuteur IA ne peut répondre qu'à partir de vos documents importés.",
-  "importMaterialDescription": "Importez des notes, des livres ou des PDF. Vos fichiers restent privés à votre compte — personne d'autre ne peut les lire.",
+  "importMaterialDescription": "Collez des notes ou du texte copié d’un livre. Le texte importé reste privé à votre compte.",
   "ab": "Import result",
   "nw": "Import Study Pack (JSONL)",
   "importFirstNotes": "Importez vos premières notes ou votre premier livre pour commencer à construire votre bibliothèque d'étude personnelle.",
@@ -680,5 +680,18 @@
   "germanDrillAiHosted": "Explication IA : tuteur en ligne",
   "germanDrillAiLocal": "Explication IA : modèle de l’appareil",
   "germanDrillAiCache": "Explication IA : mise en cache",
-  "germanDrillAiPack": "Note de grammaire du paquet : IA indisponible ({{reason}})"
+  "germanDrillAiPack": "Note de grammaire du paquet : IA indisponible ({{reason}})",
+  "materialTitle": "Titre du document",
+  "notesText": "Texte des notes",
+  "pasteNotesPlaceholder": "Collez le texte des notes à étudier",
+  "selectLearningModeFirst": "Choisissez un mode d’apprentissage avant d’ouvrir votre bibliothèque.",
+  "signInToOpenLibrary": "Connectez-vous pour ouvrir votre bibliothèque privée.",
+  "signInAndSelectModeBeforeImport": "Connectez-vous et choisissez un mode avant d’importer des notes.",
+  "selectSubjectBeforeImport": "Choisissez une matière dans Configuration avant d’importer des notes.",
+  "enterTitleAndNotes": "Saisissez un titre et collez le texte des notes avant l’importation.",
+  "libraryLoadFailed": "Impossible de charger votre bibliothèque privée.",
+  "libraryImportFailed": "Impossible d’importer ces notes.",
+  "notesImported": "{{count}} extraits de notes importés.",
+  "notesPartiallyImported": "{{stored}} extraits sur {{total}} enregistrés ; {{failed}} échec(s).",
+  "someNoteChunksFailed": "Certains extraits n’ont pas été enregistrés. Vous pouvez importer à nouveau sans créer de doublons."
 }

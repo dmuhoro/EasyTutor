@@ -80,3 +80,17 @@ Full local gate green on all three PRs:
 - G-10…G-14 (external): blocked on Daniel — valid remote test user, `GROQ_API_KEY` in Supabase secrets, Vercel browser access, Google OAuth credentials, staging/prod migration + Auth URL settings.
 - G-17 mobile Lighthouse: blocked on Daniel decision (mobile Lighthouse 45/46 vs ≥80).
 - G-29: sw/fr text expansion review blocked on Daniel.
+
+## Sprint 102 verification correction
+
+This sprint record reflects the implementation report as submitted, and several
+claims were too broad. The live inference timeout was restored to 12,000 ms;
+the test seam provides deterministic quiz behavior. The prior Library change
+was on an unrouted duplicate; the actual `/library` route already imports
+private notes through the governed service. The prior Setup/Progress changes
+were also on unrouted duplicates; Sprint 103 wires the goal into the live setup
+wizard and archives the duplicates. G-25 scanner scope was widened and passes
+across 348 source files. G-26 remains partial because component literals remain
+outside the existing scanner. G-27 remains partial because profiler values are
+estimated or zero placeholders. See the Sprint 102 evidence and corrected
+tracker.

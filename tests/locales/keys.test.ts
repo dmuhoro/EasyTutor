@@ -13,10 +13,10 @@ import fr from '../../src/locales/fr.json';
 // and `screens/` (the screens those routes lazily render), derives every
 // literal `t('…')` key, and asserts all three packs carry it.
 //
-// Seeding only from `app/` was a false gate: `screens/setup/index.tsx` uses
-// seven keys that exist in no pack, yet the gate passed because that screen is
-// not yet routed. A missing key in a screen is still a user-visible raw-key
-// defect the moment the screen is wired, so the gate must see it today.
+// Seeding only from `app/` misses lazily imported route screens. The original
+// setup duplicate that exposed this was archived; the live wizard now lives at
+// `screens/setup-wizard/index.tsx`, and the gate continues to walk all screens
+// so future route wiring cannot introduce untranslated keys silently.
 
 const ROOT = path.resolve(process.cwd());
 const APP_DIR = path.join(ROOT, 'app');
@@ -86,17 +86,9 @@ describe('Locale packs', () => {
     expect(usedKeys.size).toBeGreaterThan(50);
   });
 
-  it('covers the setup-screen keys the app/-only graph could not see', () => {
-    const previouslyInvisible = [
-      'back',
-      'subjects.biology',
-      'subjects.chemistry',
-      'subjects.computer_science',
-      'subjects.history',
-      'subjects.math',
-      'subjects.physics',
-    ];
-    expect(previouslyInvisible.filter((key) => !usedKeys.has(key))).toEqual([]);
+  it('covers keys used by the live setup wizard route', () => {
+    const setupKeys = ['back', 'continue', 'language', 'startLearning'];
+    expect(setupKeys.filter((key) => !usedKeys.has(key))).toEqual([]);
   });
 
   it('every t() key exists in English', () => {

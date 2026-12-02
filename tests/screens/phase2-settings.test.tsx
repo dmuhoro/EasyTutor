@@ -4,7 +4,7 @@ import TestRenderer, { act } from 'react-test-renderer';
 
 // The Phase 2 settings screen carries the live Ollama config and portal switch
 // into the design refresh. This test mounts the REAL route (app/settings.tsx),
-// so a wrapper that silently falls back to the older screens/settings.tsx fails.
+// so a wrapper that silently falls back to the archived settings screen fails.
 
 const markers = vi.hoisted(() => ({
   setUseLocalLLM: vi.fn(),
@@ -113,7 +113,7 @@ describe('Phase 2 settings route — behaviour parity', () => {
     const text = allText(tree!);
 
     // Only the Phase 2 screen uses this new locale string; the older
-    // screens/settings.tsx says "powers Polymath RAG" instead.
+    // The archived screen says "powers Polymath RAG" instead.
     expect(text).toContain('powers document retrieval');
     expect(text).toContain('Ollama Server URL');
     expect(text).toContain('Reasoning / Chat');

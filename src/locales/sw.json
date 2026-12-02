@@ -246,7 +246,7 @@
   "importNewMaterial": "Ingiza Vyaengezo Vipya",
   "importNotes": "Ingiza Notes",
   "notInNotesMessage": "Ingiza maelezo kuhusu {{topic}} ili kuuliza maswali. Mwalimu wa AI hawiweza kujibu tu kutoka maelezo yaliyopakia.",
-  "importMaterialDescription": "Ingiza notes, vitabu, au PDF. Vyaengezo vyako vya faragha kwa akaunti yako — mwingine hawiweza kusoma.",
+  "importMaterialDescription": "Bandika dondoo au maandishi uliyonakili kutoka kitabu. Maandishi yaliyoingizwa hubaki ya faragha kwenye akaunti yako.",
   "ab": "Import result",
   "nw": "Import Study Pack (JSONL)",
   "importFirstNotes": "Ingiza vyaengezo vya kwanza au kitabu ili kujenga maktaba yako ya usomi binafsi.",
@@ -680,5 +680,18 @@
   "germanDrillAiHosted": "Maelezo ya AI: mwalimu wa mtandao",
   "germanDrillAiLocal": "Maelezo ya AI: mfano wa kifaa",
   "germanDrillAiCache": "Maelezo ya AI: yaliyohifadhiwa",
-  "germanDrillAiPack": "Dokezo la pakiti: AI haipatikani ({{reason}})"
+  "germanDrillAiPack": "Dokezo la pakiti: AI haipatikani ({{reason}})",
+  "materialTitle": "Kichwa cha nyenzo",
+  "notesText": "Maandishi ya dondoo",
+  "pasteNotesPlaceholder": "Bandika maandishi ya dondoo unayotaka kusoma",
+  "selectLearningModeFirst": "Chagua hali ya kujifunza kabla ya kufungua maktaba yako.",
+  "signInToOpenLibrary": "Ingia ili kufungua maktaba yako ya faragha.",
+  "signInAndSelectModeBeforeImport": "Ingia na uchague hali ya kujifunza kabla ya kuingiza dondoo.",
+  "selectSubjectBeforeImport": "Chagua somo kwenye Mipangilio kabla ya kuingiza dondoo.",
+  "enterTitleAndNotes": "Weka kichwa na ubandike maandishi ya dondoo kabla ya kuingiza.",
+  "libraryLoadFailed": "Imeshindwa kufungua maktaba yako ya faragha.",
+  "libraryImportFailed": "Imeshindwa kuingiza dondoo hizi.",
+  "notesImported": "Vipande {{count}} vya dondoo vimeingizwa.",
+  "notesPartiallyImported": "Vipande {{stored}} kati ya {{total}} vimehifadhiwa; {{failed}} vimeshindwa.",
+  "someNoteChunksFailed": "Baadhi ya vipande havikuhifadhiwa. Unaweza kuingiza tena bila kutengeneza nakala."
 }

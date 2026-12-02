@@ -16,6 +16,7 @@ Claims are verified against the code and gates this session, not trusted from hi
 and attached Android device in `docs/evidence/2026-11-24-verification-and-secret-boundaries.md`;
 release `v1.16.0`; Sprint 33 gate proof in `docs/evidence/2026-11-23-lighthouse-80.md`; Vercel
 access and production browser Lighthouse attempt in
+
 `docs/evidence/2026-11-23-vercel-access-and-live-proof.md`; earlier proof in
 `docs/evidence/2026-11-22-codebase-audit.md` and `docs/evidence/phase2-settings-port.md`;
 M1 proof in `docs/evidence/m1-final-gates.md`) ·
@@ -31,6 +32,8 @@ Production browser Lighthouse on this host was **below 80** (`/` 65→71, `/logi
 `docs/evidence/2026-11-23-vercel-access-and-live-proof.md` and
 `docs/evidence/p0-live-proof-attempt-2026-11-19.md`.
 
+**Verification update (2026-12-02):** KiloCode's PRs #118–#120 are merged. Their exact main SHA `d34fa02` has GitHub Actions CI run `46744748481` green (build, RLS matrix, real stack). Independent local verification after corrective changes is recorded in `docs/evidence/sprint102-kilo-report-verification.md`; current worktree is uncommitted and is not covered by that remote CI run.
+
 > This file was rewritten in W1-0. Older per-sprint gate numbers in `sprints/` and
 > `CHANGELOG.md` are historical records, **not** claims about current `HEAD`. Current M1 numbers
 > are in `docs/evidence/m1-*.md`; older evidence is in `docs/evidence/wave1-*.md` and
@@ -39,6 +42,12 @@ Production browser Lighthouse on this host was **below 80** (`/` 65→71, `/logi
 ---
 
 ## Current state at a glance
+
+**Prior local verification (2026-12-02, before Sprint 103):** the Sprint 102
+worktree passed typecheck, lint (0 errors / 117 warnings), web export, boundary,
+i18n, raw-hex and readiness checks, plus the suite at 133 files / 742 tests
+with two workers. Sprint 103 has since changed route ownership and wiring;
+its final full gates are pending. See the Sprint 102 and Sprint 103 evidence.
 
 **Latest verification (2026-11-29):** `main` `7e2838d` full CI run `46258840458`
 success on `build`, `RLS matrix` and `Real stack`; Sprint 99 PR head `4edca95`
@@ -163,7 +172,7 @@ remote. The published tag is not moved. The owner's exact `TAG v1.18.0` instruct
 | W1-5 browser demo (390px, real local Supabase) | **PARTIAL** — `npm run e2e:full` 3/3 (sign-up, 7-step wizard + RLS profile row + reload, deep link). Cited answer / quiz / weak-spot / import / browser offline **NOT DONE** — see gaps | `docs/evidence/wave1-5-demo.md` |
 | GitHub Actions CI | GREEN on main after PR #3 merge (fix/truth-pass → main) | `docs/evidence/sprint21-stitch-ui.md`, CI run 44390589166 |
 | Phase 1 core loop (T0–T6) | **DONE at code/protocol level** — T0/T1/T2/T3/T4/T5/T6; Google OAuth round-trip still manual (no provider credentials) | `sprints/sprint_18_phase1_core_loop.md` + W1-2/W1-4 evidence |
-| Phase 2 World-Class UI | **NOT ACCEPTED** — acceptance NOT MET, but the old "all seven screens unwired dead code" claim is **false**: 35/40 screens are wired. Settings was ported-and-flipped in Sprint 27; the wired practice and tutor deep links were brought to governed behaviour parity in Sprint 29 (G-01/G-02). Library, progress and setup remain unwired. | `docs/evidence/phase2-premise-audit.md`, `docs/evidence/2026-11-22-core-loop-truth.md`, `docs/COMPLETION_TRACKER.md` |
+| Phase 2 World-Class UI | **NOT ACCEPTED** — acceptance NOT MET, but the old "all seven screens unwired dead code" claim is **false**: 35/40 screens were wired at the prior audit. Settings, Library, Progress and Setup now have code-level wiring; Library private-note import uses the governed service and Setup choices persist locally. Device/browser acceptance and remaining Phase 2 requirements stay open. | `docs/evidence/phase2-premise-audit.md`, `docs/evidence/sprint102-kilo-report-verification.md`, `docs/COMPLETION_TRACKER.md` |
 | Core-loop truth on wired routes (G-01/G-02) | **DONE at route/gate level** — `/practice` generates questions through the governed hook and writes score/wrong answers through the portal; `/tutor/session` retrieves private notes, cites only exact rendered markers, fails closed with an honest "not in notes" state, and always shows the composer. New route-level tests proven to fail against the pre-fix screens (3/3 and 2/2). Live browser/device proof **NOT claimed**. | `sprints/sprint_29_core_loop_truth.md`, `docs/evidence/2026-11-22-core-loop-truth.md` |
 | Truthful gates (G-03/G-04/G-05) | **DONE at gate level** — locale coverage walks `app/` + `screens/` and all seven setup keys resolve in en/sw/fr; `audit:full` exits non-zero on any failed verification while still writing its report and treats outdated/npm-audit as explicit diagnostics; secret/public-env guards cover shipped source, tooling directories and the exported bundle in CI, with Groq/Google/OpenAI patterns. Every new gate was proven to reject what the old one missed. | `sprints/sprint_30_truthful_gates.md`, `docs/evidence/2026-11-22-truthful-gates.md` |
 | Cross-device reality (G-15/G-16) | **DONE at shell/harness level only** — native portrait vs web `any` orientation, token-driven centred desktop shell (80 px rail + 1080 px content cap) with no 390 px regression, and a reproducible desktop Lighthouse baseline (initial `/` 40–46, `/login` 62–64; now superseded by Sprint 33). `qa:live-preflight` reported four BLOCKED prerequisites and 10 UNPROVEN flows; on 2026-11-24 a device is attached so `android-device` is READY and three remain BLOCKED. `--run-local` gates the credential-free build/guard/E2E/baseline checks. Physical-device and live-network proof **NOT claimed**. | `sprints/sprint_31_cross_device.md`, `docs/evidence/2026-11-22-cross-device.md`, `docs/evidence/live-proof-pack.md`, `docs/evidence/2026-11-24-verification-and-secret-boundaries.md` |
@@ -220,8 +229,8 @@ remote. The published tag is not moved. The owner's exact `TAG v1.18.0` instruct
 | Lighthouse desktop Performance (Sprint 33; user decision 2026-11-23) | `npm run perf:lighthouse` desktop preset on / and /login | ✅ MET on the real local export — three consecutive runs: `/` 89/92/91 and `/login` 91/92/91; TBT 180–220 ms. No budget, timeout or threshold changed. ❌ Vercel browser production on 2026-11-23 measured `/` 65→71, `/login` 74→66 (TBT 520–760 ms, load 3.58–6.20) and is **NOT** a pass. | `docs/evidence/2026-11-23-lighthouse-80.md`, `docs/evidence/2026-11-23-vercel-access-and-live-proof.md`, `sprints/sprint_33_lighthouse_80.md` |
 | Lighthouse mobile Performance | `npx lighthouse` mobile 390px on / and /login | ❌ NOT MET — `/` 45, `/login` 46 on the final export (FCP 3.0 s, LCP 6.2 s, TBT 1.38–1.52 s). Historical mobile runs were 49/58. The 287 KB gzip framework floor and 732 KB login transfer remain binding; the 2026-11-19 decision to keep the target and mark NOT MET still stands for mobile. | `docs/evidence/2026-11-23-lighthouse-80.md`, `docs/evidence/ground-truth-2026-11-18.md §S8`, `docs/evidence/m1-followups-decisions.md` |
 | axe accessibility scan | `@axe-core/playwright` at 390px and 1280px | ✅ 0 critical, 0 serious on / and /login at both viewports. 1 moderate each: "All page content should be contained by landmarks" (7 nodes). Root-layout `role="main"` not supported by React Native View — documented as known gap. | `scripts/axe-scan.mjs` (temp) |
-| Hard-coded hex literals | `rg '#[0-9a-fA-F]{3,6}'` on app/, src/, components/, lib/, store/ | ❌ NOT MET — 233 hex literal occurrences found. DESIGN.md rule 1: "No screen may hardcode a hex." Design tokens exist in `src/design/tokens.ts` but 233 raw hex values bypass them. Migration to tokens is a significant refactoring task. | `docs/evidence/ground-truth-2026-11-18.md §S10` |
-| Strings outside t() | Manual scan of app/, components/, screens/ | ❌ NOT MET — `t()` from `src/locales/index.ts` used in 10 screen files but many hardcoded English strings remain in Text components across app/, components/, screens/. i18n migration is a significant refactoring task. | `src/locales/index.ts` |
+| Hard-coded hex literals | `node scripts/design/check-no-raw-hex.mjs` | ✅ PASS at scanner scope — 348 shipped source files scanned; raw hex is limited to token declaration files. | `docs/evidence/sprint102-kilo-report-verification.md` |
+| Strings outside t() | `npm run check:i18n` plus component AST scan | ⚠️ PARTIAL — 87 files under `app/` and `screens/` pass with zero detected visible literals outside `t()`; 37 component TSX files contain 98 visible string literals. | `docs/evidence/sprint102-kilo-report-verification.md` |
 | DESIGN.md status | `docs/design/DESIGN.md:3` | ✅ APPROVED — "Status: Approved — Stitch baseline (2026-11-17). Replaces the Phase 2 draft palette." | `docs/design/DESIGN.md` |
 | sw/fr text-expansion | Manual layout review | ⏳ NOT ASSESSED — French and Kiswahili typically 20-30% longer than English. Layouts use flexible sizing (flex-1, flex-row) but fixed containers may break. Requires Daniel review. | — |
 
@@ -282,10 +291,10 @@ offline/online without losing data.
 - Sprint 27 flipped the **settings** route to the Phase 2 screen after porting the live
   Ollama config, per-role model-status detection and `PortalSwitcher`
   (`sprints/sprint_27_phase2_settings_port.md`, `docs/evidence/phase2-settings-port.md`).
-- Still **NOT wired**: `screens/library/index.tsx` (3 hard-coded documents, fake import),
-  `screens/progress/index.tsx` (real store data but unwired) and `screens/setup/index.tsx`
-  (drops persisted setup fields). Flipping them as-is would regress M1-protected behaviour;
-  they require the same port-then-flip treatment as settings.
+- Library, Progress and Setup have code-level wiring as of Sprint 32. Library accepts
+  pasted private notes through the governed import service and lists persisted documents;
+  Setup persists subject and goal choices; Progress renders current store data without an
+  artificial delay. These are not claims of full browser/device acceptance.
 - `docs/design/DESIGN.md:3` reads `Status: Approved — Stitch baseline (2026-11-17)`.
 - Acceptance criteria: **NOT MET** (see table above). No Phase 2 evidence files existed before
   this pass; W1 evidence is now under `docs/evidence/wave1-*.md`.
@@ -324,7 +333,9 @@ offline/online without losing data.
 - Live-network round-trips (real hosted provider through the deployed proxy, cloud Supabase, and
   a physical Ollama endpoint) are not proven. M1's proofs mock only the network edge.
 - Momentum/trend persistence cross-device round-trip is not proven.
-- Phase 2 screens are dead code; commerce/payments remain archived (`archive/lib/commerce`).
+- Phase 2 acceptance remains incomplete; Library/Setup/Progress wiring is implemented at
+  code level, while desktop route/hover proof and other acceptance requirements remain open.
+  Commerce/payments remain archived (`archive/lib/commerce`).
 
 ## Blocked (outside the repo)
 

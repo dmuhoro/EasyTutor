@@ -18,6 +18,28 @@ describe('Roadmap Persistence & Task Progress Sync Flow', () => {
     });
   });
 
+  it('clears setup choices when learner or profile ownership changes', () => {
+    useRoadmapStore.setState({
+      userId: 'learner-a',
+      profileId: 'profile-a',
+      subjectId: 'hs-math',
+      setupGoal: 'Pass mathematics',
+    });
+
+    useRoadmapStore.getState().setUserId('learner-b');
+    expect(useRoadmapStore.getState().subjectId).toBeNull();
+    expect(useRoadmapStore.getState().setupGoal).toBeNull();
+
+    useRoadmapStore.setState({
+      profileId: 'profile-a',
+      subjectId: 'uni-physics',
+      setupGoal: 'Study mechanics',
+    });
+    useRoadmapStore.getState().setProfileId('profile-b');
+    expect(useRoadmapStore.getState().subjectId).toBeNull();
+    expect(useRoadmapStore.getState().setupGoal).toBeNull();
+  });
+
   it('persists free-form roadmap and syncs checked tasks to learning_goals', async () => {
     const store = useRoadmapStore.getState();
     const topic = 'Quantum Computing Basics';

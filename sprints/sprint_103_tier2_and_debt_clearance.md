@@ -1,0 +1,52 @@
+# Sprint 103 — Close remaining cross-device and tracked debt
+
+Date: 2026-12-02. This spec precedes implementation for the open G-15/G-18/
+G-19/G-23 items and partial G-24/G-26/G-27/G-28 work identified in the
+Completion Tracker.
+
+## Objective
+
+Close credential-free, engineering-controlled parts of G-15, G-18, G-19, and
+G-23, then reduce and accurately measure remaining G-24/G-26/G-27/G-28 debt.
+Never represent device, browser, visual review, or live-data proof as passed
+without that proof.
+
+## Acceptance
+
+1. Desktop route ownership is explicit and routed; desktop pointer/keyboard
+   interactions and minimum layout constraints have automated evidence. If
+   proprietary Stitch designs are unavailable, document that limitation and
+   close only the code-verifiable portion of G-15.
+2. The PWA installability score is reproducible, manifest screenshots meet
+   platform requirements, and installability is tested from the built export.
+3. Interactive controls expose accessible names/roles/states and meet an
+   enforced 44 CSS px touch target on learner-facing screens. Automated checks
+   cover the actual shipped component path; visual/assistive-technology checks
+   are separately identified.
+4. Duplicate route families have one canonical owner or an explicit compatibility
+   redirect; dead routes are archived with history preserved.
+5. G-24/G-26/G-27/G-28 are remeasured, reduced with scoped changes, and left
+   open only where remaining work is accurately identified.
+6. Update `docs/COMPLETION_TRACKER.md`, `STATUS.md`, `CHANGELOG.md`, sprint and
+   evidence records. Full verification is run on the final worktree.
+
+## Guardrails
+
+- Preserve current uncommitted Sprint 102 verification changes.
+- No new `any`; no UI database calls; governed ownership and portal rules apply.
+- Do not invent an empty or simulated network/device metric to satisfy a debt
+  count. Fail closed or expose unavailable state.
+- Archive duplicate screens using `git mv`; retain behavior only through an
+  explicitly tested canonical route/redirect.
+
+## Layer 1 — route ownership and screen wiring
+
+- `app/settings.tsx` owns `screens/settings/index.tsx`.
+- `/library` and `/progress` are tabs backed by `screens/tabs/library.tsx` and
+  `screens/tabs/progress.tsx`.
+- `/setup-wizard` is backed by `screens/setup-wizard/index.tsx`.
+- The five unreferenced duplicates were moved to `archive/screens/` with
+  `git mv`. The real setup wizard now persists its goal to the local roadmap
+  store; route tests cover setup completion and all canonical owners.
+- Targeted verification: 14 tests across six files passed; typecheck and
+  architecture boundary validation passed.
