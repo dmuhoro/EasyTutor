@@ -6,7 +6,7 @@ export type AppLogEvent = {
   id: string;
   type: LogType;
   message: string;
-  metadata?: Record<string, any>;
+  metadata?: Record<string, unknown>;
   timestamp: string;
   sessionId: string;
   userId?: string;
@@ -32,16 +32,17 @@ export function setLogContext(ctx: { userId?: string | null; sessionId?: string 
  * Structured error logging for Supabase and other API errors
  * Provides consistent error format with message, code, details, hint, and stack
  */
-export const logError = (context: string, error: any): void => {
+export const logError = (context: string, error: unknown): void => {
+  const e = (typeof error === 'object' && error !== null ? error : {}) as Record<string, unknown>;
   const errorInfo = {
-    message: error?.message,
-    code: error?.code,
-    details: error?.details,
-    hint: error?.hint,
-    stack: error?.stack,
+    message: e.message,
+    code: e.code,
+    details: e.details,
+    hint: e.hint,
+    stack: e.stack,
     // Additional Supabase-specific fields
-    status: error?.status,
-    statusText: error?.statusText,
+    status: e.status,
+    statusText: e.statusText,
   };
   
   console.error(`[ERROR] [${context}]`, errorInfo);
@@ -50,13 +51,13 @@ export const logError = (context: string, error: any): void => {
   void logEvent('ERROR', context, errorInfo);
 };
 
-export async function logEvent(type: LogType, message: string, metadata?: Record<string, any>): Promise<void> {
+export async function logEvent(type: LogType, message: string, metadata?: object): Promise<void> {
   const safeMetadata = sanitizeForJson(metadata);
   const event: AppLogEvent = {
     id: makeId(),
     type,
     message,
-    metadata: safeMetadata,
+    metadata: safeMetadata as AppLogEvent['metadata'],
     timestamp: new Date().toISOString(),
     sessionId,
     userId,
@@ -82,7 +83,7 @@ export async function logEvent(type: LogType, message: string, metadata?: Record
   }
 }
 
-function sanitizeForJson(value: any, seen = new WeakSet<object>()): any {
+function sanitizeForJson(value: unknown, seen = new WeakSet<object>()): unknown {
   if (value === undefined) return undefined;
   if (value === null) return null;
   if (value instanceof Error) {

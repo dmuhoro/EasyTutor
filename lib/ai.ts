@@ -41,7 +41,7 @@ Keep it:
 
     console.log('[AI] generating explanation', { topicTitle, masteryLevel });
     
-    const cached = getMemoryCachedResponse(prompt);
+    const cached = getMemoryCachedResponse(prompt) as string | null;
     if (cached) {
       console.log('[CACHE HIT]');
       return cached;
@@ -88,7 +88,7 @@ export const logAIEvent = async ({
 }: {
   userId: string;
   type: string;
-  payload: any;
+  payload: Record<string, unknown>;
 }) => {
   try {
     const supabase = getSupabaseClient();

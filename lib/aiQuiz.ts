@@ -150,7 +150,7 @@ export const safeParseQuizArray = (raw: string): AIQuizQuestion[] => {
 
     if (!Array.isArray(parsed)) return [];
 
-    return parsed.map((q: any) => safeParseQuiz(JSON.stringify(q))).filter(Boolean) as AIQuizQuestion[];
+    return parsed.map((q: unknown) => safeParseQuiz(JSON.stringify(q))).filter(Boolean) as AIQuizQuestion[];
   } catch (err) {
     console.error('[BATCH PARSE ERROR]', err);
     return [];

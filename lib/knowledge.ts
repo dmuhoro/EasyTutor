@@ -16,7 +16,7 @@ export interface StoreChunksResult {
 export interface ChunkInput {
   id?: string;
   content: string;
-  metadata?: Record<string, any>;
+  metadata?: Record<string, unknown>;
 }
 
 export interface StoreChunksOptions {

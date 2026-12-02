@@ -91,7 +91,7 @@ export interface LearningRecommendation {
   recommendation_type: LearningRecommendationType;
   priority: number;
   confidence_score: number;
-  metadata: Record<string, any>;
+  metadata: Record<string, unknown>;
 }
 
 export interface StudentLearningDashboard {
