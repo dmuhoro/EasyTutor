@@ -78,6 +78,8 @@ without that proof.
 - Added shared 44×44 CSS px minimums for rendered web links, buttons, and
   form controls. Desktop Playwright checks every visible control on `/login`.
 - Verification: desktop Chromium interaction/target test passes at 1280×800.
-- Partial: this does not inspect native iOS/Android targets or every learner
-  screen; the known moderate landmark finding still requires a full live-route
-  accessibility pass.
+- Added named regions to root-level status banners. Axe waits for hydration and
+  reports 0 violations across 48 checks of `/`, login, study, and quiz at
+  360/390/768/1280 px.
+- Partial: native iOS/Android targets, every learner route, and native
+  assistive-technology review remain unverified.

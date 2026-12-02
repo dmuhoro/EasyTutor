@@ -1,4 +1,4 @@
-import { View } from 'react-native';
+import { Text, View } from 'react-native';
 import { Skeleton } from './ui/Skeleton';
 
 /**
@@ -11,9 +11,11 @@ export function AppSkeleton() {
     <View
       testID="app-skeleton"
       accessibilityLabel="Loading EasyTutor"
+      aria-labelledby="app-skeleton-label"
       accessibilityRole="progressbar"
       className="flex-1 bg-surface-bg px-5 pt-14"
     >
+      <Text nativeID="app-skeleton-label" className="sr-only">Loading EasyTutor</Text>
       {/* Header */}
       <View className="flex-row items-center justify-between">
         <Skeleton width={128} height={28} rounded="lg" />

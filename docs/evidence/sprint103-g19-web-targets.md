@@ -12,7 +12,12 @@ route at 1280×800, collects every visible link, button, and form control, and
 asserts both dimensions are at least 44 px. It also checks hover, keyboard
 focus, and horizontal overflow. Result: 1/1 passed.
 
-Scope remains partial: this proof does not measure other learner routes or
-native iOS/Android touch targets. The one moderate axe landmark finding is not
-closed by the sizing rule and remains open pending a fresh route-level scan and
-safe DOM landmark remediation.
+The axe browser suite now waits for the transient boot skeleton to detach and
+checks the hydrated page. Root-level offline, embedding, and profile-error
+banners have named `region` landmarks. Axe waits for the app skeleton to detach,
+then audits `/`, login, study, and quiz across the 360, 390, 768, and 1280 px
+viewport set. All **48 Playwright cases passed with zero axe violations**.
+
+Scope remains partial: the axe suite covers four route surfaces, not every
+learner route; the 44 px target test covers visible login controls only. Native
+iOS/Android touch targets and assistive-technology review remain open.

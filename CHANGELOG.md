@@ -7,8 +7,10 @@
   checks for the exported files. Browser/device install UI and Lighthouse PWA
   score remain unmeasured.
 - Enforced a 44×44 CSS px minimum for web links, buttons, and form controls.
-  Desktop Playwright now checks all visible controls on the login route;
-  learner-route and native-device coverage remains open.
+  Desktop Playwright checks all visible login controls. Named root-level
+  status-banner landmarks and hydrated-route waits reduced axe violations to
+  zero across 48 checks of `/`, login, study, and quiz at 360/390/768/1280 px.
+  Native-device coverage remains open.
 
 Independent verification of the merged KiloCode tiers found that some report
 claims overstated the code behavior or scanner coverage. Corrections are in

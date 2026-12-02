@@ -36,10 +36,12 @@ Production browser Lighthouse on this host was **below 80** (`/` 65→71, `/logi
 
 **Sprint 103 progress (2026-12-02):** G-18 now has real narrow/wide screenshots,
 an exported-artifact installability audit, CI and mobile browser asset checks.
-G-19 now enforces 44×44 CSS px minimum web targets and has desktop login-route
-Playwright proof. Neither physical-device PWA installation nor native touch
-targets / all learner routes are proven; the moderate axe landmark issue remains
-open. See `docs/evidence/sprint103-g18-pwa-installability.md` and
+G-19 now enforces 44×44 CSS px minimum web targets; desktop Playwright proves
+login target sizes, and axe reports zero violations across 48 checks of `/`,
+login, study, and quiz at 360/390/768/1280 px. Physical-device PWA installation,
+native touch targets, complete route coverage, and native assistive-technology
+review are not proven. See
+`docs/evidence/sprint103-g18-pwa-installability.md` and
 `docs/evidence/sprint103-g19-web-targets.md`.
 
 > This file was rewritten in W1-0. Older per-sprint gate numbers in `sprints/` and
@@ -236,7 +238,7 @@ remote. The published tag is not moved. The owner's exact `TAG v1.18.0` instruct
 | No-backend smoke (W1-5) | `npm run e2e:smoke` | ✅ 9/9 (53.2 s) — login render, deep links (high_school/university/self_directed), SPA fallback reload (200), confirmation path, PWA manifest/SW/icons at 390px mobile against local Supabase |
 | Lighthouse desktop Performance (Sprint 33; user decision 2026-11-23) | `npm run perf:lighthouse` desktop preset on / and /login | ✅ MET on the real local export — three consecutive runs: `/` 89/92/91 and `/login` 91/92/91; TBT 180–220 ms. No budget, timeout or threshold changed. ❌ Vercel browser production on 2026-11-23 measured `/` 65→71, `/login` 74→66 (TBT 520–760 ms, load 3.58–6.20) and is **NOT** a pass. | `docs/evidence/2026-11-23-lighthouse-80.md`, `docs/evidence/2026-11-23-vercel-access-and-live-proof.md`, `sprints/sprint_33_lighthouse_80.md` |
 | Lighthouse mobile Performance | `npx lighthouse` mobile 390px on / and /login | ❌ NOT MET — `/` 45, `/login` 46 on the final export (FCP 3.0 s, LCP 6.2 s, TBT 1.38–1.52 s). Historical mobile runs were 49/58. The 287 KB gzip framework floor and 732 KB login transfer remain binding; the 2026-11-19 decision to keep the target and mark NOT MET still stands for mobile. | `docs/evidence/2026-11-23-lighthouse-80.md`, `docs/evidence/ground-truth-2026-11-18.md §S8`, `docs/evidence/m1-followups-decisions.md` |
-| axe accessibility scan | `@axe-core/playwright` at 390px and 1280px | ✅ 0 critical, 0 serious on / and /login at both viewports. 1 moderate each: "All page content should be contained by landmarks" (7 nodes). Root-layout `role="main"` not supported by React Native View — documented as known gap. | `scripts/axe-scan.mjs` (temp) |
+| axe accessibility scan | `@axe-core/playwright` on hydrated exported routes at 360/390/768/1280 px | ✅ 0 violations in 48 checks across `/`, login, study, and quiz; root status banners are named regions and the check waits for the transient shell skeleton to leave. Native screen-reader review remains unmeasured. | `tests/e2e/axe-a11y.test.ts`, `docs/evidence/sprint103-g19-web-targets.md` |
 | Hard-coded hex literals | `node scripts/design/check-no-raw-hex.mjs` | ✅ PASS at scanner scope — 348 shipped source files scanned; raw hex is limited to token declaration files. | `docs/evidence/sprint102-kilo-report-verification.md` |
 | Strings outside t() | `npm run check:i18n` plus component AST scan | ⚠️ PARTIAL — 87 files under `app/` and `screens/` pass with zero detected visible literals outside `t()`; 37 component TSX files contain 98 visible string literals. | `docs/evidence/sprint102-kilo-report-verification.md` |
 | DESIGN.md status | `docs/design/DESIGN.md:3` | ✅ APPROVED — "Status: Approved — Stitch baseline (2026-11-17). Replaces the Phase 2 draft palette." | `docs/design/DESIGN.md` |

@@ -325,7 +325,7 @@ export default function RootLayout() {
         <StatusBar style={isDarkChrome ? 'light' : 'dark'} />
       {/* Offline mode banner */}
       {isOfflineMode && (
-        <View className="absolute top-0 left-0 right-0 z-50 px-5 pt-14">
+        <View role="region" aria-label={t('ld')} className="absolute top-0 left-0 right-0 z-50 px-5 pt-14">
           <View className="bg-legacy-amber-bright/10 border border-legacy-amber-bright/20 rounded-2xl px-4 py-3 flex-row items-center">
             <Ionicons name="cloud-offline" size={14} color={LEGACY_COLORS.amber} />
             <Text className="text-legacy-amber-bright font-bold font-syne text-[10px] uppercase tracking-widest flex-1 ml-2">
@@ -335,7 +335,7 @@ export default function RootLayout() {
         </View>
       )}
       {showEmbeddingWarning && !isOfflineMode && !profileError && (
-        <View className="absolute top-0 left-0 right-0 z-50 px-5 pt-14">
+        <View role="region" aria-label={t('gw')} className="absolute top-0 left-0 right-0 z-50 px-5 pt-14">
           <View className="bg-legacy-amber-bright/10 border border-legacy-amber-bright/20 rounded-2xl px-4 py-3 flex-row items-center justify-between">
             <Text className="text-legacy-amber-bright font-bold font-syne text-[10px] uppercase tracking-widest flex-1 pr-3">
               {t('gw')}
@@ -347,7 +347,7 @@ export default function RootLayout() {
         </View>
       )}
       {session?.user?.id && profileError && (
-        <View className="absolute top-0 left-0 right-0 z-50 px-5 pt-14">
+        <View role="region" aria-label={profileError} className="absolute top-0 left-0 right-0 z-50 px-5 pt-14">
           <View className="bg-legacy-red950 border border-legacy-red700 rounded-2xl px-4 py-3 flex-row items-center justify-between">
             <Text className="text-legacy-rose300 font-bold font-syne text-[10px] uppercase tracking-widest flex-1 pr-3">
               {profileError}

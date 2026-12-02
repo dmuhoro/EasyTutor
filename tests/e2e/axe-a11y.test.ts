@@ -15,9 +15,10 @@ test.describe('axe accessibility audit', () => {
       test(`axe: ${route} at ${vp.label}`, async ({ page }) => {
         await page.setViewportSize({ width: vp.width, height: vp.height });
         await page.goto(`http://localhost:3000${route}`, { waitUntil: 'domcontentloaded' });
+        await page.locator('[data-testid="app-skeleton"]').waitFor({ state: 'detached', timeout: 15_000 });
+        await page.getByRole('main').waitFor({ state: 'visible', timeout: 15_000 });
         const results = await new AxeBuilder({ page }).analyze();
-        const violations = results.violations.filter(v => v.impact === 'serious' || v.impact === 'critical');
-        expect(violations).toEqual([]);
+        expect(results.violations).toEqual([]);
       });
     }
   }
