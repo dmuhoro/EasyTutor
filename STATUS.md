@@ -34,6 +34,15 @@ Production browser Lighthouse on this host was **below 80** (`/` 65→71, `/logi
 
 **Verification update (2026-12-02):** KiloCode's PRs #118–#120 are merged. Their exact main SHA `d34fa02` has GitHub Actions CI run `46744748481` green (build, RLS matrix, real stack). Independent local verification after corrective changes is recorded in `docs/evidence/sprint102-kilo-report-verification.md`; current worktree is uncommitted and is not covered by that remote CI run.
 
+**Sprint 104 local verification (2026-12-02):** G-27's live runtime metrics were
+corrected to report observed connectivity and explicit unknowns for unavailable
+hardware/resource measurements. Local model/cache misses and unsupported offline
+operations fail closed instead of returning synthesized learning content. Full
+gates passed: typecheck, lint (0 errors / 106 warnings), Vitest (137 files / 756
+tests), architecture, QA runner and Expo web export. `lint:cycles` remains at 13
+orphan warnings. See `docs/evidence/sprint104-g27-truthful-runtime.md`. G-27
+remains partial because broader semantic debt-marker cleanup is not yet complete.
+
 **Sprint 103 progress (2026-12-02):** G-18 now has real narrow/wide screenshots,
 an exported-artifact installability audit, CI and mobile browser asset checks.
 G-19 now enforces 44×44 CSS px minimum web targets; desktop Playwright proves

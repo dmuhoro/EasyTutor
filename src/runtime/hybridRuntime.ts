@@ -7,7 +7,6 @@
  * NON-NEGOTIABLE: ALL inference requests route through this engine.
  */
 
-import { PortalType } from '../types/canonical';
 import { RuntimeGovernor } from './runtimeGovernor';
 import { InferencePolicyEngine } from './inferencePolicyEngine';
 import { ExecutionBudgetManager } from './executionBudgetManager';
@@ -15,7 +14,6 @@ import { RuntimeScheduler } from './runtimeScheduler';
 import { CognitiveExecutionGraph } from './cognitiveExecutionGraph';
 import { Telemetry } from '../observability/telemetry';
 import type {
-  RuntimeExecution,
   RuntimeRequest,
   RuntimeResult,
   RuntimeTelemetry,
@@ -70,9 +68,9 @@ export class HybridRuntime {
     // 6. TELEMETRY: Emit runtime telemetry
     const telemetry: RuntimeTelemetry = {
       execution_time: Date.now() - startTime,
-      memory_used: result.memory_used || 0,
-      battery_impact: result.battery_impact || 0,
-      network_used: execution.execution_mode !== 'offline',
+      memory_used: result.memory_used,
+      battery_impact: result.battery_impact,
+      network_used: null,
       cache_hit: result.cache_hit || false,
       fallback_triggered: result.fallback_used || false,
     };
@@ -102,8 +100,8 @@ export class HybridRuntime {
   async getRuntimeStatus(): Promise<{
     active_executions: number;
     queue_depth: number;
-    memory_pressure: number;
-    battery_level: number;
+    memory_pressure: number | null;
+    battery_level: number | null;
     network_status: 'online' | 'offline' | 'degraded';
   }> {
     const network = await this.policyEngine.getNetworkStatus();

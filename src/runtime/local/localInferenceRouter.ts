@@ -12,23 +12,32 @@ export interface InferenceRoute {
   engine: string;
   priority: number;
   capabilities: string[];
-  performance_score: number;
+  performance_score: number | null;
 }
 
 export class LocalInferenceRouter {
   private inferenceEngine = new LocalInferenceEngine();
   private routes: InferenceRoute[] = [
     {
-      engine: 'local_inference',
+      engine: 'offline_cache',
       priority: 1,
-      capabilities: ['lesson', 'quiz', 'reasoning', 'assessment'],
-      performance_score: 0.8,
+      capabilities: ['lesson', 'quiz', 'reasoning'],
+      performance_score: null,
     },
   ];
 
   async routeInference(execution: RuntimeExecution): Promise<LocalInferenceResult> {
     // Determine request type from execution
     const request = this.buildInferenceRequest(execution);
+    if (!request) {
+      return {
+        success: false,
+        data: { error: 'No installed local model handles this operation.' },
+        confidence: null,
+        source: 'fallback',
+        processing_time: 0,
+      };
+    }
 
     // Find best route
     const bestRoute = this.selectBestRoute(request);
@@ -36,8 +45,8 @@ export class LocalInferenceRouter {
     if (!bestRoute) {
       return {
         success: false,
-        data: { error: 'No suitable inference route found' },
-        confidence: 0,
+        data: { error: 'No cached local content or installed local model is available for this request.' },
+        confidence: null,
         source: 'fallback',
         processing_time: 0,
       };
@@ -52,17 +61,18 @@ export class LocalInferenceRouter {
     return this.routeInference(execution);
   }
 
-  private buildInferenceRequest(execution: RuntimeExecution): LocalInferenceRequest {
+  private buildInferenceRequest(execution: RuntimeExecution): LocalInferenceRequest | null {
     // Map runtime execution to inference request
     const type = this.mapExecutionToType(execution.operation);
+    if (!type) return null;
 
     // Normalize learner profile to expected shape with sensible defaults
-    const lp = execution.learner_profile as Record<string, any> | undefined;
+    const lp = execution.learner_profile;
     const learner_profile = lp
       ? {
           skill_level: typeof lp.skill_level === 'number' ? lp.skill_level : 0,
           learning_style: typeof lp.learning_style === 'string' ? lp.learning_style : 'unknown',
-          preferences: Array.isArray(lp.preferences) ? lp.preferences : [],
+          preferences: Array.isArray(lp.preferences) ? lp.preferences.filter((item): item is string => typeof item === 'string') : [],
         }
       : undefined;
 
@@ -74,13 +84,13 @@ export class LocalInferenceRouter {
     };
   }
 
-  private mapExecutionToType(operation?: string): 'lesson' | 'quiz' | 'reasoning' | 'assessment' {
+  private mapExecutionToType(operation?: string): LocalInferenceRequest['type'] | null {
     const op = operation || '';
     if (op.includes('lesson')) return 'lesson';
     if (op.includes('quiz')) return 'quiz';
     if (op.includes('reasoning') || op.includes('explain')) return 'reasoning';
     if (op.includes('assess')) return 'assessment';
-    return 'lesson'; // Default
+    return null;
   }
 
   private selectBestRoute(request: LocalInferenceRequest): InferenceRoute | null {
@@ -93,8 +103,8 @@ export class LocalInferenceRouter {
 
     // Select route with highest priority and performance
     return capableRoutes.reduce((best, current) => {
-      const bestScore = best.priority * best.performance_score;
-      const currentScore = current.priority * current.performance_score;
+      const bestScore = best.priority * (best.performance_score ?? 0);
+      const currentScore = current.priority * (current.performance_score ?? 0);
 
       return currentScore > bestScore ? current : best;
     });
@@ -108,7 +118,9 @@ export class LocalInferenceRouter {
     const route = this.routes.find(r => r.engine === engine);
     if (route) {
       // Update with exponential moving average
-      route.performance_score = route.performance_score * 0.9 + performanceScore * 0.1;
+      route.performance_score = route.performance_score === null
+        ? performanceScore
+        : route.performance_score * 0.9 + performanceScore * 0.1;
     }
   }
 
@@ -132,35 +144,25 @@ export class LocalInferenceRouter {
 
   async getRoutingAnalytics(): Promise<{
     total_routes: number;
-    route_performance: Record<string, number>;
+    route_performance: Record<string, number | null>;
     request_distribution: Record<string, number>;
   }> {
-    const routePerformance: Record<string, number> = {};
+    const routePerformance: Record<string, number | null> = {};
     this.routes.forEach(route => {
       routePerformance[route.engine] = route.performance_score;
     });
 
-    // Mock request distribution
-    const requestDistribution = {
-      lesson: 45,
-      quiz: 30,
-      reasoning: 20,
-      assessment: 5,
-    };
-
     return {
       total_routes: this.routes.length,
       route_performance: routePerformance,
-      request_distribution: requestDistribution,
+      request_distribution: {},
     };
   }
 
   async optimizeRouting(): Promise<void> {
-    // Analyze routing patterns and optimize route priorities
-    const analytics = await this.getRoutingAnalytics();
-
-    // Adjust priorities based on performance
+    // Only routes with measured performance may have priorities adjusted.
     this.routes.forEach(route => {
+      if (route.performance_score === null) return;
       if (route.performance_score < 0.5) {
         route.priority = Math.max(1, route.priority - 1);
       } else if (route.performance_score > 0.8) {
@@ -172,10 +174,10 @@ export class LocalInferenceRouter {
     this.routes.sort((a, b) => b.priority - a.priority);
   }
 
-  async testRoute(route: InferenceRoute, testRequest: LocalInferenceRequest): Promise<{
+  async testRoute(_route: InferenceRoute, testRequest: LocalInferenceRequest): Promise<{
     success: boolean;
     response_time: number;
-    confidence: number;
+    confidence: number | null;
   }> {
     const startTime = Date.now();
 
@@ -188,11 +190,11 @@ export class LocalInferenceRouter {
         response_time: responseTime,
         confidence: result.confidence,
       };
-    } catch (error) {
+    } catch {
       return {
         success: false,
         response_time: Date.now() - startTime,
-        confidence: 0,
+        confidence: null,
       };
     }
   }

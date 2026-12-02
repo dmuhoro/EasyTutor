@@ -1,52 +1,42 @@
 /**
- * DEVICE PROFILER
- *
- * Profiles device capabilities for runtime optimization.
- * Monitors device state and adjusts runtime behavior.
+ * Reports device facts that the current Expo platform can actually observe.
+ * Hardware and process-resource metrics are unavailable without a native
+ * device-info adapter; absence is represented as null, never a sample value.
  */
 
 import { Dimensions, Platform } from 'react-native';
 
-// Guard: react-native-device-info is only available in native Expo environments.
-// In tests (Node.js) or web builds the module is absent — we fall back to a safe stub.
-let DeviceInfo: any;
-try {
-   
-  DeviceInfo = require('react-native-device-info');
-  // Handle both default and named exports
-  if (DeviceInfo?.default) DeviceInfo = DeviceInfo.default;
-} catch {
-  DeviceInfo = {
-    getTotalMemory: async () => 4 * 1024 * 1024 * 1024,
-    getFreeDiskStorage: async () => 10 * 1024 * 1024 * 1024,
-    getTotalDiskStorage: async () => 32 * 1024 * 1024 * 1024,
-    getBatteryLevel: async () => 0.8,
-    isBatteryCharging: async () => true,
-    getProcessorCount: async () => 4,
-  };
+interface NetInfoState {
+  isConnected: boolean | null;
+  isInternetReachable: boolean | null;
+  type: string;
+  details?: { isConnectionExpensive?: boolean } | null;
 }
 
+type KnownOrUnknown<T> = T | 'unknown';
+
 export interface DeviceCapabilities {
-  platform: 'ios' | 'android';
+  platform: 'ios' | 'android' | 'web' | 'other';
   memory: {
-    total: number; // MB
-    available: number; // MB
-    low_memory: boolean;
+    total: number | null;
+    available: number | null;
+    low_memory: boolean | null;
   };
   storage: {
-    total: number; // MB
-    available: number; // MB
-    low_storage: boolean;
+    total: number | null;
+    available: number | null;
+    low_storage: boolean | null;
   };
   battery: {
-    level: number; // 0-1
-    charging: boolean;
-    low_power: boolean;
+    level: number | null;
+    charging: boolean | null;
+    low_power: boolean | null;
   };
   network: {
-    type: 'wifi' | 'cellular' | 'none';
-    speed: 'fast' | 'slow' | 'unknown';
-    metered: boolean;
+    status: 'online' | 'offline' | 'unknown';
+    type: KnownOrUnknown<'wifi' | 'cellular' | 'none'>;
+    speed: 'unknown';
+    metered: boolean | null;
   };
   screen: {
     width: number;
@@ -55,9 +45,9 @@ export interface DeviceCapabilities {
     orientation: 'portrait' | 'landscape';
   };
   performance: {
-    cpu_cores: number;
-    gpu_available: boolean;
-    inference_capable: boolean;
+    cpu_cores: number | null;
+    gpu_available: boolean | null;
+    inference_capable: boolean | null;
   };
 }
 
@@ -71,177 +61,111 @@ export interface DeviceProfile {
     prefetch_limited: boolean;
   };
   last_updated: string;
-  // Convenience top-level fields for compatibility
   memoryTotal?: number;
-  batteryLevel?: number; // 0-100
-  memoryClass?: 'low' | 'medium' | 'high';
-  processorClass?: 'low' | 'medium' | 'high';
+  batteryLevel?: number;
+  memoryClass?: 'low' | 'medium' | 'high' | 'unknown';
+  processorClass?: 'low' | 'medium' | 'high' | 'unknown';
 }
 
 export class DeviceProfiler {
   private profile: DeviceProfile | null = null;
-  private readonly PROFILE_CACHE_TIME = 30000; // 30 seconds
+  private readonly profileCacheMs = 30_000;
+
+  constructor(
+    private readonly readNetworkState: () => Promise<NetInfoState> = async () => {
+      const { default: netInfo } = await import('@react-native-community/netinfo');
+      return netInfo.fetch();
+    },
+  ) {}
 
   async getDeviceProfile(): Promise<DeviceProfile> {
-    // Return cached profile if recent
-    if (this.profile && this.isProfileRecent()) {
+    if (this.profile && Date.now() - Date.parse(this.profile.last_updated) < this.profileCacheMs) {
       return this.profile;
     }
 
-    // Generate new profile
     const capabilities = await this.assessCapabilities();
-    const optimizationHints = this.generateOptimizationHints(capabilities);
+    const memoryTotal = capabilities.memory.total;
+    const batteryLevel = capabilities.battery.level;
+    const cpuCores = capabilities.performance.cpu_cores;
 
     this.profile = {
       capabilities,
-      optimization_hints: optimizationHints,
+      optimization_hints: {
+        // Unknown capacity is not evidence that the device is healthy.
+        prefer_offline: memoryTotal === null || capabilities.battery.low_power !== false || capabilities.network.status !== 'online',
+        reduce_quality: memoryTotal === null || memoryTotal < 4096,
+        limit_concurrency: cpuCores === null || cpuCores < 4,
+        cache_aggressively: capabilities.storage.available !== null && capabilities.storage.available > 2048,
+        prefetch_limited: capabilities.battery.low_power !== false || capabilities.network.metered !== false || capabilities.network.status !== 'online',
+      },
       last_updated: new Date().toISOString(),
-      memoryTotal: capabilities.memory.total,
-      batteryLevel: Math.round(capabilities.battery.level * 100),
-      memoryClass: capabilities.memory.total < 2048 ? 'low' : capabilities.memory.total < 4096 ? 'medium' : 'high',
-      processorClass: capabilities.performance.cpu_cores <= 2 ? 'low' : capabilities.performance.cpu_cores <= 4 ? 'medium' : 'high',
+      ...(memoryTotal === null ? {} : { memoryTotal }),
+      ...(batteryLevel === null ? {} : { batteryLevel: Math.round(batteryLevel * 100) }),
+      memoryClass: memoryTotal === null ? 'unknown' : memoryTotal < 2048 ? 'low' : memoryTotal < 4096 ? 'medium' : 'high',
+      processorClass: cpuCores === null ? 'unknown' : cpuCores <= 2 ? 'low' : cpuCores <= 4 ? 'medium' : 'high',
     };
 
     return this.profile;
   }
 
-  // Backwards-compatible alias used across the runtime
   async getProfile(): Promise<DeviceProfile> {
     return this.getDeviceProfile();
   }
 
-  private isProfileRecent(): boolean {
-    if (!this.profile) return false;
-
-    const lastUpdate = new Date(this.profile.last_updated).getTime();
-    const now = Date.now();
-
-    return (now - lastUpdate) < this.PROFILE_CACHE_TIME;
-  }
-
   private async assessCapabilities(): Promise<DeviceCapabilities> {
-    // Get basic device info
-    const platform = Platform.OS as 'ios' | 'android';
-    const totalMemory = await DeviceInfo.getTotalMemory() / (1024 * 1024); // MB
-    const freeStorage = await DeviceInfo.getFreeDiskStorage() / (1024 * 1024); // MB
-    const totalStorage = await DeviceInfo.getTotalDiskStorage() / (1024 * 1024); // MB
-    const batteryLevel = await DeviceInfo.getBatteryLevel();
-    const isCharging = await DeviceInfo.isBatteryCharging();
-    const cpuCores = await DeviceInfo.getProcessorCount();
+    const { width, height, scale } = Dimensions.get('window');
+    let networkState: NetInfoState | null = null;
+    try {
+      networkState = await this.readNetworkState();
+    } catch {
+      // Connectivity is unavailable. Policy consumers treat this as unknown.
+    }
 
-    // Screen dimensions
-    const { width, height } = Dimensions.get('window');
-    const pixelRatio = Dimensions.get('window').scale;
-
-    // Network type (mock - would use NetInfo)
-    const networkType = 'wifi'; // Mock
-    const networkSpeed = 'fast'; // Mock
+    const isDisconnected = networkState?.isConnected === false || networkState?.isInternetReachable === false;
+    const isConnected = networkState?.isConnected === true && networkState?.isInternetReachable === true;
+    const networkType = networkState?.type;
+    const metered = networkState?.details && 'isConnectionExpensive' in networkState.details
+      ? networkState.details.isConnectionExpensive
+      : null;
+    const platform = Platform.OS === 'ios' || Platform.OS === 'android' || Platform.OS === 'web'
+      ? Platform.OS
+      : 'other';
 
     return {
       platform,
-      memory: {
-        total: totalMemory,
-        available: totalMemory * 0.7, // Mock available memory
-        low_memory: totalMemory < 2048, // Less than 2GB
-      },
-      storage: {
-        total: totalStorage,
-        available: freeStorage,
-        low_storage: freeStorage < 1024, // Less than 1GB
-      },
-      battery: {
-        level: batteryLevel,
-        charging: isCharging,
-        low_power: batteryLevel < 0.2 && !isCharging,
-      },
+      memory: { total: null, available: null, low_memory: null },
+      storage: { total: null, available: null, low_storage: null },
+      battery: { level: null, charging: null, low_power: null },
       network: {
-        type: networkType as 'wifi' | 'cellular' | 'none',
-        speed: networkSpeed as 'fast' | 'slow' | 'unknown',
-        metered: false, // Mock
+        status: isDisconnected ? 'offline' : isConnected ? 'online' : 'unknown',
+        type: networkType === 'wifi' || networkType === 'cellular' || networkType === 'none' ? networkType : 'unknown',
+        // NetInfo does not report throughput. Do not infer it from transport type.
+        speed: 'unknown',
+        metered: typeof metered === 'boolean' ? metered : null,
       },
-      screen: {
-        width,
-        height,
-        density: pixelRatio,
-        orientation: height > width ? 'portrait' : 'landscape',
-      },
-      performance: {
-        cpu_cores: cpuCores,
-        gpu_available: platform === 'ios' || cpuCores >= 4, // Rough heuristic
-        inference_capable: totalMemory >= 4096 && cpuCores >= 4, // 4GB+ RAM and 4+ cores
-      },
-    };
-  }
-
-  private generateOptimizationHints(capabilities: DeviceCapabilities): DeviceProfile['optimization_hints'] {
-    return {
-      prefer_offline: capabilities.memory.low_memory || capabilities.battery.low_power,
-      reduce_quality: capabilities.memory.low_memory || capabilities.performance.cpu_cores < 4,
-      limit_concurrency: capabilities.memory.low_memory || capabilities.performance.cpu_cores < 2,
-      cache_aggressively: capabilities.storage.available > 2048, // More than 2GB free
-      prefetch_limited: capabilities.battery.low_power || capabilities.network.metered,
+      screen: { width, height, density: scale, orientation: height > width ? 'portrait' : 'landscape' },
+      performance: { cpu_cores: null, gpu_available: null, inference_capable: null },
     };
   }
 
   async getResourceLimits(): Promise<{
     max_concurrent_operations: number;
-    max_cache_size: number; // MB
-    max_prefetch_size: number; // MB
-    inference_timeout: number; // ms
+    max_cache_size: number;
+    max_prefetch_size: number;
+    inference_timeout: number;
   }> {
-    const profile = await this.getDeviceProfile();
-
-    let maxConcurrent = 4; // Default
-    let maxCacheSize = 500; // Default 500MB
-    let maxPrefetchSize = 100; // Default 100MB
-    let inferenceTimeout = 10000; // Default 10s
-
-    // Adjust based on memory
-    if (profile.capabilities.memory.total < 2048) {
-      maxConcurrent = 2;
-      maxCacheSize = 200;
-      maxPrefetchSize = 50;
-      inferenceTimeout = 15000;
-    } else if (profile.capabilities.memory.total < 4096) {
-      maxConcurrent = 3;
-      maxCacheSize = 300;
-      maxPrefetchSize = 75;
-      inferenceTimeout = 12000;
-    }
-
-    // Adjust based on CPU cores
-    maxConcurrent = Math.min(maxConcurrent, profile.capabilities.performance.cpu_cores);
-
-    // Adjust based on battery
-    if (profile.capabilities.battery.low_power) {
-      maxConcurrent = Math.max(1, maxConcurrent - 1);
-      maxPrefetchSize = Math.floor(maxPrefetchSize * 0.5);
-    }
-
-    // Adjust based on storage
-    maxCacheSize = Math.min(maxCacheSize, profile.capabilities.storage.available * 0.5);
-
+    // These are conservative policy ceilings, not measured device capacity.
     return {
-      max_concurrent_operations: maxConcurrent,
-      max_cache_size: maxCacheSize,
-      max_prefetch_size: maxPrefetchSize,
-      inference_timeout: inferenceTimeout,
+      max_concurrent_operations: 1,
+      max_cache_size: 0,
+      max_prefetch_size: 0,
+      inference_timeout: 12_000,
     };
   }
 
   async shouldUseOfflineMode(): Promise<boolean> {
-    const profile = await this.getDeviceProfile();
-
-    // Use offline mode if:
-    // - Low memory (prefer cached content)
-    // - Low battery (save power)
-    // - Slow network (avoid timeouts)
-    // - Metered connection (save data)
-
-    return profile.optimization_hints.prefer_offline ||
-           profile.capabilities.battery.low_power ||
-           profile.capabilities.network.speed === 'slow' ||
-           profile.capabilities.network.metered;
+    const { capabilities } = await this.getDeviceProfile();
+    return capabilities.network.status !== 'online';
   }
 
   async getOptimalSettings(): Promise<{
@@ -250,124 +174,24 @@ export class DeviceProfiler {
     quality_level: 'high' | 'medium' | 'low';
     concurrency_level: 'high' | 'medium' | 'low';
   }> {
-    const profile = await this.getDeviceProfile();
-    const limits = await this.getResourceLimits();
-
-    // Determine cache strategy
-    let cacheStrategy: 'aggressive' | 'conservative' | 'balanced' = 'balanced';
-    if (profile.optimization_hints.cache_aggressively) {
-      cacheStrategy = 'aggressive';
-    } else if (profile.capabilities.memory.low_memory) {
-      cacheStrategy = 'conservative';
-    }
-
-    // Determine prefetch strategy
-    let prefetchStrategy: 'eager' | 'lazy' | 'disabled' = 'lazy';
-    if (profile.optimization_hints.prefetch_limited) {
-      prefetchStrategy = 'disabled';
-    } else if (profile.capabilities.network.speed === 'fast' && !profile.capabilities.battery.low_power) {
-      prefetchStrategy = 'eager';
-    }
-
-    // Determine quality level
-    let qualityLevel: 'high' | 'medium' | 'low' = 'high';
-    if (profile.optimization_hints.reduce_quality) {
-      qualityLevel = profile.capabilities.memory.low_memory ? 'low' : 'medium';
-    }
-
-    // Determine concurrency level
-    let concurrencyLevel: 'high' | 'medium' | 'low' = 'medium';
-    if (limits.max_concurrent_operations >= 4) {
-      concurrencyLevel = 'high';
-    } else if (limits.max_concurrent_operations <= 2) {
-      concurrencyLevel = 'low';
-    }
-
     return {
-      cache_strategy: cacheStrategy,
-      prefetch_strategy: prefetchStrategy,
-      quality_level: qualityLevel,
-      concurrency_level: concurrencyLevel,
+      cache_strategy: 'conservative',
+      prefetch_strategy: 'disabled',
+      quality_level: 'medium',
+      concurrency_level: 'low',
     };
   }
 
-  async monitorDeviceState(): Promise<void> {
-    // Continuous monitoring of device state
-    // In a real implementation, this would set up listeners for:
-    // - Memory pressure changes
-    // - Battery level changes
-    // - Network changes
-    // - Storage changes
-
-    setInterval(async () => {
-      const newProfile = await this.getDeviceProfile();
-
-      // Check for significant changes that require re-optimization
-      if (this.hasSignificantChange(newProfile)) {
-        console.log('Device state changed significantly, re-optimizing...');
-        // Trigger re-optimization of runtime components
-      }
-    }, this.PROFILE_CACHE_TIME);
-  }
-
-  private hasSignificantChange(newProfile: DeviceProfile): boolean {
-    if (!this.profile) return true;
-
-    const old = this.profile.capabilities;
-    const new_ = newProfile.capabilities;
-
-    // Check for significant changes
-    return Math.abs(old.memory.available - new_.memory.available) > 100 || // 100MB memory change
-           Math.abs(old.battery.level - new_.battery.level) > 0.1 || // 10% battery change
-           old.network.type !== new_.network.type || // Network type change
-           old.battery.low_power !== new_.battery.low_power; // Low power mode change
-  }
-
   async getDeviceHealth(): Promise<{
-    overall_health: 'good' | 'fair' | 'poor';
+    overall_health: 'good' | 'fair' | 'poor' | 'unknown';
     issues: string[];
     recommendations: string[];
   }> {
-    const profile = await this.getDeviceProfile();
-    const issues: string[] = [];
-    const recommendations: string[] = [];
-
-    // Check memory
-    if (profile.capabilities.memory.low_memory) {
-      issues.push('Low available memory');
-      recommendations.push('Close unused apps to free memory');
-    }
-
-    // Check storage
-    if (profile.capabilities.storage.low_storage) {
-      issues.push('Low storage space');
-      recommendations.push('Clear cache or delete unused files');
-    }
-
-    // Check battery
-    if (profile.capabilities.battery.low_power) {
-      issues.push('Low battery');
-      recommendations.push('Connect charger or reduce background activity');
-    }
-
-    // Check network
-    if (profile.capabilities.network.speed === 'slow') {
-      issues.push('Slow network connection');
-      recommendations.push('Switch to WiFi or find better signal');
-    }
-
-    // Determine overall health
-    let overallHealth: 'good' | 'fair' | 'poor' = 'good';
-    if (issues.length >= 2) {
-      overallHealth = 'poor';
-    } else if (issues.length === 1) {
-      overallHealth = 'fair';
-    }
-
+    await this.getDeviceProfile();
     return {
-      overall_health: overallHealth,
-      issues,
-      recommendations,
+      overall_health: 'unknown',
+      issues: ['Memory, storage, battery, and process usage metrics are unavailable.'],
+      recommendations: ['Runtime is using conservative limits because device capacity is unknown.'],
     };
   }
 }

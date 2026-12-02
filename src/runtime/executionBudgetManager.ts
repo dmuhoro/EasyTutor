@@ -7,7 +7,7 @@
 
 import { RuntimeRequest } from './types';
 import { ExecutionPolicy } from './inferencePolicyEngine';
-import { DeviceProfiler } from './device/deviceProfiler';
+import { DeviceProfiler, type DeviceProfile } from './device/deviceProfiler';
 import { Telemetry } from '../observability/telemetry';
 
 export interface BudgetCheck {
@@ -22,23 +22,27 @@ export interface BudgetCheck {
 }
 
 export interface ResourceUsage {
-  memory_used: number;
-  battery_used: number;
-  active_executions: number;
-  queue_depth: number;
+  memory_used: number | null;
+  battery_used: number | null;
+  active_executions: number | null;
+  queue_depth: number | null;
 }
 
 export class ExecutionBudgetManager {
-  private deviceProfiler = new DeviceProfiler();
-  private resourceHistory: ResourceUsage[] = [];
-  private readonly HISTORY_SIZE = 10;
-
+  constructor(private readonly deviceProfiler = new DeviceProfiler()) {}
   async checkBudgets(request: RuntimeRequest, policy: ExecutionPolicy): Promise<BudgetCheck> {
     const deviceProfile = await this.deviceProfiler.getProfile();
     const currentUsage = await this.getCurrentResourceUsage();
 
     const warnings: string[] = [];
     const adjustedLimits: BudgetCheck['adjusted_limits'] = {};
+
+    if (deviceProfile.memoryTotal === undefined || currentUsage.memory_used === null) {
+      warnings.push('Device memory usage is unavailable; applying a 20 MB operation budget.');
+    }
+    if (deviceProfile.batteryLevel === undefined || currentUsage.battery_used === null) {
+      warnings.push('Device battery usage is unavailable; applying a 1% operation budget.');
+    }
 
     // 1. MEMORY BUDGET CHECK
     const memoryCheck = this.checkMemoryBudget(policy, deviceProfile, currentUsage);
@@ -70,16 +74,7 @@ export class ExecutionBudgetManager {
       warnings.push(latencyCheck.warning);
     }
 
-    // 4. CONCURRENT EXECUTION CHECK
-    const concurrencyCheck = this.checkConcurrencyBudget(policy, currentUsage);
-    if (!concurrencyCheck.approved) {
-      return {
-        approved: false,
-        reason: concurrencyCheck.reason,
-      };
-    }
-
-    // 5. DEVICE-SPECIFIC ADJUSTMENTS
+    // Scheduler owns the real active-execution map and enforces concurrency.
     const deviceAdjustments = this.applyDeviceAdjustments(policy, deviceProfile);
     Object.assign(adjustedLimits, deviceAdjustments);
 
@@ -91,10 +86,11 @@ export class ExecutionBudgetManager {
       payload: {
         operation: request.operation,
         approved: true,
-        warnings: warnings.length,
-        memory_pressure: currentUsage.memory_used / (deviceProfile.memoryTotal ?? 1),
-          battery_level: deviceProfile.batteryLevel ?? 100,
-        active_executions: currentUsage.active_executions,
+        warning_count: warnings.length,
+        memory_pressure: this.calculateMemoryPressure(deviceProfile, currentUsage),
+        battery_level: deviceProfile.batteryLevel ?? null,
+        resource_metrics_available: deviceProfile.memoryTotal !== undefined && currentUsage.memory_used !== null,
+        warnings,
       },
     });
 
@@ -107,11 +103,14 @@ export class ExecutionBudgetManager {
 
   private checkMemoryBudget(
     policy: ExecutionPolicy,
-    device: any,
+    device: DeviceProfile,
     usage: ResourceUsage
   ): { approved: boolean; reason?: string; adjusted?: number } {
     // Device reports memory in MB, normalize to bytes
-    const totalMemoryBytes = (device.memoryTotal || 0) * 1024 * 1024;
+    if (device.memoryTotal === undefined || usage.memory_used === null) {
+      return { approved: true, adjusted: Math.min(policy.memory_budget, 20 * 1024 * 1024) };
+    }
+    const totalMemoryBytes = device.memoryTotal * 1024 * 1024;
     const availableMemory = totalMemoryBytes - usage.memory_used;
     const requestedMemory = policy.memory_budget;
 
@@ -135,9 +134,12 @@ export class ExecutionBudgetManager {
 
   private checkBatteryBudget(
     policy: ExecutionPolicy,
-    device: any,
+    device: DeviceProfile,
     usage: ResourceUsage
   ): { approved: boolean; reason?: string; adjusted?: number } {
+    if (device.batteryLevel === undefined || usage.battery_used === null) {
+      return { approved: true, adjusted: Math.min(policy.battery_budget, 1) };
+    }
     const batteryLevel = device.batteryLevel;
     const requestedBattery = policy.battery_budget;
 
@@ -159,7 +161,7 @@ export class ExecutionBudgetManager {
     return { approved: true };
   }
 
-  private checkLatencyBudget(policy: ExecutionPolicy, device: any): { approved: boolean; warning?: string } {
+  private checkLatencyBudget(policy: ExecutionPolicy, device: DeviceProfile): { approved: boolean; warning?: string } {
     // Check if latency budget is realistic for device
     if (device.processorClass === 'low' && policy.latency_budget < 1000) {
       return {
@@ -171,31 +173,7 @@ export class ExecutionBudgetManager {
     return { approved: true };
   }
 
-  private checkConcurrencyBudget(policy: ExecutionPolicy, usage: ResourceUsage): { approved: boolean; reason?: string } {
-    const maxConcurrent = this.getMaxConcurrentExecutions(policy.priority);
-
-    if (usage.active_executions >= maxConcurrent) {
-      return {
-        approved: false,
-        reason: `Too many concurrent executions: ${usage.active_executions} active, max ${maxConcurrent}`,
-      };
-    }
-
-    return { approved: true };
-  }
-
-  private getMaxConcurrentExecutions(priority: string): number {
-    const limits = {
-      critical: 3,
-      high: 2,
-      normal: 1,
-      low: 1,
-    };
-
-    return limits[priority as keyof typeof limits] || 1;
-  }
-
-  private applyDeviceAdjustments(policy: ExecutionPolicy, device: any): Partial<ExecutionPolicy> {
+  private applyDeviceAdjustments(policy: ExecutionPolicy, device: DeviceProfile): Partial<ExecutionPolicy> {
     const adjustments: Partial<ExecutionPolicy> = {};
 
     // Low-end device adjustments
@@ -211,24 +189,29 @@ export class ExecutionBudgetManager {
   }
 
   async getCurrentResourceUsage(): Promise<ResourceUsage> {
-    const device = await this.deviceProfiler.getProfile();
-    // Fail-closed: report 0 for unavailable metrics, actual device-reported values where possible.
     return {
-      memory_used: 0,
-      battery_used: device.batteryLevel ?? 100,
-      active_executions: 0,
-      queue_depth: 0,
+      memory_used: null,
+      battery_used: null,
+      active_executions: null,
+      queue_depth: null,
     };
   }
 
-  async getMemoryPressure(): Promise<number> {
-    const device = await this.deviceProfiler.getProfile();
-    const usage = await this.getCurrentResourceUsage();
-    return usage.memory_used / (device.memoryTotal ?? 1);
+  private calculateMemoryPressure(device: DeviceProfile, usage: ResourceUsage): number | null {
+    if (device.memoryTotal === undefined || usage.memory_used === null) return null;
+    const totalBytes = device.memoryTotal * 1024 * 1024;
+    if (totalBytes <= 0) return null;
+    return Math.min(1, usage.memory_used / totalBytes);
   }
 
-  async getBatteryLevel(): Promise<number> {
+  async getMemoryPressure(): Promise<number | null> {
     const device = await this.deviceProfiler.getProfile();
-    return device.batteryLevel ?? 100;
+    const usage = await this.getCurrentResourceUsage();
+    return this.calculateMemoryPressure(device, usage);
+  }
+
+  async getBatteryLevel(): Promise<number | null> {
+    const device = await this.deviceProfiler.getProfile();
+    return device.batteryLevel ?? null;
   }
 }

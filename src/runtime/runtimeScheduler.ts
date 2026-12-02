@@ -7,7 +7,7 @@
 
 import { RuntimeRequest, RuntimeExecution } from './types';
 import { ExecutionPolicy } from './inferencePolicyEngine';
-import { DeviceProfiler } from './device/deviceProfiler';
+import { DeviceProfiler, type DeviceProfile } from './device/deviceProfiler';
 import { Telemetry } from '../observability/telemetry';
 
 export interface ExecutionQueueItem {
@@ -58,7 +58,7 @@ export class RuntimeScheduler {
     });
   }
 
-  private calculatePriorityScore(request: RuntimeRequest, policy: ExecutionPolicy, device: any): number {
+  private calculatePriorityScore(request: RuntimeRequest, policy: ExecutionPolicy, device: DeviceProfile): number {
     let score = 0;
 
     // Base priority from policy
@@ -72,8 +72,7 @@ export class RuntimeScheduler {
     if (request.operation === 'generation') score += 5;  // Content generation is background
 
     // Device state adjustments
-    if (device.batteryLevel < 20) score += 30; // Conserve battery for critical ops
-    if (device.memoryPressure > 0.8) score += 25; // Memory pressure increases priority
+    if (device.batteryLevel !== undefined && device.batteryLevel < 20) score += 30;
 
     // Portal-specific adjustments
     if (request.portal_type === 'high_school') score += 10; // Student learning prioritized
@@ -81,7 +80,7 @@ export class RuntimeScheduler {
     return Math.min(score, 200); // Cap at 200
   }
 
-  private estimateExecutionDuration(request: RuntimeRequest, policy: ExecutionPolicy, device: any): number {
+  private estimateExecutionDuration(request: RuntimeRequest, policy: ExecutionPolicy, device: DeviceProfile): number {
     let baseDuration = 1000; // 1 second base
 
     // Operation-specific duration
@@ -127,10 +126,8 @@ export class RuntimeScheduler {
 
     // Check resource availability
     const device = await this.deviceProfiler.getProfile();
-    const memoryPressure = await this.getMemoryPressure();
 
-    if (memoryPressure > 0.9) return false; // Too much memory pressure
-    if ((device.batteryLevel ?? 100) < 10) return false; // Critical battery
+    if (device.batteryLevel !== undefined && device.batteryLevel < 10) return false;
 
     return true;
   }
@@ -195,17 +192,6 @@ export class RuntimeScheduler {
     };
 
     return limits[priority as keyof typeof limits] || 1;
-  }
-
-  private async getMemoryPressure(): Promise<number> {
-    const device = await this.deviceProfiler.getProfile();
-    // Memory pressure from device profile when available; fail-closed conservative default otherwise.
-    const total = device.memoryTotal ?? 0;
-    if (total > 0) {
-      // Conservative estimate: low memory class = high pressure
-      return device.memoryClass === 'low' ? 0.8 : device.memoryClass === 'medium' ? 0.5 : 0.3;
-    }
-    return 0.7; // Conservative: assume high pressure when unknown
   }
 
   private generateExecutionId(): string {

@@ -116,16 +116,9 @@ export class LocalCognitiveStore {
   }
 
   async executeGeneric(execution: RuntimeExecution): Promise<unknown> {
-    // Generic offline execution fallback
-    const state = await this.getCognitiveState(execution.portal_type, 'default');
-
-    return {
-      type: 'generic_offline',
-      execution_id: execution.runtime_id,
-      canonical_id: execution.canonical_id,
-      cognitive_context: state?.cognitive_data || {},
-      fallback: true,
-    };
+    throw new Error(
+      `Generic offline execution is unsupported for ${execution.operation}; no result was produced.`,
+    );
   }
 
   async getPendingSync(): Promise<CognitiveState[]> {

@@ -36,9 +36,9 @@ export interface RuntimeRequest {
 
 export interface RuntimeTelemetry {
   execution_time: number;
-  memory_used: number;
-  battery_impact: number;
-  network_used: boolean;
+  memory_used: number | null;
+  battery_impact: number | null;
+  network_used: boolean | null;
   cache_hit: boolean;
   fallback_triggered: boolean;
 }

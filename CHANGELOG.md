@@ -1,11 +1,28 @@
+## [Unreleased — Sprint 104 truthful runtime metrics] — 2026-12-02
+
+- Device profiling reads connectivity lazily through the installed NetInfo
+  adapter and reports unknown when reachability is not confirmed. Hardware,
+  storage, battery, bandwidth, latency, reliability, memory pressure, and
+  current resource usage are nullable unless actual measurements exist.
+- Unknown capabilities receive conservative configured budgets with explicit
+  warnings. Runtime concurrency is enforced by the scheduler's active-execution
+  map rather than a fabricated resource estimate.
+- Local inference is cache-only until a real model is installed. Cache misses
+  and unsupported offline operations return explicit failures instead of
+  generated lessons, quizzes, recommendations, or confidence scores.
+- Verified: 137 test files / 756 tests; typecheck; lint (0 errors / 106
+  warnings); QA runner; architecture validator; Expo web export. G-27 remains
+  partial while broader semantic debt-marker cleanup remains outstanding.
+
 ## [Unreleased — Sprint 102 verification corrections] — 2026-12-02
 
 ## [Unreleased — Sprint 103 debt remeasurement] — 2026-12-02
 
 - Replaced stale G-24/G-28 tracker figures with current AST/lint measurements.
-  G-24 (110 explicit-any type nodes), G-26 (98 component literals), G-27
-  (simulated device metrics), and G-28 (114 lint + 13 orphan warnings) remain
-  open; this sprint does not claim those debts are cleared.
+  G-24 (110 explicit-any type nodes) and G-26 (98 component literals) remain
+  open. G-27's live runtime metrics were corrected in Sprint 104; semantic
+  marker cleanup remains open. G-28 currently measures 106 lint + 13 orphan
+  warnings. None of these debts is claimed cleared.
 
 ## [Unreleased — Sprint 103 G-18/G-19] — 2026-12-02
 

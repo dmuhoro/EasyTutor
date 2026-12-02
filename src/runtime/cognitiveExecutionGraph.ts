@@ -17,8 +17,8 @@ export interface ExecutionResult {
   success: boolean;
   data: unknown;
   fallback_used: boolean;
-  memory_used: number;
-  battery_impact: number;
+  memory_used: number | null;
+  battery_impact: number | null;
   cache_hit: boolean;
   execution_path: string[];
 }
@@ -97,8 +97,8 @@ export class CognitiveExecutionGraph {
         success: false,
         data: null,
         fallback_used: false,
-        memory_used: 0,
-        battery_impact: 0,
+        memory_used: null,
+        battery_impact: null,
         cache_hit: false,
         execution_path: executionPath,
       };
@@ -114,7 +114,7 @@ export class CognitiveExecutionGraph {
         data: cacheResult.data,
         fallback_used: false,
         memory_used: cacheResult.memory_used,
-        battery_impact: 1, // Minimal battery impact
+        battery_impact: null,
         cache_hit: true,
         execution_path: [],
       };
@@ -139,14 +139,14 @@ export class CognitiveExecutionGraph {
       success: result.success,
       data: result.data,
       fallback_used: false,
-      memory_used: 0,
-      battery_impact: 0,
-      cache_hit: (result as any).source === 'cache',
+      memory_used: null,
+      battery_impact: null,
+      cache_hit: result.source === 'cache',
       execution_path: [],
     };
   }
 
-  private async executeCloud(execution: RuntimeExecution): Promise<ExecutionResult> {
+  private async executeCloud(_execution: RuntimeExecution): Promise<ExecutionResult> {
     // Cloud execution not implemented — fail closed rather than simulating success.
     throw new Error('[RUNTIME ERROR] Cloud execution not implemented; use offline, local, or hybrid mode.');
   }
@@ -161,7 +161,7 @@ export class CognitiveExecutionGraph {
           path.push('local_success');
           return localResult;
         }
-      } catch (error) {
+      } catch {
         path.push('local_failed');
       }
     }
@@ -174,9 +174,5 @@ export class CognitiveExecutionGraph {
       fallback_used: true,
       execution_path: path,
     };
-  }
-
-  private async simulateNetworkDelay(ms: number): Promise<void> {
-    return new Promise(resolve => setTimeout(resolve, ms));
   }
 }

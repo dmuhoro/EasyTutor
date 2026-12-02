@@ -9,7 +9,7 @@
  */
 
 import { RuntimeRequest } from './types';
-import { DeviceProfiler } from './device/deviceProfiler';
+import { DeviceProfiler, type DeviceProfile } from './device/deviceProfiler';
 import { Telemetry } from '../observability/telemetry';
 
 export interface ExecutionPolicy {
@@ -26,15 +26,16 @@ export interface ExecutionPolicy {
 
 export interface NetworkStatus {
   status: 'online' | 'offline' | 'degraded';
-  latency: number;
-  bandwidth: number;
-  reliability: number; // 0-1
+  latency: number | null;
+  bandwidth: number | null;
+  reliability: number | null;
 }
 
 export class InferencePolicyEngine {
-  private deviceProfiler = new DeviceProfiler();
   private networkCache: { status: NetworkStatus; timestamp: number } | null = null;
   private readonly NETWORK_CACHE_TTL = 30000; // 30 seconds
+
+  constructor(private readonly deviceProfiler = new DeviceProfiler()) {}
 
   async determinePolicy(request: RuntimeRequest): Promise<ExecutionPolicy> {
     const deviceProfile = await this.deviceProfiler.getProfile();
@@ -124,7 +125,7 @@ export class InferencePolicyEngine {
     return basePolicies[operation] || basePolicies.inference;
   }
 
-  private adjustForDevice(policy: ExecutionPolicy, device: any): ExecutionPolicy {
+  private adjustForDevice(policy: ExecutionPolicy, device: DeviceProfile): ExecutionPolicy {
     // Low memory devices prefer local/offline
     if (device.memoryClass === 'low') {
       policy.memory_budget = Math.min(policy.memory_budget, 30 * 1024 * 1024);
@@ -132,9 +133,16 @@ export class InferencePolicyEngine {
     }
 
     // Low battery prefers offline
-    if (device.batteryLevel < 20) {
+    if (device.batteryLevel !== undefined && device.batteryLevel < 20) {
       policy.battery_budget = Math.min(policy.battery_budget, 2);
       policy.mode = policy.mode === 'cloud' ? 'hybrid' : policy.mode;
+    }
+
+    if (device.memoryTotal === undefined || device.batteryLevel === undefined) {
+      // Unknown capacity gets a small configured budget and no background work.
+      policy.memory_budget = Math.min(policy.memory_budget, 20 * 1024 * 1024);
+      policy.battery_budget = Math.min(policy.battery_budget, 1);
+      policy.prefetch_allowed = false;
     }
 
     return policy;
@@ -145,9 +153,11 @@ export class InferencePolicyEngine {
       policy.mode = 'offline';
       policy.fallback_strategy = 'offline_only';
       policy.network_required = false;
-    } else if (network.status === 'degraded' || network.latency > 1000) {
+    } else if (network.status === 'degraded' || (network.latency !== null && network.latency > 1000)) {
       if (policy.mode === 'cloud') policy.mode = 'hybrid';
-      policy.latency_budget = Math.max(policy.latency_budget, network.latency * 2);
+      if (network.latency !== null) {
+        policy.latency_budget = Math.max(policy.latency_budget, network.latency * 2);
+      }
     }
 
     return policy;
@@ -191,14 +201,12 @@ export class InferencePolicyEngine {
 
     // Network status from device profiler; fail-closed conservative defaults when unavailable.
     const profile = await this.deviceProfiler.getProfile();
-    const netType = profile.capabilities.network.type;
-    const speed = profile.capabilities.network.speed;
-    const isMetered = profile.capabilities.network.metered;
+    const network = profile.capabilities.network;
     const status: NetworkStatus = {
-      status: netType === 'none' ? 'offline' : 'online',
-      latency: speed === 'slow' ? 500 : 100,
-      bandwidth: speed === 'slow' ? 100000 : speed === 'fast' ? 1000000 : 500000,
-      reliability: isMetered ? 0.8 : 0.95,
+      status: network.status === 'online' ? 'online' : network.status === 'offline' ? 'offline' : 'degraded',
+      latency: null,
+      bandwidth: null,
+      reliability: null,
     };
 
     this.networkCache = { status, timestamp: Date.now() };
