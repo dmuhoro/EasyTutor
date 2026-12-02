@@ -21,13 +21,15 @@ export class Telemetry {
     operationType?: string;
     payload?: Record<string, unknown>;
   }): void {
-    let context;
+    let context: { portal_type: PortalType; user_context: string };
     try {
-      context = params.portalType && params.userId
-        ? { portal_type: params.portalType, user_context: params.userId }
-        : PortalContextResolver.resolve();
+      const resolved = PortalContextResolver.resolve();
+      context = {
+        portal_type: resolved.portal_type,
+        user_context: resolved.user_context ?? 'ANONYMOUS',
+      };
     } catch {
-      context = { portal_type: params.portalType || 'high_school' as any, user_context: params.userId || 'ANONYMOUS' };
+      context = { portal_type: params.portalType ?? 'high_school', user_context: params.userId ?? 'ANONYMOUS' };
     }
     
     const event: TelemetryEvent = {

@@ -3,7 +3,7 @@ import en from './en.json';
 import sw from './sw.json';
 import fr from './fr.json';
 
-const LOCALES: Record<string, Record<string, any>> = {
+const LOCALES: Record<string, Record<string, unknown>> = {
   en,
   sw,
   fr,
@@ -35,7 +35,7 @@ const TranslationContext = createContext<TranslationContextValue | null>(null);
  * Supports simple {{param}} interpolation. Skips non-string keys such as
  * `_meta` so machine-translation metadata never leaks into the UI.
  */
-function getString(localeMap: Record<string, any>, key: string): string {
+function getString(localeMap: Record<string, unknown>, key: string): string {
   const value = localeMap[key];
   if (typeof value === 'string') return value;
   return '';
