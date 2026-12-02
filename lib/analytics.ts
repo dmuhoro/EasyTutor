@@ -37,12 +37,16 @@ export type AnalyticsEvent =
   | 'adaptive_difficulty_changed'
   | 'performance_profile_updated'
   | 'fluency_level_changed'
-  | 'setup_wizard_completed';
+  | 'setup_wizard_completed'
+  | 'time_spent'
+  | 'task_completed'
+  | 'roadmap_abandoned'
+  | 'feedback_submitted_failed';
 
 export interface EventMetadata {
   user_id?: string;
-  learning_mode?: string;
-  [key: string]: any;
+  learning_mode?: string | null;
+  [key: string]: unknown;
 }
 
 export interface AICallLogPayload {
@@ -57,7 +61,7 @@ export interface AICallLogPayload {
   estimated_cost_usd?: number;
   error_code?: string;
   error_message?: string;
-  metadata?: Record<string, any>;
+  metadata?: Record<string, unknown>;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -219,8 +223,8 @@ export const track = (event: AnalyticsEvent, payload: EventMetadata = {}): void 
 };
 
 // Legacy compatibility (optional, but good to keep if used elsewhere)
-export const trackEvent = (event: any, payload: any) => track(event as AnalyticsEvent, payload);
-export const safeTrackEvent = (event: any, payload: any) => track(event as AnalyticsEvent, payload);
+export const trackEvent = (event: AnalyticsEvent, payload: EventMetadata = {}) => track(event, payload);
+export const safeTrackEvent = (event: AnalyticsEvent, payload: EventMetadata = {}) => track(event, payload);
 
 // ─────────────────────────────────────────────────────────────────────────────
 // logAICall — persists AI call results to ai_call_logs

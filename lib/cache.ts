@@ -26,12 +26,12 @@ export const getCachedTopicsForSubject = async (subjectId: string): Promise<stri
   return existing ? JSON.parse(existing) : [];
 };
 
-export const saveQuizQuestions = async (subjectId: string, questions: any[]) => {
+export const saveQuizQuestions = async (subjectId: string, questions: unknown[]) => {
   const key = `cache_quiz_${subjectId}`;
   await AsyncStorage.setItem(key, JSON.stringify(questions));
 };
 
-export const getCachedQuizQuestions = async (subjectId: string): Promise<any[]> => {
+export const getCachedQuizQuestions = async (subjectId: string): Promise<unknown[]> => {
   const key = `cache_quiz_${subjectId}`;
   const existing = await AsyncStorage.getItem(key);
   return existing ? JSON.parse(existing) : [];
@@ -59,7 +59,7 @@ export const preloadQuizCache = async () => {
   console.log('Quiz cache preloaded!');
 };
 
-const memoryCache = new Map();
+const memoryCache = new Map<string, unknown>();
 const MAX_CACHE_ITEMS = 50;
 
 export const getMemoryCachedResponse = (
@@ -70,12 +70,14 @@ export const getMemoryCachedResponse = (
 
 export const setMemoryCachedResponse = (
   key: string,
-  value: any
+  value: unknown
 ) => {
   if (memoryCache.size >= MAX_CACHE_ITEMS) {
     const firstKey = memoryCache.keys().next().value;
-    memoryCache.delete(firstKey);
-    console.log(`[CACHE] Evicted item to maintain max ${MAX_CACHE_ITEMS}`);
+    if (firstKey !== undefined) {
+      memoryCache.delete(firstKey);
+      console.log(`[CACHE] Evicted item to maintain max ${MAX_CACHE_ITEMS}`);
+    }
   }
   memoryCache.set(key, value);
 };

@@ -36,7 +36,7 @@ export const retryAsync = async <T>(
   throw new Error('Max retries reached');
 };
 
-const inFlightRequests = new Map<string, Promise<any>>();
+const inFlightRequests = new Map<string, Promise<unknown>>();
 
 export const deduplicateRequest = <T>(
   key: string,

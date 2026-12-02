@@ -23,7 +23,7 @@ const enforceCacheLimit = async (key: string) => {
   try {
     const raw = await AsyncStorage.getItem(key);
     if (!raw) return;
-    const entries = JSON.parse(raw) as any[];
+    const entries = JSON.parse(raw) as unknown[];
     if (entries.length > CACHE_MAX_ENTRIES) {
       const trimmed = entries.slice(-CACHE_MAX_ENTRIES);
       await AsyncStorage.setItem(key, JSON.stringify(trimmed));

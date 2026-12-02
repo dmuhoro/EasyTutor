@@ -7,7 +7,7 @@ export const GROQ_MODEL_ALLOWLIST: readonly string[] = SYSTEM_CONFIG.GROQ.MODEL_
 export const GROQ_DEFAULT_MODEL: string = SYSTEM_CONFIG.GROQ.DEFAULT_MODEL;
 
 export const isGroqModelAllowed = (model: string): boolean =>
-  GROQ_MODEL_ALLOWLIST.includes(model as any);
+  GROQ_MODEL_ALLOWLIST.includes(model);
 
 export const resolveGroqModel = (requested?: string): string => {
   if (requested && isGroqModelAllowed(requested)) return requested;
@@ -52,11 +52,11 @@ export async function groqHealthCheck(
     }
 
     return { ok: true, model };
-  } catch (err: any) {
+  } catch (err) {
     return {
       ok: false,
       model,
-      error: err?.message ?? 'Groq provider unreachable',
+      error: err instanceof Error && err.message ? err.message : 'Groq provider unreachable',
     };
   }
 }
