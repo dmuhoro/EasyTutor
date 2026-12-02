@@ -19,7 +19,7 @@ export default function Onboarding() {
   const [selectedMode, setSelectedMode] = useState<LearningMode | null>(null);
   const [loading, setLoading] = useState(false);
 
-  const MODES: { id: LearningMode; title: string; subtitle: string; icon: any; color: string }[] = [
+  const MODES: { id: LearningMode; title: string; subtitle: string; icon: React.ComponentProps<typeof Ionicons>['name']; color: string }[] = [
     {
       id: 'high_school',
       title: t('hx'),

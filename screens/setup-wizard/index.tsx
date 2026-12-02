@@ -35,7 +35,7 @@ interface SetupFormData {
   dataMode: 'standard' | 'low';
 }
 
-const LEVELS: { id: LearningMode | 'tvet'; title: string; subtitle: string; icon: string; color: string }[] = [
+const LEVELS: { id: LearningMode | 'tvet'; title: string; subtitle: string; icon: React.ComponentProps<typeof Ionicons>['name']; color: string }[] = [
   { id: 'high_school', title: t('nl'), subtitle: t('qf'), icon: 'school-outline', color: LEGACY_COLORS.blueRibbon },
   { id: 'tvet', title: t('ji'), subtitle: t('ie'), icon: 'build-outline', color: LEGACY_COLORS.purple500Bright },
   { id: 'university', title: t('university'), subtitle: t('hs'), icon: 'library-outline', color: LEGACY_COLORS.green500 },
@@ -161,7 +161,7 @@ export default function SetupWizard() {
       }, {
         portalType: portalFromMode(form.level === 'self_directed' ? 'self_directed' : form.level as LearningMode),
       });
-    } catch (err: any) {
+    } catch (err) {
       console.error('[ERROR] [SETUP] profile write failed', err);
       // Never silently drop: complete locally, sync on reconnect (Article II).
       Alert.alert(
@@ -256,7 +256,7 @@ export default function SetupWizard() {
           >
             <View className="flex-row items-center">
               <View className={`w-10 h-10 rounded-xl items-center justify-center mr-4 ${form.level === l.id ? 'bg-legacy-blue-ribbon' : 'bg-legacy-night-border'}`}>
-                <Ionicons name={l.icon as any} size={22} color={form.level === l.id ? 'white' : LEGACY_COLORS.nightTextMuted} />
+                <Ionicons name={l.icon} size={22} color={form.level === l.id ? 'white' : LEGACY_COLORS.nightTextMuted} />
               </View>
               <View>
                 <Text className="text-white font-bold font-syne text-lg">{l.title}</Text>

@@ -28,7 +28,7 @@ export default function LoginScreen() {
   const [isSignUp, setIsSignUp] = useState(false);
   const [resetPending, setResetPending] = useState(false);
   const [resetSent, setResetSent] = useState(false);
-  const emailRef = useRef(null as any);
+  const emailRef = useRef<TextInput>(null);
   const authLock = useRef(false);
   const toast = useToast();
   const router = useRouter();
@@ -84,10 +84,10 @@ export default function LoginScreen() {
         const { error } = await supabase!.auth.signInWithPassword({ email, password });
         if (error) throw error;
       }
-    } catch (error: any) {
+    } catch (error) {
       toast.show({
         title: isSignUp ? t('mj') : t('fh'),
-        message: error.message || t('go'),
+        message: error instanceof Error && error.message ? error.message : t('go'),
         variant: 'error',
       });
     } finally {
@@ -116,10 +116,10 @@ export default function LoginScreen() {
         },
       });
       if (error) throw error;
-    } catch (error: any) {
+    } catch (error) {
       toast.show({
         title: t('bu'),
-        message: error.message || t('cf'),
+        message: error instanceof Error && error.message ? error.message : t('cf'),
         variant: 'error',
       });
     } finally {
@@ -156,10 +156,10 @@ export default function LoginScreen() {
         message: t('u'),
         variant: 'success',
       });
-    } catch (error: any) {
+    } catch (error) {
       toast.show({
         title: t('o'),
-        message: error.message || t('go'),
+        message: error instanceof Error && error.message ? error.message : t('go'),
         variant: 'error',
       });
     } finally {

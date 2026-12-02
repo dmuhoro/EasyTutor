@@ -73,8 +73,8 @@ export default function UpdatePasswordScreen() {
       if (error) throw error;
 
       setStep('done');
-    } catch (err: any) {
-      setError(err.message || 'Failed to update password. Try again.');
+    } catch (err) {
+      setError(err instanceof Error && err.message ? err.message : 'Failed to update password. Try again.');
     } finally {
       setLoading(false);
     }
