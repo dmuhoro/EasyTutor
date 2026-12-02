@@ -34,6 +34,14 @@ Production browser Lighthouse on this host was **below 80** (`/` 65→71, `/logi
 
 **Verification update (2026-12-02):** KiloCode's PRs #118–#120 are merged. Their exact main SHA `d34fa02` has GitHub Actions CI run `46744748481` green (build, RLS matrix, real stack). Independent local verification after corrective changes is recorded in `docs/evidence/sprint102-kilo-report-verification.md`; current worktree is uncommitted and is not covered by that remote CI run.
 
+**Sprint 103 progress (2026-12-02):** G-18 now has real narrow/wide screenshots,
+an exported-artifact installability audit, CI and mobile browser asset checks.
+G-19 now enforces 44×44 CSS px minimum web targets and has desktop login-route
+Playwright proof. Neither physical-device PWA installation nor native touch
+targets / all learner routes are proven; the moderate axe landmark issue remains
+open. See `docs/evidence/sprint103-g18-pwa-installability.md` and
+`docs/evidence/sprint103-g19-web-targets.md`.
+
 > This file was rewritten in W1-0. Older per-sprint gate numbers in `sprints/` and
 > `CHANGELOG.md` are historical records, **not** claims about current `HEAD`. Current M1 numbers
 > are in `docs/evidence/m1-*.md`; older evidence is in `docs/evidence/wave1-*.md` and

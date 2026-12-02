@@ -7,6 +7,13 @@
   outline-offset: 3px;
 }
 
+/* WCAG 2.5.8 target floor for web controls; React Native hitSlop remains
+ * platform-specific, while this guarantees the rendered web hit box. */
+:where(a, button, [role='button'], [role='link'], input, textarea, select) {
+  min-height: 44px !important;
+  min-width: 44px !important;
+}
+
 @media (hover: hover) and (pointer: fine) {
   :where(a, button, [role='button']):not([aria-disabled='true']):hover {
     filter: brightness(1.06);

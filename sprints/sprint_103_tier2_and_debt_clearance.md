@@ -62,3 +62,22 @@ without that proof.
 - Scope is precise: shared responsive routes and browser interactions are
   proven; dedicated desktop-only visual compositions and pixel parity remain
   outside the G-15 route/hover acceptance and are not claimed.
+
+## Layer 3 — G-18 PWA installability assets
+
+- Added captured signed-out screenshots at 390×844 and 1280×800 and linked
+  them as `narrow` and `wide` manifest screenshots.
+- Added `pwa:capture` and a deterministic exported-artifact `pwa:audit`; CI
+  runs the audit and mobile Playwright verifies both screenshot HTTP assets.
+- Verification: audit checks pass; built-export mobile smoke 9/9 passed.
+- Remaining boundary: no Lighthouse PWA score, physical-device install, or
+  browser install prompt was measured.
+
+## Layer 4 — G-19 web target sizing
+
+- Added shared 44×44 CSS px minimums for rendered web links, buttons, and
+  form controls. Desktop Playwright checks every visible control on `/login`.
+- Verification: desktop Chromium interaction/target test passes at 1280×800.
+- Partial: this does not inspect native iOS/Android targets or every learner
+  screen; the known moderate landmark finding still requires a full live-route
+  accessibility pass.

@@ -1,5 +1,15 @@
 ## [Unreleased — Sprint 102 verification corrections] — 2026-12-02
 
+## [Unreleased — Sprint 103 G-18/G-19] — 2026-12-02
+
+- Added manifest-linked narrow and wide screenshots captured from the built
+  signed-out app, a deterministic installability-asset audit, and CI/browser
+  checks for the exported files. Browser/device install UI and Lighthouse PWA
+  score remain unmeasured.
+- Enforced a 44×44 CSS px minimum for web links, buttons, and form controls.
+  Desktop Playwright now checks all visible controls on the login route;
+  learner-route and native-device coverage remains open.
+
 Independent verification of the merged KiloCode tiers found that some report
 claims overstated the code behavior or scanner coverage. Corrections are in
 `docs/COMPLETION_TRACKER.md` and `STATUS.md`; the original Sprint 32 results
