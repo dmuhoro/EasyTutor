@@ -148,8 +148,8 @@ export function getColor(
   scheme: ColorScheme = 'light',
 ): string {
   const colors = scheme === 'dark' ? COLORS_DARK : COLORS;
-  const groupColors = (colors as any)[group];
-  if (!groupColors) return '#000000';
+  const groupColors = colors[group];
+  if (!groupColors || typeof groupColors === 'string') return '#000000';
   const value = (groupColors as Record<string, string>)[shade];
   return value ?? '#000000';
 }

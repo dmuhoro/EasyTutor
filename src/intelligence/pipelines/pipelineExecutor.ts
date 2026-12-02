@@ -7,6 +7,9 @@ import { GovernedAgentRuntime } from '../../runtime/agentic/governedAgentRuntime
 import { MasteryCoordinator, MasteryPlan } from '../mastery/masteryCoordinator';
 import { safeParseQuizArray } from '../../../lib/aiQuiz';
 import { withTimeout } from '../../../lib/ai/reliability';
+import type { AIQuizQuestion } from '../../../types/quiz';
+import type { RetrievalChunk } from '../../../lib/retrieval/ranking';
+import type { PipelineQuizQuestionOutput } from '../../../lib/pipelineOutputs';
 
 export type PipelineKind =
   | 'lesson_generation'
@@ -34,6 +37,16 @@ export interface PipelineResult<T = unknown> {
     cache_route: string;
   };
 }
+
+interface PipelineOutputBase {
+  text: string;
+  route: string;
+  difficulty: ReturnType<typeof getDifficultyLevel>;
+  retrieved_chunks: RetrievalChunk[];
+  questions?: AIQuizQuestion[];
+}
+
+type PipelineOutput = PipelineOutputBase & Partial<PipelineQuizQuestionOutput>;
 
 const buildPrompt = (request: PipelineRequest, retrievedContext: string): string => {
   const { context, kind } = request;
@@ -131,7 +144,7 @@ export class PipelineExecutor {
     const masteryPlan = this.masteryCoordinator.evaluate(request.context);
     const latency = Date.now() - start;
     
-    let output: any = {
+    let output: PipelineOutput = {
       text: aiResponse.text || this.fallbackOutput(request),
       route: aiResponse.route,
       difficulty: getDifficultyLevel(request.context.mastery_state.score),
@@ -144,19 +157,33 @@ export class PipelineExecutor {
     }
 
     if (request.kind === 'quiz_question_generation') {
-      let parsedQuestion: any = null;
+      let parsedQuestion: PipelineQuizQuestionOutput | null = null;
       try {
         const text = (aiResponse.text || '').replace(/```json/gi, '').replace(/```/g, '').trim();
-        const obj = JSON.parse(text);
-        if (obj && typeof obj.question === 'string' && Array.isArray(obj.options)) {
-          const notCovered = obj.notCovered === true;
-          const hasOptions = obj.options.length >= 2;
+        const obj: unknown = JSON.parse(text);
+        if (
+          typeof obj === 'object'
+          && obj !== null
+          && 'question' in obj
+          && typeof obj.question === 'string'
+          && 'options' in obj
+          && Array.isArray(obj.options)
+        ) {
+          const notCovered = 'notCovered' in obj && obj.notCovered === true;
+          const options = obj.options.filter((option): option is string => typeof option === 'string');
+          const hasOptions = options.length >= 2;
           if (notCovered || hasOptions) {
             parsedQuestion = {
               question: obj.question,
-              options: obj.options,
-              correct: typeof obj.correct === 'number' ? obj.correct : (typeof obj.correctIndex === 'number' ? obj.correctIndex : 0),
-              explanation: obj.explanation || 'Educational rationale.',
+              options,
+              correct: 'correct' in obj && typeof obj.correct === 'number'
+                ? obj.correct
+                : 'correctIndex' in obj && typeof obj.correctIndex === 'number'
+                  ? obj.correctIndex
+                  : 0,
+              explanation: 'explanation' in obj && typeof obj.explanation === 'string'
+                ? obj.explanation
+                : 'Educational rationale.',
               notCovered,
             };
           }
