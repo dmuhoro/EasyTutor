@@ -1,5 +1,12 @@
 ## [Unreleased — Sprint 102 verification corrections] — 2026-12-02
 
+## [Unreleased — Sprint 103 debt remeasurement] — 2026-12-02
+
+- Replaced stale G-24/G-28 tracker figures with current AST/lint measurements.
+  G-24 (110 explicit-any type nodes), G-26 (98 component literals), G-27
+  (simulated device metrics), and G-28 (114 lint + 13 orphan warnings) remain
+  open; this sprint does not claim those debts are cleared.
+
 ## [Unreleased — Sprint 103 G-18/G-19] — 2026-12-02
 
 - Added manifest-linked narrow and wide screenshots captured from the built

@@ -53,11 +53,13 @@ review are not proven. See
 
 ## Current state at a glance
 
-**Prior local verification (2026-12-02, before Sprint 103):** the Sprint 102
-worktree passed typecheck, lint (0 errors / 117 warnings), web export, boundary,
-i18n, raw-hex and readiness checks, plus the suite at 133 files / 742 tests
-with two workers. Sprint 103 has since changed route ownership and wiring;
-its final full gates are pending. See the Sprint 102 and Sprint 103 evidence.
+**Sprint 103 local verification (2026-12-02):** commit hooks passed typecheck,
+lint (0 errors / 114 warnings), and Vitest (135 files / 749 tests). The exported
+PWA asset audit passed; mobile smoke passed 9/9; desktop interaction/44 px
+target check passed 1/1; hydrated axe audit passed 48/48 with zero violations.
+Architecture boundary validation and the full QA runner passed; the latest
+production web export also completed successfully. Remaining tracked debt is remeasured in
+`docs/evidence/sprint103-debt-remeasurement.md` and remains open.
 
 **Latest verification (2026-11-29):** `main` `7e2838d` full CI run `46258840458`
 success on `build`, `RLS matrix` and `Real stack`; Sprint 99 PR head `4edca95`
@@ -240,7 +242,7 @@ remote. The published tag is not moved. The owner's exact `TAG v1.18.0` instruct
 | Lighthouse mobile Performance | `npx lighthouse` mobile 390px on / and /login | ❌ NOT MET — `/` 45, `/login` 46 on the final export (FCP 3.0 s, LCP 6.2 s, TBT 1.38–1.52 s). Historical mobile runs were 49/58. The 287 KB gzip framework floor and 732 KB login transfer remain binding; the 2026-11-19 decision to keep the target and mark NOT MET still stands for mobile. | `docs/evidence/2026-11-23-lighthouse-80.md`, `docs/evidence/ground-truth-2026-11-18.md §S8`, `docs/evidence/m1-followups-decisions.md` |
 | axe accessibility scan | `@axe-core/playwright` on hydrated exported routes at 360/390/768/1280 px | ✅ 0 violations in 48 checks across `/`, login, study, and quiz; root status banners are named regions and the check waits for the transient shell skeleton to leave. Native screen-reader review remains unmeasured. | `tests/e2e/axe-a11y.test.ts`, `docs/evidence/sprint103-g19-web-targets.md` |
 | Hard-coded hex literals | `node scripts/design/check-no-raw-hex.mjs` | ✅ PASS at scanner scope — 348 shipped source files scanned; raw hex is limited to token declaration files. | `docs/evidence/sprint102-kilo-report-verification.md` |
-| Strings outside t() | `npm run check:i18n` plus component AST scan | ⚠️ PARTIAL — 87 files under `app/` and `screens/` pass with zero detected visible literals outside `t()`; 37 component TSX files contain 98 visible string literals. | `docs/evidence/sprint102-kilo-report-verification.md` |
+| Strings outside t() | `npm run check:i18n` plus component AST scan | ⚠️ PARTIAL — current gate passes 82 shipped `app/` + `screens/` files with zero detected visible literals outside `t()`; separate AST scan still reports 98 visible literals in 37 component TSX files. | `docs/evidence/sprint103-debt-remeasurement.md` |
 | DESIGN.md status | `docs/design/DESIGN.md:3` | ✅ APPROVED — "Status: Approved — Stitch baseline (2026-11-17). Replaces the Phase 2 draft palette." | `docs/design/DESIGN.md` |
 | sw/fr text-expansion | Manual layout review | ⏳ NOT ASSESSED — French and Kiswahili typically 20-30% longer than English. Layouts use flexible sizing (flex-1, flex-row) but fixed containers may break. Requires Daniel review. | — |
 

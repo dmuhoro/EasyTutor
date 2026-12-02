@@ -83,3 +83,25 @@ without that proof.
   360/390/768/1280 px.
 - Partial: native iOS/Android targets, every learner route, and native
   assistive-technology review remain unverified.
+
+## Layer 5 — measured remaining debt (not closed)
+
+- G-24 current TypeScript AST measure: 110 `any` type keywords in 56 files
+  across the shipped source roots. Raw text scanning is not comparable because
+  it counts comments and prose.
+- G-26 remains at 98 visible string literals in 37 component TSX files outside
+  the existing `app/` + `screens/` scanner coverage.
+- G-27 still has simulated device fallback data and resource usage values; these
+  need a separately specified fail-closed API change.
+- G-28 is 114 ESLint warnings and 13 dependency-cruiser orphan warnings.
+- These values are preserved as open debt; Sprint 103 does not claim they are
+  cleared.
+
+## Final verification record
+
+- Typecheck 0 errors; lint 0 errors / 114 warnings; Vitest 135 files / 749
+  tests.
+- Boundary audit and full QA runner pass; web export/PWA audit pass.
+- Mobile smoke 9/9, desktop interaction 1/1, and hydrated axe suite 48/48.
+- Full details and environment limitation are recorded in
+  `docs/evidence/sprint103-final-verification.md`.

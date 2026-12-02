@@ -97,11 +97,11 @@ proof. No task is DONE until its bar is demonstrated, not asserted.
 
 | ID | Gap | Evidence | Status | Owner | Effort |
 | --- | --- | --- | --- | --- | --- |
-| G-24 | 115 `any` sites (123 occurrences, 59 files) | audit §B | PARTIAL — 10 sites converted from `any` to `unknown`; remaining debt is still substantial and needs a fresh count before further prioritization | agent | 3–5 |
+| G-24 | broad explicit-`any` debt | audit §B | PARTIAL — fresh TypeScript AST count finds 110 `any` type keywords across 56 shipped-source files (`app/`, `components/`, `screens/`, `lib/`, `services/`, `store/`, `src/`). Prior sprint replaced 10 sites; the AST count is the current comparable measure, while a raw token scan also counts prose/comments | agent | 3–5 |
 | G-25 | Hardcoded hex: 226 lines / 289 occurrences in 5 dirs; 587 lines incl. `screens/`. DESIGN.md rule 1 unenforced. STATUS's "233" is not reproducible | audit §B | DONE at scanner scope — widened scanner passes across 348 shipped source files; raw hex is confined to token declaration files | agent | 4–6 |
-| G-26 | i18n: only 10/64 `<Text>` files import `t`; ≥476 literal child strings; 54 files have no `t()` | audit §B | PARTIAL — `check:i18n` passes on 87 `app/` + `screens/` files; separate AST scan found 98 user-visible literals in 37 `components/` TSX files | agent | 5–8 |
-| G-27 | 85 debt markers: TODO 4, STUB 5, semantic PLACEHOLDER 29, MOCK 22, FAKE 2 | audit §B | PARTIAL — four TODO markers removed; cloud execution now throws, but profiler network values are simulated and resource usage reports zero placeholders, not live measurements | agent | 2–4 |
-| G-28 | 158 ESLint warnings + 13 `no-orphans` warnings | `STATUS.md:197` | PARTIAL — current lint has 0 errors / 117 warnings; dependency-cruiser still reports 13 no-orphans warnings | agent | 1–2 |
+| G-26 | i18n: only 10/64 `<Text>` files import `t`; ≥476 literal child strings; 54 files have no `t()` | audit §B | PARTIAL — current `check:i18n` passes on 82 shipped `app/` + `screens/` files; separate AST count remains 98 visible literals in 37 `components/` TSX files | agent | 5–8 |
+| G-27 | 85 debt markers: TODO 4, STUB 5, semantic PLACEHOLDER 29, MOCK 22, FAKE 2 | audit §B | PARTIAL — four TODO markers removed and cloud execution fails closed; device profiler still fabricates fallback hardware/network values and resource usage remains simulated/zero | agent | 2–4 |
+| G-28 | 158 ESLint warnings + 13 `no-orphans` warnings | `STATUS.md:197` | PARTIAL — latest full lint hook reports 0 errors / 114 warnings; `npm run lint:cycles` reports 0 errors / 13 `no-orphans` warnings (368 modules) | agent | 1–2 |
 | G-29 | sw/fr text expansion (20–30% longer) unassessed | `STATUS.md:82` | NOT DONE | Daniel review | — |
 | G-30 | M-series StashMind integration (ADR-M1…M8) flags default OFF; H2–H6 steps span two repos | `ADR-M7-rollout-flags.md:7-13` | NOT DONE | separate program | out of scope |
 
