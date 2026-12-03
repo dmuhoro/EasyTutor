@@ -32,7 +32,7 @@ Production browser Lighthouse on this host was **below 80** (`/` 65→71, `/logi
 `docs/evidence/2026-11-23-vercel-access-and-live-proof.md` and
 `docs/evidence/p0-live-proof-attempt-2026-11-19.md`.
 
-**Verification update (2026-12-02):** KiloCode's PRs #118–#120 are merged. Their exact main SHA `d34fa02` has GitHub Actions CI run `46744748481` green (build, RLS matrix, real stack). Independent local verification after corrective changes is recorded in `docs/evidence/sprint102-kilo-report-verification.md`; current worktree is uncommitted and is not covered by that remote CI run.
+**Verification update (2026-12-02):** KiloCode's PRs #118–#120 are merged. Their exact main SHA `d34fa02` has GitHub Actions CI run `46744748481` green (build, RLS matrix, real stack). Independent local verification after the corrective changes is recorded in `docs/evidence/sprint102-kilo-report-verification.md`; that worktree was uncommitted at the time of the report, and the later Sprint 104 product commit `e074a8c` is covered by green CI run `47057627482`.
 
 **Sprint 104 G-27 semantic cleanup (2026-12-03):** the remaining fabricated
 fallbacks are gone. The verified AI and quiz paths now return explicit failure
