@@ -64,13 +64,11 @@ export default function SelfDirectedRoadmap() {
     const generationStartedAt = Date.now();
     try {
       const res = await generateStudyRoadmap(topic);
-      if (res.data) {
+      if (res.success && res.data) {
         if (res.provider === 'local_ollama') {
           setNote('Generated on this device via Ollama — no cloud needed.');
         } else if (res.provider === 'cache') {
           setNote('Loaded from the offline cache.');
-        } else if (res.provider === 'placeholder') {
-          setNote('Ollama was unreachable, so this is a general starter plan. Start Ollama for a personalized roadmap.');
         } else {
           setNote(null);
         }
@@ -101,14 +99,12 @@ export default function SelfDirectedRoadmap() {
           });
         }
 
-        // Celebratory feedback only for a real (non-placeholder) generation —
-        // an offline starter plan is honest, but it is not "built".
-        if (res.success) {
-          Haptics.notificationAsync('success');
-          setShowCelebration(true);
-          setTimeout(() => setShowCelebration(false), 3000);
-          setTimeout(() => setShowFeedback(true), 4000);
-        }
+        // Celebratory feedback only for a verified generation; a failure is
+        // shown explicitly instead of being dressed up as a starter plan.
+        Haptics.notificationAsync('success');
+        setShowCelebration(true);
+        setTimeout(() => setShowCelebration(false), 3000);
+        setTimeout(() => setShowFeedback(true), 4000);
       } else {
         setError(res.error || "Failed to generate roadmap.");
       }

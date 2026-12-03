@@ -16,7 +16,7 @@ export const generateExplanation = async ({
   topicTitle,
   masteryLevel,
   subjectId
-}: ExplanationParams): Promise<string> => {
+}: ExplanationParams): Promise<string | null> => {
   try {
     const systemPrompt = `You are a world-class tutor specializing in ${subjectId}.`;
     
@@ -58,7 +58,7 @@ Keep it:
         timeoutMs: 12000,
         retries: 2,
         cacheKey,
-        fallbackPlaceholder: `We are currently operating offline or having trouble reaching the tutor service. Here is a baseline explanation:\n\nThis topic covers essential foundations in ${subjectId}. Please check your connection or retry in a few moments.`,
+        fallbackPlaceholder: '',
         context: {
           feature: 'explanation',
           metadata: { topicTitle, masteryLevel, subjectId }
@@ -66,15 +66,16 @@ Keep it:
       }
     );
 
-    if (result.success && result.data) {
-      setMemoryCachedResponse(prompt, result.data);
+    if (!result.success || !result.data) {
+      return null;
     }
-    
+
+    setMemoryCachedResponse(prompt, result.data);
     return result.data;
 
   } catch (err) {
     console.error('[ERROR] [AI]', err);
-    return `An error occurred while generating explanation for ${topicTitle}.`;
+    return null;
   }
 };
 

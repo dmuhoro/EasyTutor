@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from "react";
-import { View, Text, TextInput, TouchableOpacity, FlatList, KeyboardAvoidingView, Platform, Keyboard, Animated, StyleSheet } from "react-native";
+import { View, Text, TextInput, TouchableOpacity, FlatList, KeyboardAvoidingView, Platform, Keyboard, Animated, StyleSheet, Alert } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import Ionicons from '@expo/vector-icons/Ionicons';
@@ -223,6 +223,10 @@ export default function StudyTab() {
 
     if (!transcript) {
       setVoiceState('idle');
+      Alert.alert(
+        t('voiceInputUnavailable'),
+        t('voiceInputUnavailableMessage')
+      );
       return;
     }
 

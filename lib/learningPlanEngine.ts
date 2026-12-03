@@ -27,7 +27,7 @@ export interface WeeklyLearningPlan {
   weekStart: string; // ISO date
   tasks: DailyLearningTask[];
   totalEstimatedMinutes: number;
-  expectedImprovement: number; // % increase in overall mastery estimate
+  expectedImprovement: number; // average task priority (0-100); a planning signal, not a mastery forecast
   overallRationale: string;
 }
 
@@ -85,7 +85,9 @@ export async function generateLearningPlan(userId: string): Promise<LearningPlan
     topicId: i.topicId,
     subjectId: i.subjectId,
     action: i.type.replace('_', ' '),
-    estimatedDurationMins: Math.max(10, Math.round(i.estimatedImprovement * 0.5)),
+    // Planning default derived from the bounded priority weight, not a
+    // measured study time. Kept inside a 10-30 minute band.
+    estimatedDurationMins: Math.max(10, Math.min(30, Math.round(i.estimatedImprovement * 0.5))),
     priorityScore: i.priorityScore,
     rationale: i.rationale,
   }));
@@ -108,7 +110,7 @@ export async function generateLearningPlan(userId: string): Promise<LearningPlan
     { focusArea: 'Retention', weight: 30, rationale: 'Upcoming review windows' },
   ];
 
-  // 5️⃣ Recovery & reinforcement – placeholder based on weakness severity
+  // 5️⃣ Recovery & reinforcement – heuristic populated from weakness severity
   const highRisk = weakness.filter(w => w.severity === 'CRITICAL' || w.severity === 'HIGH');
   const recoveryPlan: RecoveryPlan | undefined = highRisk.length
     ? {

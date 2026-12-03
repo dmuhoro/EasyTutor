@@ -1,5 +1,5 @@
 import { AIQuizQuestion } from '../types/quiz';
-import { generateAIQuizBatch, getStaticQuestion } from './aiQuiz';
+import { generateAIQuizBatch } from './aiQuiz';
 import { getCacheKey, getCachedQuiz, setCachedQuiz } from './quizCache';
 import { getSupabaseClient, logSupabaseError, getAuthenticatedUser } from './supabaseOps';
 
@@ -104,10 +104,13 @@ export const getQuizBatch = async ({
     }
     
     return generated;
-  } else {
-    console.warn('[FALLBACK] Failed to generate AI batch, returning single static');
-    return [getStaticQuestion(topicTitle)];
   }
+
+  // Never substitute a fabricated question for a failed generation. An empty
+  // batch lets the screen show an explicit error instead of recording mastery
+  // against invented evidence.
+  console.warn('[QUIZ] AI batch unavailable; refusing static-fallback questions');
+  return [];
 };
 
 export const preloadNextBatch = (params: {

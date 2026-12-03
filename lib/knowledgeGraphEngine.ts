@@ -127,8 +127,8 @@ export async function generateLearningPath(
   ); // Assuming node.title or id matches mastery topic name for simplicity, though real graph would map IDs exactly.
 
   // 2. Identify target nodes from graph based on identity goals/interests
-  // In a real system, we'd use semantic search or NLP to map interests to node titles/categories.
-  // Here we simulate by searching node titles/descriptions for keywords.
+  // Semantic search/NLP is not integrated; this build approximates interest
+  // matching by scanning node titles and descriptions for keyword hits.
   const keywords = [...identity.goals, ...identity.interests].map(k => k.toLowerCase());
   
   let targetNodes = Array.from(nodeMap.values()).filter(node => 
@@ -159,7 +159,7 @@ export async function generateLearningPath(
     gatherReqs(t.id);
   }
 
-  // 4. Remove already mastered nodes (simulate match by title for now)
+  // 4. Remove already mastered nodes (matched by title in this build)
   const unmasteredNodeIds = Array.from(requiredNodeIds).filter(id => {
     const node = nodeMap.get(id);
     if (!node) return false;
@@ -172,7 +172,7 @@ export async function generateLearningPath(
   const pathSequence = topologicalSort(unmasteredNodes, nodeMap);
 
   const newPath: KnowledgePath = {
-    id: `temp-${Date.now()}`, // Will be replaced by DB UUID
+    id: `temp-${Date.now()}`, // local id until the governed insert returns the DB UUID
     user_id: identity.user_id,
     path_goal: identity.goals[0] || 'Foundational Mastery',
     nodes: pathSequence,

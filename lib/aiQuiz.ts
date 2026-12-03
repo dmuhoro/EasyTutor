@@ -158,13 +158,16 @@ export const safeParseQuizArray = (raw: string): AIQuizQuestion[] => {
 };
 
 /**
- * Fetches a quiz question with a fallback mechanism.
+ * Fetches a quiz question from the verified AI path.
+ *
+ * Returns `null` rather than a deterministic placeholder when generation
+ * fails: a fabricated question would produce fake mastery evidence.
  */
 export const getQuizQuestion = async (params: {
   topicTitle: string;
   difficulty: string;
   subjectId: string;
-}): Promise<AIQuizQuestion> => {
+}): Promise<AIQuizQuestion | null> => {
   const aiQuiz = await generateAIQuiz(params);
 
   if (aiQuiz) {
@@ -172,24 +175,6 @@ export const getQuizQuestion = async (params: {
     return aiQuiz;
   }
 
-  console.warn('[AI FALLBACK] Using static question');
-
-  return getStaticQuestion(params.topicTitle);
-};
-
-/**
- * Deterministic fallback for when AI fails.
- */
-export const getStaticQuestion = (topicTitle: string): AIQuizQuestion => {
-  return {
-    question: `What is a primary concept related to ${topicTitle}?`,
-    options: [
-      'Core principles and foundations',
-      'Unrelated fringe theories',
-      'Historical footnotes only',
-      'Non-standard interpretations'
-    ],
-    correctIndex: 0,
-    explanation: `This is a foundational concept within ${topicTitle}. (Fallback question used due to AI service unavailability).`
-  };
+  console.warn('[AI QUIZ] No verified question generated; refusing static fallback');
+  return null;
 };

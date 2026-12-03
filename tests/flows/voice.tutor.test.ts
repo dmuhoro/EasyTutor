@@ -14,9 +14,10 @@ vi.mock('../../lib/ai', () => ({
 }));
 
 describe('Voice Tutor', () => {
-  it('handles voice input safely', async () => {
-    const transcript = await startListening();
-    expect(typeof transcript).toBe('string');
+  it('fails closed instead of inventing a transcript when STT is unavailable', async () => {
+    // A scripted transcript would be sent to the tutor as if the learner had
+    // spoken it. This build has no speech recognizer, so capture must refuse.
+    await expect(startListening()).resolves.toBeNull();
   });
 
   it('generates explanation from transcript', async () => {

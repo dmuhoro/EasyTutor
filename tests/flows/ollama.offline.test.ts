@@ -77,7 +77,7 @@ describe('Ollama offline / local-Llama path', () => {
     expect(urls[1]).not.toContain('/v1');
   });
 
-  it('sad path: Ollama unreachable surfaces an explicit placeholder provider instead of failing silently', async () => {
+  it('sad path: Ollama unreachable fails closed instead of fabricating a roadmap', async () => {
     const urls: string[] = [];
     vi.stubGlobal(
       'fetch',
@@ -97,6 +97,8 @@ describe('Ollama offline / local-Llama path', () => {
     expect(result.provider).toBe('offline');
     expect(result.success).toBe(false);
     expect(result.error).toContain('Offline');
-    expect(result.data?.title).toBeDefined();
+    // No starter roadmap is substituted: the caller shows the failure instead
+    // of persisting an invented plan as learner progress.
+    expect(result.data).toBeUndefined();
   });
 });

@@ -8,6 +8,9 @@ import { scanAll } from '../scripts/i18n/check-no-user-literals.mjs';
 type Pack = Record<string, string>;
 
 describe('C30 — i18n pack coverage', () => {
+  // The AST boundary scan parses 80+ screen files with the TypeScript
+  // compiler, so it needs more than Vitest's 5 s default when the full suite
+  // runs in parallel. This is a scan-time budget, not a loosened assertion.
   it('ships the same keys in en, sw and fr', () => {
     const keys = Object.keys(en as Pack).sort();
     expect(keys.length).toBeGreaterThan(100);
@@ -20,7 +23,7 @@ describe('C30 — i18n pack coverage', () => {
     const { files, violations } = scanAll();
     expect(files.length).toBeGreaterThan(80);
     expect(violations.map((v) => `${v.file}:${v.line}:${v.column} ${v.kind} ${v.value}`)).toEqual([]);
-  });
+  }, 30000);
 
   it('never renders an untranslated key from a loaded pack', () => {
     const keys = Object.keys(en as Pack);

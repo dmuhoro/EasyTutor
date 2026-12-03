@@ -315,7 +315,7 @@ export default function LearningDashboardScreen(): React.ReactElement {
                 <Ionicons name="time-outline" size={14} color={LEGACY_COLORS.indigo400} />
                 <Text className="text-legacy-indigo400 text-xs font-dmsans ml-1 mr-3">{t('ag')} {Math.max(10, Math.round(nextAction.estimatedImprovement * 0.5))} {t('af')}</Text>
                 <Ionicons name="trending-up-outline" size={14} color={LEGACY_COLORS.indigo400} />
-                <Text className="text-legacy-indigo400 text-xs font-dmsans ml-1">+{Math.round(nextAction.estimatedImprovement)}{t('lt')}</Text>
+                <Text className="text-legacy-indigo400 text-xs font-dmsans ml-1">{t('lt')} {Math.round(nextAction.priorityScore)}</Text>
               </View>
             </TouchableOpacity>
           </View>

@@ -158,18 +158,9 @@ export async function generateStudyRoadmap(
     const selection = await resolveProviderSelection();
     const cacheKey = `easytutor_roadmap_cache:${userId || 'anon'}:${subjectId || 'default'}:${topicId || topic}`;
 
-    const fallbackPlaceholder: RoadmapData = {
-      title: `7-Day Study Roadmap for ${topic}`,
-      days: [
-        { day: 1, title: `Introduction to ${topic}`, tasks: [`Read introductory material on ${topic}`, `Define key foundational terms`, `Note core sub-topics`] },
-        { day: 2, title: `Core Concepts`, tasks: [`Study primary rules or formulations`, `Work through basic practice examples`, `Review foundational concepts`] },
-        { day: 3, title: `Intermediate Exercises`, tasks: [`Attempt simple quiz questions`, `Analyze solved textbook problems`, `Discuss foundational parts with peers`] },
-        { day: 4, title: `Practical Application`, tasks: [`Apply concepts to standard test scenarios`, `Create a summary card of key processes`, `Review common errors`] },
-        { day: 5, title: `Advanced Deep-Dive`, tasks: [`Solve complex multi-part questions`, `Read explanation for challenging edge cases`, `Compare theoretical concepts`] },
-        { day: 6, title: `Integration and Synthesis`, tasks: [`Summarize topic insights in own words`, `Formulate practice summaries`, `Test self on memory terms`] },
-        { day: 7, title: `Final Mastery Check`, tasks: [`Complete comprehensive mock test`, `Revise any remaining weak focus items`, `Conclude study roadmap session`] }
-      ]
-    };
+    // Reliability requires a typed fallback, but a failed generation must not
+    // be returned as a roadmap. The caller sees `success: false` and no data.
+    const fallbackPlaceholder: RoadmapData = { title: '', days: [] };
 
     const result = await executeWithReliability<RoadmapData>(
       fullSystemPrompt,
@@ -214,10 +205,18 @@ export async function generateStudyRoadmap(
       }
     }
 
+    if (!result.success || !result.data) {
+      return {
+        success: false,
+        error: result.error ?? 'No verified roadmap was generated. Please retry.',
+        provider: result.provider,
+        selectedProvider: result.selectedProvider,
+      };
+    }
+
     return {
-      success: result.success,
+      success: true,
       data: result.data,
-      error: result.error,
       provider: result.provider,
       selectedProvider: result.selectedProvider,
     };
@@ -249,16 +248,13 @@ export async function generateQuizQuestion(
 }> {
   const cacheKey = `easytutor_quiz_cache_v1:${unit}:${topic}`;
 
+  // Reliability requires a typed fallback, but a failed generation must not
+  // be returned as a quiz question. The caller sees `success: false`.
   const fallbackPlaceholder: QuizQuestion = {
-    question: `Practice check: Which statement best describes "${topic}" inside "${unit}"?`,
-    options: [
-      'It is a fundamental concept in this topic.',
-      'It is unrelated to this topic.',
-      'It is only used in highly specialized situations.',
-      'It is not part of the standard syllabus.',
-    ],
+    question: '',
+    options: [],
     correct: 0,
-    explanation: `Served offline practice question for "${topic}". Select the first option as baseline practice validation.`,
+    explanation: '',
   };
 
   try {
@@ -307,8 +303,7 @@ export async function generateQuizQuestion(
     }
 
     // Offline/fallback: replay a previously validated question from the local
-    // array cache, or serve the deterministic starter question. Both report
-    // the source actually used.
+    // array cache, or fail explicitly. No generated question is invented.
     try {
       const raw = await AsyncStorage.getItem(cacheKey);
       const cachedArray: QuizQuestion[] = raw ? JSON.parse(raw) : [];
@@ -327,8 +322,8 @@ export async function generateQuizQuestion(
     }
 
     return {
-      success: true,
-      data: fallbackPlaceholder,
+      success: false,
+      error: result.error ?? 'No verified quiz question is available. Please retry.',
       provider: result.provider,
       selectedProvider: result.selectedProvider,
     };
@@ -345,9 +340,8 @@ export async function generateQuizQuestion(
     }
 
     return {
-      success: true,
-      data: fallbackPlaceholder,
-      provider: 'placeholder',
+      success: false,
+      error: 'No verified quiz question is available. Please retry.',
     };
   }
 }

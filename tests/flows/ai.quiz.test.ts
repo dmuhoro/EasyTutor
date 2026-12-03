@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { safeParseQuiz, generateAIQuiz, getQuizQuestion, getStaticQuestion } from '../../lib/aiQuiz';
+import { safeParseQuiz, generateAIQuiz, getQuizQuestion } from '../../lib/aiQuiz';
 
 // Mock AI API
 vi.mock('../../lib/api', () => ({
@@ -65,8 +65,8 @@ describe('AI Quiz System', () => {
     });
   });
 
-  describe('Fallback Logic', () => {
-    it('returns static question when AI fails', async () => {
+  describe('Fail-closed generation', () => {
+    it('returns null instead of fabricating a question when AI fails', async () => {
       // Temporarily override the mock to simulate failure
       const { askTutor } = await import('../../lib/api');
       vi.mocked(askTutor).mockResolvedValueOnce({ success: false, error: 'API Down' });
@@ -77,16 +77,9 @@ describe('AI Quiz System', () => {
         subjectId: 'hs-physics'
       });
 
-      expect(result.question).toContain('Physics');
-      expect(result.explanation).toContain('Fallback');
-    });
-  });
-
-  describe('Static Questions', () => {
-    it('generates valid static structure', () => {
-      const result = getStaticQuestion('Chemistry');
-      expect(result.options.length).toBe(4);
-      expect(result.correctIndex).toBe(0);
+      // A deterministic placeholder would be recorded as real quiz evidence.
+      // The verified generation path must fail closed instead.
+      expect(result).toBeNull();
     });
   });
 });

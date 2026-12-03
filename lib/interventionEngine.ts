@@ -27,7 +27,12 @@ export interface Intervention {
   priorityScore: number; // 0-100 higher = more urgent
   plan: string; // short human‑readable plan
   expectedOutcome: string;
-  estimatedImprovement: number; // % increase in mastery estimate
+  /**
+   * Relative planning weight (0-100) used to rank interventions and budget
+   * study time. It is derived from the observed risk score; it is not a
+   * measured or promised mastery gain.
+   */
+  estimatedImprovement: number;
   rationale: string;
 }
 
@@ -55,7 +60,9 @@ export function generateInterventions(params: {
       priorityScore: w.riskScore,
       plan: `Execute a ${type.replace('_', ' ')} for ${w.topicId}`,
       expectedOutcome: `Improved mastery and reduced risk`,
-      estimatedImprovement: w.riskScore * 0.4, // rough estimate
+      // Bounded planning weight from the observed risk score; see the field
+      // contract above. Never rendered as a promised mastery percentage.
+      estimatedImprovement: Math.max(0, Math.min(40, Math.round(w.riskScore * 0.4))),
       rationale: w.reason,
     });
   }
@@ -70,9 +77,11 @@ export function prioritizeInterventions(candidates: Intervention[]): Interventio
   });
 }
 
-/** Estimate learning impact – placeholder linear scaling */
+/**
+ * Priority impact score for ordering interventions. This is a heuristic
+ * weighting of the observed priority score, not a predicted mastery gain.
+ */
 export function estimateLearningImpact(intervention: Intervention): number {
-  // Simple model: impact proportional to priorityScore and type weight
   const typeWeight: Record<InterventionType, number> = {
     review_topic: 1,
     active_recall: 1.1,
@@ -83,12 +92,12 @@ export function estimateLearningImpact(intervention: Intervention): number {
     mixed_topic_reinforcement: 1.0,
     targeted_remediation: 1.4,
   };
-  return Math.round(intervention.priorityScore * typeWeight[intervention.type]);
+  return Math.max(0, Math.min(100, Math.round(intervention.priorityScore * typeWeight[intervention.type])));
 }
 
 /** Build a concrete action plan string */
 export function buildActionPlan(intervention: Intervention): string {
-  return `\n---\n**Intervention:** ${intervention.type.replace('_', ' ')}\n**Topic:** ${intervention.topicId}\n**Plan:** ${intervention.plan}\n**Expected outcome:** ${intervention.expectedOutcome}\n**Estimated improvement:** ${intervention.estimatedImprovement}%\n**Rationale:** ${intervention.rationale}\n---\n`;
+  return `\n---\n**Intervention:** ${intervention.type.replace('_', ' ')}\n**Topic:** ${intervention.topicId}\n**Plan:** ${intervention.plan}\n**Expected outcome:** ${intervention.expectedOutcome}\n**Planning weight:** ${intervention.estimatedImprovement}/100\n**Rationale:** ${intervention.rationale}\n---\n`;
 }
 
 /** Rank next best actions – returns top N */

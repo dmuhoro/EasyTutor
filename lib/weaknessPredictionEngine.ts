@@ -43,6 +43,27 @@ export function calculateRiskScore(params: {
   return Math.min(100, score);
 }
 
+/**
+ * Confidence is the share of the four independent evidence sources that were
+ * actually available for the topic, not a fixed placeholder. A decline needs
+ * two mastery samples and two performance samples; retention needs one profile;
+ * trend context needs a snapshot. With no observed data the prediction cannot
+ * claim any confidence.
+ */
+export function calculatePredictionConfidence(params: {
+  masterySamples: number;
+  performanceSamples: number;
+  retentionSamples: number;
+  hasTrendSnapshot: boolean;
+}): number {
+  const masteryCoverage = Math.min(params.masterySamples, 2) / 2;
+  const performanceCoverage = Math.min(params.performanceSamples, 2) / 2;
+  const retentionCoverage = Math.min(params.retentionSamples, 1);
+  const trendCoverage = params.hasTrendSnapshot ? 1 : 0;
+  const coverage = (masteryCoverage + performanceCoverage + retentionCoverage + trendCoverage) / 4;
+  return Math.round(coverage * 100);
+}
+
 /** Detect whether mastery is declining based on recent vs older mastery */
 export function detectDecline(masteries: MasteryRecord[]): boolean {
   if (masteries.length < 2) return false;
@@ -133,6 +154,7 @@ export async function predictWeaknesses(userId: string): Promise<WeaknessPredict
     }
   }
 
+  const hasTrendSnapshot = Boolean(trendOverview.latest_snapshot);
   const predictions: WeaknessPrediction[] = [];
   for (const [key, data] of topics.entries()) {
     const [subjectId, topicId] = key.split(':');
@@ -142,7 +164,12 @@ export async function predictWeaknesses(userId: string): Promise<WeaknessPredict
     const stagnation = detectStagnation(trendOverview.latest_snapshot ?? null);
     const riskScore = calculateRiskScore({ masteryDecline, confidenceDecline, retentionFailure, stagnation });
     const severity = mapSeverity(riskScore);
-    const confidence = 90; // placeholder confidence
+    const confidence = calculatePredictionConfidence({
+      masterySamples: data.mastery.length,
+      performanceSamples: data.perf.length,
+      retentionSamples: data.retention.length,
+      hasTrendSnapshot,
+    });
     const reasons: string[] = [];
     if (masteryDecline) reasons.push('mastery decline');
     if (confidenceDecline) reasons.push('confidence drop');
