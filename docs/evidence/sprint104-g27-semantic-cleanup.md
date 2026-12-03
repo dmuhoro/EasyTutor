@@ -93,6 +93,19 @@ Both guards print only the rule and location, never a matched value.
 | `npm run perf:budget` | PASS — entry gzip 447,930 / 450,000 B; raw 1,696,832 / 1,750,000 B; 42 route chunks |
 | `npm run perf:login-route` | PASS — 675,656 / 733,000 B transferred @ 390 px |
 
+## Release closeout
+
+- Product commit on `main`: `e074a8c406ae3502fa9990179ec2c2fc62e4494b`.
+- Annotated tag: `v1.19.0` → tag object
+  `88500c9444d6e977eea0099095bdc6febabb7a4b`, peeled `e074a8c`.
+- Remote verification: `git ls-remote origin refs/tags/v1.19.0` and
+  `refs/tags/v1.19.0^{}` returned exactly those two SHAs.
+- CI on the tagged SHA: run `47057627482`, `success` — build, RLS matrix and
+  real-stack e2e jobs all passed.
+- GitHub release: non-draft, non-prerelease
+  `https://github.com/dmuhoro/EasyTutor/releases/tag/v1.19.0`.
+- `package.json`, `package-lock.json` and `app.json` all report `1.19.0`.
+
 ## Limits
 
 - No physical-device PWA install, native touch/accessibility walkthrough, or

@@ -72,6 +72,14 @@ both guards exited 0 after removing the probe.
 Full gate results are recorded in
 `docs/evidence/sprint104-g27-semantic-cleanup.md`.
 
+## Release
+
+`v1.19.0` was cut from product commit `e074a8c` as annotated tag object
+`88500c9`, pushed, verified via `git ls-remote` (peeled `e074a8c`) and published
+as a non-draft GitHub release. Tagged SHA CI run `47057627482` passed build, RLS
+matrix and real-stack e2e. `package.json` / `package-lock.json` / `app.json`
+report `1.19.0`.
+
 ## Limits
 
 G-27's reviewed runtime and semantic paths are closed. This is not a claim that

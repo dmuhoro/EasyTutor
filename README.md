@@ -13,11 +13,11 @@
 
 **Live web build:** https://easytutor-ten.vercel.app
 
-**Current source version:** `1.19.0` — the Sprint 104 truth release (`v1.19.0`). The previously released `v1.18.0` tag remains on `7f21700fe7fd4c541b4ad40728777335165405b7`, and `v1.17.0` remains unchanged. The annotated `v1.19.0` tag object and remote verification are recorded in `STATUS.md` after push.
+**Current release:** [`v1.19.0`](https://github.com/dmuhoro/EasyTutor/releases/tag/v1.19.0) — annotated tag `88500c9444d6e977eea0099095bdc6febabb7a4b`, peeled commit `e074a8c406ae3502fa9990179ec2c2fc62e4494b`, non-draft release published, green `main` CI run `47057627482` on that SHA. The previously released `v1.18.0` tag remains on `7f21700fe7fd4c541b4ad40728777335165405b7`, and `v1.17.0` remains unchanged.
 
 **Android preview build (web download):** [Download APK](https://expo.dev/artifacts/eas/pfetjd88ev51rvkroZBBvzlM5nhprZxHkI61DXn2_Hs.apk) · [build page](https://expo.dev/accounts/dmuhoro/projects/easytutor/builds/2bc96cd4-60fb-4f7b-ab50-7881785d29af) · 111,927,323 bytes · SHA-256 `33092ed6ddd8d345c021040d90fde8d5395458171a60f0754d0c303ab4990235`.
 
-This is a signed `preview` build from `main` `71b388f` after the v1.17.0 German-track integration, C13 Socratic wiring and the 1.18.0 source version. The two public Supabase config values are inlined once each and `STITCH_API_KEY` is absent; only counts were checked. EAS reported `appVersion 1.0.0` (remote app version source); the source version is now 1.19.0 and this APK predates the Sprint 104 truth release. This is **not** a Play Store release and not a release artifact; the current tag/release is `v1.19.0` cut from the Sprint 104 truth commit. No physical-device walkthrough has been performed. See `docs/evidence/S101-final-apk.md` and `docs/evidence/S101-v1.18.0-release-closeout.md`.
+This is a signed `preview` build from `main` `71b388f` after the v1.17.0 German-track integration, C13 Socratic wiring and the 1.18.0 source version. The two public Supabase config values are inlined once each and `STITCH_API_KEY` is absent; only counts were checked. EAS reported `appVersion 1.0.0` (remote app version source); the source version is now 1.19.0 and this APK predates the Sprint 104 truth release. This is **not** a Play Store release and not a release artifact; the current tag/release is `v1.19.0` (annotated `88500c9`, peeled `e074a8c`). No physical-device walkthrough has been performed. See `docs/evidence/S101-final-apk.md` and `docs/evidence/S101-v1.18.0-release-closeout.md`.
 
 The live web host was observed `READY` for merged `main` commits `485bd79`, `71b388f`, `1bab683`, `7f21700` (the `v1.18.0` tag SHA, deployment `dpl_FQEUFjNzYzxzqpgCugZdXTKHtwc5`), `03a44ca` (first docs merge, deployment `dpl_2SWNsFDwWTNhFHE6W418KqfFsYMR`) and `e4e548a` (second docs merge, deployment `dpl_4yPp4uxCMYvSBWZrABYC7rqu8Fc8`) with HTTP `200` on `/` and `/login` for the earlier SHAs and on `/` for `7f21700`, `03a44ca` and `e4e548a`; no browser performance, device or live-user proof is claimed. See `docs/evidence/S101-promotion-ci-deployment.md` and `docs/evidence/S101-v1.18.0-release-closeout.md`.
 
@@ -259,7 +259,7 @@ npm run capacity:check -- --learners 100  # integer demand vs recorded tier; RED
 npm run qa:live-preflight  # live-proof prerequisites by name; never claims a live flow
 node scripts/architecture/validate_boundaries.js
 npm run check:ai-boundary  # no disabled direct rail or direct Groq/Anthropic endpoint
-npm run guard:secrets      # source secret + public-env allowlist guards
+npm run guard:secrets      # secret + public-env guards over every source dir and the exported dist/ bundle
 npm run audit:full         # aggregated audit; exits non-zero on any failed verification
 node scripts/qa/qa_runner.js
 ```
