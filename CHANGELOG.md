@@ -1,4 +1,38 @@
-## [Unreleased — Sprint 104 G-28 lint debt] — 2026-12-02
+## [1.19.0] — 2026-12-03
+
+Release for the Sprint 104 truth pass. The updated gate is 141 files / 768
+tests, typecheck 0, lint 0 errors / 0 warnings, boundaries 0 violations, QA all
+systems verified, Expo web export, entry gzip 447,930 / 450,000 B and login
+675,656 / 733,000 B. R7 and R8 are met for this change; G-27 is done on the
+reviewed runtime and semantic paths. Device, owner and live-AI proof remain
+outside this release.
+
+### G-27 semantic-marker cleanup
+
+- Removed the remaining fabricated fallbacks: the static quiz question and
+  failed-batch substitute, the scripted voice transcript, starter roadmaps,
+  canned explanations and the fixed weakness-prediction confidence. A failed
+  generation now returns `null`, an empty batch or `success: false`; the live
+  study screen tells the learner that speech recognition is unavailable.
+- Weakness confidence now scales with observed mastery/performance/retention
+  coverage. Intervention and learning-plan values are bounded planning weights
+  rendered as priority, not promised mastery percentages; the
+  `learning_interventions.estimated_improvement` column is unchanged.
+- Corrected the one stale caller found by the new `null` contract
+  (`screens/self_directed/roadmap.tsx`) and reworded the knowledge-graph
+  comments to describe the keyword/title approximation honestly.
+- Extended the public-env guard to the exported `dist/` bundle and removed the
+  stale `--include-dist` instruction from the secret guard. Red/green controls
+  observed for a disallowed `EXPO_PUBLIC_*` name and fake key material in
+  `dist/`; neither guard prints a matched value.
+- Added `tests/weaknessPrediction.confidence.test.ts`,
+  `tests/interventionEngine.test.ts` and `tests/flows/ai.failClosed.test.ts`;
+  updated the quiz, voice and offline roadmap tests to assert fail-closed
+  behaviour. Each changed source failed its new assertion when restored from
+  the previous commit and passed after restore. Evidence:
+  `docs/evidence/sprint104-g27-semantic-cleanup.md`.
+
+### G-28 lint debt — 2026-12-02
 
 - Cleared all 106 `@typescript-eslint/no-unused-vars` warnings: 96 were dead
   bindings, unused imports, unused catch bindings, and an unreachable success
@@ -19,7 +53,7 @@
   warnings); architecture; QA runner; Expo web export. Evidence:
   `docs/evidence/sprint104-g28-lint-debt.md`.
 
-## [Unreleased — Sprint 104 truthful runtime metrics] — 2026-12-02
+### G-27 truthful runtime metrics — 2026-12-02
 
 - Device profiling reads connectivity lazily through the installed NetInfo
   adapter and reports unknown when reachability is not confirmed. Hardware,
@@ -32,8 +66,8 @@
   and unsupported offline operations return explicit failures instead of
   generated lessons, quizzes, recommendations, or confidence scores.
 - Verified: 137 test files / 756 tests; typecheck; lint (0 errors / 106
-  warnings); QA runner; architecture validator; Expo web export. G-27 remains
-  partial while broader semantic debt-marker cleanup remains outstanding.
+  warnings); QA runner; architecture validator; Expo web export. The remaining
+  semantic marker cleanup landed in the G-27 section above.
 
 ## [Unreleased — Sprint 102 verification corrections] — 2026-12-02
 
@@ -41,9 +75,9 @@
 
 - Replaced stale G-24/G-28 tracker figures with current AST/lint measurements.
   G-24 (110 explicit-any type nodes) and G-26 (98 component literals) remain
-  open. G-27's live runtime metrics were corrected in Sprint 104; semantic
-  marker cleanup remains open. G-28 currently measures 106 lint + 13 orphan
-  warnings. None of these debts is claimed cleared.
+  open. G-27's live runtime metrics were corrected in Sprint 104, and its
+  semantic cleanup closed on 2026-12-03; G-28 closed at 0 lint warnings. The
+  figures here are the pre-cleanup measurement, kept as the historical record.
 
 ## [Unreleased — Sprint 103 G-18/G-19] — 2026-12-02
 
@@ -71,13 +105,16 @@ below are historical snapshots, not the current state.
 - The earlier Setup/Progress changes also targeted unrouted duplicates. Sprint
   103 wires goal persistence into the live setup wizard; the live progress route
   already renders store data without an artificial delay.
-- Widened the raw-hex scanner to 348 shipped source files. i18n remains partial:
-  87 app/screen files pass the existing gate, while 98 visible literals remain
-  across 37 component TSX files.
-- G-27 remains partial: cloud execution fails closed, while profiler network
-  fields and resource-usage values are still simulated/zero placeholders.
-- Current local evidence: 133 files / 742 tests, typecheck and web export pass;
-  lint warnings and all remaining limits are recorded in the evidence report.
+- At this point i18n was partial: 87 app/screen files passed the then-current
+  gate, while 98 visible literals remained across 37 component TSX files. G-26
+  subsequently closed the component boundary.
+- At this point G-27 was partial: cloud execution failed closed, while profiler
+  network fields and resource-usage values were still simulated/zero
+  placeholders. Sprint 104 removed those measurements and the semantic
+  fallbacks; see `[1.19.0]` above.
+- Current local evidence at that point: 133 files / 742 tests, typecheck and web
+  export pass; lint warnings and all remaining limits are recorded in the
+  evidence report.
 - G-15 desktop proof maps the shared `/practice` and `/tutor/session` routes,
   adds hover/focus-visible/reduced-motion behavior, and runs a 1280 px Playwright
   interaction check in CI.

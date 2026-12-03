@@ -11,8 +11,8 @@ Claims are verified against the code and gates this session, not trusted from hi
 > **Readiness:** computed completeness, milestone scores and the next unblocked rows live in
 > [`docs/READINESS.md`](docs/READINESS.md), generated from `docs/readiness/register.json`. Percentages are deliberately not duplicated here.
 
-**Version:** 1.18.0 (`v1.18.0` tag and release published; `v1.17.0` remains the untouched baseline tag) · **Expo SDK:** 57 · **React Native:** 0.86.3 · **React:** 19.2.3 ·
-**TypeScript:** 6.0.3 · **Last verified:** 2026-11-30 (green `main` CI run `46448632147` on final docs SHA `e4e548a`, preceded by `46445438455` on `03a44ca`, `v1.18.0` tag object `a6d3565` peeled to product SHA `7f21700` and non-draft release published, hosted migration constraint, production Vercel `dpl_4yPp4uxCMYvSBWZrABYC7rqu8Fc8` READY on `e4e548a`; historical full gate, 118 files / 622 tests, login 675,543 / 733,000 B; Sprint 85 C30/GT-15/E13-T1/E13-T2 `VERIFIED-IN-CI` on runs `45893123264` / `45894081399`, tag `v1.16.7` pushed and verified (annotated `22ffd0c69fb512da074a890213d905726a65b5fd`, peeled `85bb4b7389babe8504ef462564f7bd4437d38616`, docs merge main run `45895802210` success); Sprint 84 C36/GT-19/E14-T1/E14-T2 `VERIFIED-IN-CI` on runs `45881056821` / `45882269703`, tag `v1.16.6` pushed and verified; Sprint 83 C31/GT-16 `VERIFIED-IN-CI` on runs `45875822495` / `45876273379`, tag `v1.16.5` pushed and verified; Sprint 82 GT-06/E11-T1/E11-T2 `VERIFIED-IN-CI` on runs `45869512081` / `45870030054`, tag `v1.16.4` pushed and verified; Sprint 81 C22/E10-T2 `VERIFIED-IN-CI` on runs `45852268904` / `45852837904`, tag `v1.16.3` pushed and verified; earlier C03/C04 `VERIFIED-IN-CI` on pushed green run `45780554213` with red/green proof in `docs/evidence/C03-C04-real-screen.md` and `docs/evidence/sprint78-ci-proof.md`; E11 adapter spike locally green but rejected by three failed real-stack CI attempts on run `45775046681`, reverted with evidence in `docs/evidence/sprint77-e11-ci-rejected.md`; curriculum source-status real-screen proof in `docs/evidence/sprint76-curriculum-status-badge.md`; earlier E11 rejections in `docs/evidence/sprint59-mastery-unification-rejected.md` and `docs/evidence/sprint62-mastery-headroom-rejected.md` remain historical); earlier 2026-11-25 full gate run, due-review + actionable recommendation real-screen proofs in `docs/evidence/sprint60-spaced-repetition-surface.md` and `docs/evidence/sprint63-recommendation-surface.md`; earlier 2026-11-24 full gate run, secret-boundary verification
+**Version:** 1.19.0 (`v1.19.0` cut from the Sprint 104 truth commit; `v1.18.0` and `v1.17.0` remain published, untouched) · **Expo SDK:** 57 · **React Native:** 0.86.3 · **React:** 19.2.3 ·
+**TypeScript:** 6.0.3 · **Last verified:** 2026-12-03 (local full gate on the Sprint 104 truth commit: typecheck 0, lint 0 errors / 0 warnings, 141 files / 768 tests, boundaries 0, cycles 0 errors / 6 documented orphans, both secret guards, QA all systems, web export, entry 447,930 / 450,000 B, login 675,656 / 733,000 B; previous remote verification 2026-11-30, green `main` CI run `46448632147` on final docs SHA `e4e548a`, preceded by `46445438455` on `03a44ca`, `v1.18.0` tag object `a6d3565` peeled to product SHA `7f21700` and non-draft release published, hosted migration constraint, production Vercel `dpl_4yPp4uxCMYvSBWZrABYC7rqu8Fc8` READY on `e4e548a`; historical full gate, 118 files / 622 tests, login 675,543 / 733,000 B; Sprint 85 C30/GT-15/E13-T1/E13-T2 `VERIFIED-IN-CI` on runs `45893123264` / `45894081399`, tag `v1.16.7` pushed and verified (annotated `22ffd0c69fb512da074a890213d905726a65b5fd`, peeled `85bb4b7389babe8504ef462564f7bd4437d38616`, docs merge main run `45895802210` success); Sprint 84 C36/GT-19/E14-T1/E14-T2 `VERIFIED-IN-CI` on runs `45881056821` / `45882269703`, tag `v1.16.6` pushed and verified; Sprint 83 C31/GT-16 `VERIFIED-IN-CI` on runs `45875822495` / `45876273379`, tag `v1.16.5` pushed and verified; Sprint 82 GT-06/E11-T1/E11-T2 `VERIFIED-IN-CI` on runs `45869512081` / `45870030054`, tag `v1.16.4` pushed and verified; Sprint 81 C22/E10-T2 `VERIFIED-IN-CI` on runs `45852268904` / `45852837904`, tag `v1.16.3` pushed and verified; earlier C03/C04 `VERIFIED-IN-CI` on pushed green run `45780554213` with red/green proof in `docs/evidence/C03-C04-real-screen.md` and `docs/evidence/sprint78-ci-proof.md`; E11 adapter spike locally green but rejected by three failed real-stack CI attempts on run `45775046681`, reverted with evidence in `docs/evidence/sprint77-e11-ci-rejected.md`; curriculum source-status real-screen proof in `docs/evidence/sprint76-curriculum-status-badge.md`; earlier E11 rejections in `docs/evidence/sprint59-mastery-unification-rejected.md` and `docs/evidence/sprint62-mastery-headroom-rejected.md` remain historical); earlier 2026-11-25 full gate run, due-review + actionable recommendation real-screen proofs in `docs/evidence/sprint60-spaced-repetition-surface.md` and `docs/evidence/sprint63-recommendation-surface.md`; earlier 2026-11-24 full gate run, secret-boundary verification
 and attached Android device in `docs/evidence/2026-11-24-verification-and-secret-boundaries.md`;
 release `v1.16.0`; Sprint 33 gate proof in `docs/evidence/2026-11-23-lighthouse-80.md`; Vercel
 access and production browser Lighthouse attempt in
@@ -34,6 +34,20 @@ Production browser Lighthouse on this host was **below 80** (`/` 65→71, `/logi
 
 **Verification update (2026-12-02):** KiloCode's PRs #118–#120 are merged. Their exact main SHA `d34fa02` has GitHub Actions CI run `46744748481` green (build, RLS matrix, real stack). Independent local verification after corrective changes is recorded in `docs/evidence/sprint102-kilo-report-verification.md`; current worktree is uncommitted and is not covered by that remote CI run.
 
+**Sprint 104 G-27 semantic cleanup (2026-12-03):** the remaining fabricated
+fallbacks are gone. The verified AI and quiz paths now return explicit failure
+or `null` instead of a deterministic static question, a scripted voice
+transcript, a starter roadmap, or a canned explanation; the study screen tells
+the learner that speech recognition is unavailable instead of sending invented
+input to the tutor. Weakness-prediction confidence is derived from the share of
+observed evidence sources instead of a fixed 90, and intervention/learning-plan
+figures are bounded planning weights rather than promised mastery percentages.
+Two guards now scan the exported `dist/` bundle as well as every source
+directory; red/green controls were observed with a disallowed
+`EXPO_PUBLIC_*` name and fake key material. G-27 is **DONE**; R7 and R8 are
+**MET** for this change. Broader device/owner gates are unchanged. See
+`docs/evidence/sprint104-g27-semantic-cleanup.md`.
+
 **Sprint 104 local verification (2026-12-02):** G-27's live runtime metrics were
 corrected to report observed connectivity and explicit unknowns for unavailable
 hardware/resource measurements. Local model/cache misses and unsupported offline
@@ -50,8 +64,8 @@ web export. `lint:cycles` is at 0 errors / 6 orphan warnings; the graph was
 strengthened (`tsPreCompilationDeps`) so type-only imports count, and the 6
 remaining orphans are genuine unwired modules documented below. See
 `docs/evidence/sprint104-g27-truthful-runtime.md` and
-`docs/evidence/sprint104-g28-lint-debt.md`. G-27 remains partial because broader
-semantic debt-marker cleanup is not yet complete.
+`docs/evidence/sprint104-g28-lint-debt.md`. G-27's runtime layer landed here;
+the broader semantic marker cleanup landed on 2026-12-03 and is recorded above.
 
 **Sprint 103 progress (2026-12-02):** G-18 now has real narrow/wide screenshots,
 an exported-artifact installability audit, CI and mobile browser asset checks.
