@@ -5,7 +5,7 @@
  *
  * Two scopes, deliberately different:
  *
- *  * SHIPPED dirs (client source, `public/`, and `dist/` with --include-dist):
+ *  * SHIPPED dirs (client source, `public/`, and the exported `dist/` bundle):
  *    every rule applies. A credential NAME such as `service_role` is itself a
  *    defect here because client code must never read a server-only secret.
  *  * REPO dirs (`tests/`, `scripts/`, `supabase/`): only credential VALUE rules
@@ -19,7 +19,10 @@
  * The guard never prints a matched value — only the rule and location — so it
  * cannot itself leak a secret into CI logs.
  *
- * Usage: node scripts/security/check_secret_exposure.mjs [--include-dist]
+ * Usage: node scripts/security/check_secret_exposure.mjs
+ *
+ * `dist/` is always in scope. `--include-dist` is still accepted for older
+ * callers, but it no longer changes the scanned set.
  */
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';

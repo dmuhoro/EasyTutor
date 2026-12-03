@@ -18,6 +18,7 @@ const ALLOWLIST_FILE = join(ROOT, 'scripts/public-env-allowlist.txt');
 const CLIENT_DIRS = [
   'app',
   'components',
+  'dist',
   'hooks',
   'lib',
   'screens',
