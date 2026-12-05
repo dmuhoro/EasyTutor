@@ -695,5 +695,6 @@
   "libraryImportFailed": "Imeshindwa kuingiza dondoo hizi.",
   "notesImported": "Vipande {{count}} vya dondoo vimeingizwa.",
   "notesPartiallyImported": "Vipande {{stored}} kati ya {{total}} vimehifadhiwa; {{failed}} vimeshindwa.",
-  "someNoteChunksFailed": "Baadhi ya vipande havikuhifadhiwa. Unaweza kuingiza tena bila kutengeneza nakala."
+  "someNoteChunksFailed": "Baadhi ya vipande havikuhifadhiwa. Unaweza kuingiza tena bila kutengeneza nakala.",
+  "yd": "Tumia muundo wa YYYY-MM-DD (mf. 2026-12-31)."
 }

@@ -41,7 +41,7 @@ vi.mock('expo-linear-gradient', () => ({
   LinearGradient: ({ children }: { children: React.ReactNode }) => React.createElement('LinearGradient', null, children),
 }));
 
-import SetupWizard from '../../screens/setup-wizard';
+import SetupWizard, { isValidIsoDate, resolveSetupLearningMode } from '../../screens/setup-wizard';
 
 (globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -101,5 +101,17 @@ describe('live setup wizard persistence', () => {
     }), expect.any(Object));
     expect(fx.setSetupGoal).toHaveBeenCalledWith('Pass mathematics');
     expect(fx.setOnboardingComplete).toHaveBeenCalledWith(true);
+  });
+
+  it('maps tvet to high_school learning_mode and validates YYYY-MM-DD exam dates', () => {
+    expect(resolveSetupLearningMode('tvet')).toBe('high_school');
+    expect(resolveSetupLearningMode('high_school')).toBe('high_school');
+    expect(resolveSetupLearningMode('university')).toBe('university');
+    expect(resolveSetupLearningMode('self_directed')).toBe('self_directed');
+
+    expect(isValidIsoDate('2026-12-31')).toBe(true);
+    expect(isValidIsoDate('2026-02-30')).toBe(false);
+    expect(isValidIsoDate('December 2026')).toBe(false);
+    expect(isValidIsoDate('')).toBe(false);
   });
 });

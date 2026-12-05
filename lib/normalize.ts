@@ -20,10 +20,6 @@ function isNumber(value: unknown): value is number {
   return typeof value === 'number';
 }
 
-function isBoolean(value: unknown): value is boolean {
-  return typeof value === 'boolean';
-}
-
 function isArray(value: unknown): value is unknown[] {
   return Array.isArray(value);
 }
@@ -46,9 +42,12 @@ export function normalizeProfile(raw: unknown): NormalizedProfile {
   return {
     id: isString(raw.id) ? raw.id : undefined,
     email: isString(raw.email) ? raw.email : null,
-    onboarding_complete: isBoolean(raw.onboarding_complete),
+    // `isBoolean(x)` only proves the type; returning that predicate would turn
+    // an explicit `false` into `true` (an onboarding bypass). Fail closed unless
+    // the value is literally `true`.
+    onboarding_complete: raw.onboarding_complete === true,
     learning_mode: normalizedLearningMode,
-    is_beta_user: isBoolean(raw.is_beta_user),
+    is_beta_user: raw.is_beta_user === true,
   };
 }
 

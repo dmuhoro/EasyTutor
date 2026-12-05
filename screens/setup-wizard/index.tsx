@@ -10,9 +10,28 @@ import { useRoadmapStore, LearningMode } from "../../store/roadmapStore";
 import { useSettingsStore } from "../../store/settingsStore";
 import * as Haptics from '../../lib/haptics';
 import { LinearGradient } from 'expo-linear-gradient';
+import { ensureStyleInterop } from '../../lib/nativewindInterop';
+
+ensureStyleInterop(LinearGradient);
 import { track } from '../../lib/analytics';
 import { Database } from '../../src/infrastructure/database';
 import { portalFromMode } from "../../store/roadmapStore";
+import { isSupabaseAvailable } from '../../lib/supabase';
+
+const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+export function isValidIsoDate(raw: string): boolean {
+  const value = raw.trim();
+  if (!ISO_DATE_RE.test(value)) return false;
+  const [y, m, d] = value.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+}
+
+export function resolveSetupLearningMode(level: LearningMode | 'tvet' | ''): LearningMode {
+  if (level === 'university' || level === 'self_directed') return level;
+  return 'high_school';
+}
 
 type SetupStep =
   | 'country'
@@ -89,6 +108,7 @@ export default function SetupWizard() {
 
   const [step, setStep] = useState<SetupStep>('country');
   const [loading, setLoading] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
   const [form, setForm] = useState<SetupFormData>({
     country: '',
     level: '',
@@ -131,7 +151,7 @@ export default function SetupWizard() {
       case 'country': return !!form.country;
       case 'level': return !!form.level;
       case 'track': return !!form.track;
-      case 'goal': return !!form.goal.trim() && !!form.examDate;
+      case 'goal': return !!form.goal.trim() && isValidIsoDate(form.examDate);
       case 'schedule': return form.dailyMinutes > 0;
       case 'preferences': return !!form.language && !!form.dataMode;
       default: return true;
@@ -141,29 +161,37 @@ export default function SetupWizard() {
   const handleComplete = async () => {
     if (!user) return;
     setLoading(true);
+    setSaveError(null);
     Haptics.notificationAsync('success');
 
+    const resolvedMode = resolveSetupLearningMode(form.level);
     try {
       // Persist setup privately via governed write (user's private scope).
       const authUser = await Database.getAuthenticatedUser();
       await Database.governedWrite('profiles', {
         id: authUser.id,
         email: authUser.email,
-        learning_mode: (form.level === 'self_directed' ? 'self_directed' : form.level as LearningMode),
+        learning_mode: resolvedMode,
         onboarding_complete: true,
         country: form.country,
         curriculum_track: form.track,
-        learning_goal: form.goal,
-        exam_date: form.examDate,
+        learning_goal: form.goal.trim(),
+        exam_date: form.examDate.trim(),
         daily_minutes: form.dailyMinutes,
         language: form.language,
         data_mode: form.dataMode,
       }, {
-        portalType: portalFromMode(form.level === 'self_directed' ? 'self_directed' : form.level as LearningMode),
+        portalType: portalFromMode(resolvedMode),
       });
     } catch (err) {
       console.error('[ERROR] [SETUP] profile write failed', err);
-      // Never silently drop: complete locally, sync on reconnect (Article II).
+      const message = err instanceof Error && err.message ? err.message : t('la');
+      if (isSupabaseAvailable()) {
+        setSaveError(message);
+        setLoading(false);
+        return;
+      }
+      // Offline-only fallback: apply locally when Supabase is unconfigured.
       Alert.alert(
         t('dl'),
         t('la')
@@ -172,7 +200,7 @@ export default function SetupWizard() {
 
     // Apply preferences immediately (local-first).
     setLowDataMode(form.dataMode === 'low');
-    setLearningMode(form.level === 'self_directed' ? 'self_directed' : form.level as LearningMode);
+    setLearningMode(resolvedMode);
     setOnboardingComplete(true);
     setSetupGoal(form.goal.trim());
 
@@ -335,6 +363,9 @@ export default function SetupWizard() {
             placeholder={t('dq')}
             placeholderTextColor={LEGACY_COLORS.nightBorderStrong}
           />
+          {form.examDate.trim().length > 0 && !isValidIsoDate(form.examDate) && (
+            <Text className="text-amber-400 text-xs font-dmsans mt-2">{t('yd')}</Text>
+          )}
         </View>
       </View>
     </View>
@@ -464,6 +495,11 @@ export default function SetupWizard() {
       <Text className="text-legacy-night-text-muted text-xl font-dmsans text-center leading-8 mb-10 max-w-[280px]">
         {t('n')}
       </Text>
+      {saveError && (
+        <View className="w-full mb-4 px-4 py-3 rounded-xl bg-legacy-red950 border border-legacy-red700">
+          <Text className="text-legacy-rose300 text-xs font-dmsans text-center">{saveError}</Text>
+        </View>
+      )}
       <TouchableOpacity
         onPress={handleComplete}
         disabled={loading}
@@ -482,7 +518,7 @@ export default function SetupWizard() {
   );
 
   return (
-    <LinearGradient colors={[LEGACY_COLORS.nightCanvas, LEGACY_COLORS.nightSurface, LEGACY_COLORS.nightCanvas]} className="flex-1">
+    <LinearGradient colors={[LEGACY_COLORS.nightCanvas, LEGACY_COLORS.nightSurface, LEGACY_COLORS.nightCanvas]} className="flex-1" style={{ flex: 1 }}>
       <SafeAreaView className="flex-1">
         <View className="px-6 py-4">
           <View className="flex-row justify-between items-center mb-8">

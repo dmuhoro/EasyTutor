@@ -695,5 +695,6 @@
   "libraryImportFailed": "Could not import these notes.",
   "notesImported": "Imported {{count}} note chunks.",
   "notesPartiallyImported": "Stored {{stored}} of {{total}} note chunks; {{failed}} failed.",
-  "someNoteChunksFailed": "Some note chunks were not saved. Re-importing is safe."
+  "someNoteChunksFailed": "Some note chunks were not saved. Re-importing is safe.",
+  "yd": "Use YYYY-MM-DD format (e.g. 2026-12-31)."
 }
