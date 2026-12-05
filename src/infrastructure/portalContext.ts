@@ -1,4 +1,5 @@
 import type { PortalType } from '../types/canonical';
+import { portalFromMode } from '../domain/learning/portal';
 import { normalizePortalType } from './database/portalFilters';
 
 /**
@@ -34,6 +35,12 @@ export const getActiveLearningMode = (): LearningMode | null => {
   return mode === 'high_school' || mode === 'university' || mode === 'self_directed'
     ? mode
     : null;
+};
+
+/** The active portal, or null before onboarding has selected a mode. */
+export const getActivePortalType = (): PortalType | null => {
+  const mode = getActiveLearningMode();
+  return mode ? portalFromMode(mode) : null;
 };
 
 /**

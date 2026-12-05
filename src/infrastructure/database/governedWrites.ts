@@ -6,10 +6,11 @@ import { isPortalScoped, ownerColumnFor } from './tableGovernance';
 
 export interface GovernedWriteInput {
   table: string;
-  portalType: PortalType;
+  /** Required only for portal-scoped tables; non-portal tables ignore it. */
+  portalType?: PortalType;
   userId: string;
   payload: GovernedPayload | readonly GovernedPayload[];
-  action?: 'insert' | 'upsert';
+  action?: 'insert' | 'upsert' | 'update';
   matchFields?: Record<string, unknown>;
 }
 
@@ -43,7 +44,7 @@ const identityColumnForTable = (table: string): string => {
 
 const stampPayload = (
   payload: GovernedPayload | readonly GovernedPayload[],
-  portalType: PortalType,
+  portalType: PortalType | undefined,
   userId: string,
   table: string,
 ): GovernedPayload | GovernedPayload[] => {
@@ -53,7 +54,7 @@ const stampPayload = (
   const stamped = rows.map((row) => ({
     ...row,
     [identityColumn]: (row as Record<string, unknown>)[identityColumn] ?? userId,
-    ...(portalScoped ? { portal_type: portalType } : {}),
+    ...(portalScoped ? { portal_type: assertPortalType(portalType) } : {}),
   }));
 
   return Array.isArray(payload) ? stamped : stamped[0];
@@ -63,12 +64,42 @@ export const executeGovernedWrite = async <T>(
   client: SupabaseClient,
   input: GovernedWriteInput,
 ): Promise<T> => {
-  const portalType = assertPortalType(input.portalType);
-  assertPayloadOwnership(portalType, input.payload);
+  // A profile row is one per user, not one per portal. Requiring a portal here
+  // blocked the pre-onboarding profile create before the learner had chosen a
+  // mode; portal-scoped tables still fail closed without one.
+  const portalType = isPortalScoped(input.table)
+    ? assertPortalType(input.portalType)
+    : undefined;
+
+  if (portalType) assertPayloadOwnership(portalType, input.payload);
 
   const payload = stampPayload(input.payload, portalType, input.userId, input.table);
   const action = input.action ?? 'upsert';
   const builder = client.from(input.table);
+
+  if (action === 'update') {
+    if (Array.isArray(input.payload)) {
+      throw new Error('[GOVERNANCE ERROR] Governed update requires a single row object.');
+    }
+    const identityColumn = identityColumnForTable(input.table);
+    const updateBody = { ...(payload as Record<string, unknown>) };
+    delete updateBody[identityColumn];
+    if (Object.keys(updateBody).length === 0) {
+      throw new Error('[GOVERNANCE ERROR] Governed update requires at least one column to update.');
+    }
+    let query = builder.update(updateBody).eq(identityColumn, input.userId);
+    if (portalType) {
+      query = query.eq('portal_type', portalType);
+    }
+    const result = isSelectableMutation<T>(query)
+      ? await query.select().single()
+      : await query as WriteResult<T>;
+    if (result.error) {
+      throw new Error(`[DB WRITE FAILURE] [${input.table}] ${result.error.message}`);
+    }
+    return result.data as T;
+  }
+
   const mutation = action === 'insert'
     ? builder.insert(payload)
     : builder.upsert(payload, input.matchFields

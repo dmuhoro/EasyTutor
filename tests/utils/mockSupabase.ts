@@ -290,12 +290,22 @@ class QueryBuilder {
   }
 
   update(payload: Row) {
-    return {
-      eq: async (column: string, value: any) => {
+    const updateBuilder = {
+      eq: (column: string, value: any) => {
         this.filters.push({ column, op: 'eq', value });
-        return this.updateRows(payload);
+        return updateBuilder;
       },
+      select: () => ({
+        single: async () => {
+          const result = await this.updateRows(payload);
+          if (result.error) return result;
+          return { data: result.data?.[0] ?? null, error: null };
+        },
+      }),
+      then: (resolve: (value: any) => void, reject?: (reason: any) => void) =>
+        this.updateRows(payload).then(resolve, reject),
     };
+    return updateBuilder;
   }
 
   then(resolve: (value: any) => void) {

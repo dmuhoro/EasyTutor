@@ -1,8 +1,9 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { logError } from '../lib/logEvent';
+import { logError, logEvent } from '../lib/logEvent';
 import { Database } from '../src/infrastructure/database';
+import { getActivePortalType } from '../src/infrastructure/portalContext';
 import { SYSTEM_CONFIG } from '../src/config/registry';
 import { PortalType } from '../src/types/canonical';
 import { resolveTopicIdOrThrow } from '../lib/resolveTopicId';
@@ -137,44 +138,72 @@ export const useProgressStore = create<ProgressState>()(
         if (!userId) return;
 
         try {
-          // ENFORCE GOVERNED QUERY (PORTAL ISOLATION)
-          const { data: progressData, error: progressError } = await Database.governedQuery({
-            table: 'user_progress',
-            columns: 'subject_id, topic_id',
-            userId,
-          });
-
-          if (progressError) {
-            logError('PROGRESS_user_progress_fetch_failed', progressError);
+          // Portal-partitioned progress has no safe row set before onboarding
+          // has selected a mode. Defer it explicitly and let the shell re-run
+          // this sync once the mode is published; never guess a portal.
+          const portalType = getActivePortalType();
+          if (!portalType) {
+            void logEvent('WARN', 'progress_cloud_sync_deferred_no_portal', { userId });
           } else {
-            const mappedProgress: Record<string, string[]> = {};
-            ((progressData ?? []) as unknown as ProgressRow[]).forEach((item) => {
-              if (!mappedProgress[item.subject_id]) mappedProgress[item.subject_id] = [];
-              mappedProgress[item.subject_id].push(item.topic_id);
+            // ENFORCE GOVERNED QUERY (PORTAL ISOLATION)
+            const { data: progressData, error: progressError } = await Database.governedQuery({
+              table: 'user_progress',
+              columns: 'subject_id, topic_id',
+              portalType,
+              userId,
             });
-            set({ topicsStudied: mappedProgress });
+
+            if (progressError) {
+              logError('PROGRESS_user_progress_fetch_failed', progressError);
+            } else {
+              const mappedProgress: Record<string, string[]> = {};
+              ((progressData ?? []) as unknown as ProgressRow[]).forEach((item) => {
+                if (!mappedProgress[item.subject_id]) mappedProgress[item.subject_id] = [];
+                mappedProgress[item.subject_id].push(item.topic_id);
+              });
+              set({ topicsStudied: mappedProgress });
+            }
+
+            // 2. Fetch Quiz Sessions (Governed)
+            // A display-title join must never be able to break progress sync.
+            // Hosted schemas can carry drifted relationship metadata (e.g. the
+            // legacy `topics` rename left the FK on `legacy_topics`), which makes
+            // PostgREST reject the embed with PGRST200. Retry the bare columns
+            // and fall back to the topic id rather than dropping quiz history.
+            let quizResult = await Database.governedQuery({
+              table: 'quiz_sessions',
+              columns: 'score, total, date, topic_id, topics(title)',
+              portalType,
+              userId,
+            })
+              .order('date', { ascending: false });
+
+            if (quizResult.error && /relationship|PGRST200/i.test(String(quizResult.error.message ?? ''))) {
+              void logEvent('WARN', 'quiz_sessions_topic_embed_unavailable', { userId });
+              quizResult = await Database.governedQuery({
+                table: 'quiz_sessions',
+                columns: 'score, total, date, topic_id',
+                portalType,
+                userId,
+              })
+                .order('date', { ascending: false });
+            }
+
+            const { data: quizData, error: quizError } = quizResult;
+
+            if (quizError) {
+              logError('PROGRESS_quiz_sessions_fetch_failed', quizError);
+            } else {
+              set({ quizScores: ((quizData ?? []) as unknown as QuizSessionRow[]).map((q) => ({
+                score: q.score,
+                total: q.total,
+                date: q.date,
+                topic: q.topics?.title || q.topic_id
+              })) });
+            }
           }
 
-          // 2. Fetch Quiz Sessions (Governed)
-          const { data: quizData, error: quizError } = await Database.governedQuery({
-            table: 'quiz_sessions',
-            columns: 'score, total, date, topic_id, topics(title)',
-            userId,
-          })
-            .order('date', { ascending: false });
-
-          if (quizError) {
-            logError('PROGRESS_quiz_sessions_fetch_failed', quizError);
-          } else {
-            set({ quizScores: ((quizData ?? []) as unknown as QuizSessionRow[]).map((q) => ({
-              score: q.score,
-              total: q.total,
-              date: q.date,
-              topic: q.topics?.title || q.topic_id
-            })) });
-          }
-
-          // 3. Fetch Profile Stats (Governed via Portal Isolation)
+          // 3. Fetch Profile Stats (not portal-scoped; always readable)
           const { data: profile, error: profileError } = await Database.governedQuery({
             table: 'profiles',
             columns: 'current_streak, streak_freezes, last_active_date',
@@ -216,8 +245,9 @@ export const useProgressStore = create<ProgressState>()(
         if (!cloudXPEnabled) return;
 
         try {
-          // Use Database.governedWrite for XP updates
-          await Database.governedWrite('profiles', { xp_total: newXpTotal }, { portalType });
+          // Use Database.governedWrite with action: 'update' so partial column
+          // updates never fail NOT NULL constraints on existing profile rows.
+          await Database.governedWrite('profiles', { xp_total: newXpTotal }, { action: 'update', portalType });
         } catch (err) {
           logError('PROFILE_xp_update_failed', err);
           set({ pendingProgressSync: true });
@@ -321,7 +351,7 @@ export const useProgressStore = create<ProgressState>()(
             current_streak: studyStreak,
             streak_freezes: streakFreezes,
             last_active_date: lastOpenedDate
-          }, { portalType: 'high_school' });
+          }, { action: 'update', portalType: 'high_school' });
           set({ pendingProgressSync: false });
         } catch (err) {
           logError('PROFILE_pending_sync_failed', err);
@@ -368,7 +398,7 @@ export const useProgressStore = create<ProgressState>()(
             current_streak: newStreak,
             last_active_date: today,
             streak_freezes: newFreezes
-          }, { portalType: 'high_school' });
+          }, { action: 'update', portalType: 'high_school' });
         } catch (err) {
           logError('PROFILE_streak_sync_failed', err);
           set({ pendingProgressSync: true });

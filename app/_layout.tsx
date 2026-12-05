@@ -114,6 +114,13 @@ export default function RootLayout() {
     return () => clearTimeout(timer);
   }, []);
 
+  // Portal-scoped progress sync is deferred until a learning mode exists.
+  // Resume it as soon as profile restore or onboarding publishes one.
+  useEffect(() => {
+    if (!session?.user?.id || !learningMode) return;
+    void useProgressStore.getState().syncFromCloud();
+  }, [session?.user?.id, learningMode]);
+
   const retry = async <T,>(fn: () => Promise<T>, retries = 3): Promise<T> => {
     for (let i = 0; i < retries; i++) {
       try {

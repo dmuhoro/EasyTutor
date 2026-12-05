@@ -4,7 +4,7 @@ import { PortalContextResolver } from '../contextResolver';
 import { PortalType } from '../../types/canonical';
 import { buildPortalScopedQuery, PortalScopedQueryInput } from './governedQueries';
 import { executeGovernedWrite, GovernedWriteInput } from './governedWrites';
-import { ownerColumnFor } from './tableGovernance';
+import { isPortalScoped, ownerColumnFor } from './tableGovernance';
 import { assertPortalType } from './portalFilters';
 import { GovernedPayload, TaxonomyScope } from './taxonomyGuards';
 import type { RetrievalPolicy } from './retrievalPolicies';
@@ -67,11 +67,16 @@ export class Database {
   }
 
   static governedQuery(request: GovernedQueryRequest) {
-    const context = request.portalType ? null : PortalContextResolver.resolve();
+    // Only portal-scoped tables need the ambient portal. A profile read is one
+    // row per user and must work before onboarding has selected a mode.
+    const portalType = request.portalType
+      ?? (isPortalScoped(request.table)
+        ? PortalContextResolver.resolve().portal_type
+        : undefined);
     const input: PortalScopedQueryInput = {
       table: request.table,
       columns: request.columns,
-      portalType: request.portalType ?? context!.portal_type,
+      portalType,
       userId: request.userId,
       taxonomyScope: request.taxonomyScope,
     };
@@ -213,7 +218,10 @@ export class Database {
     payload: GovernedPayload | readonly GovernedPayload[],
     options: Partial<Pick<GovernedWriteInput, 'action' | 'portalType' | 'userId' | 'matchFields'>> = {},
   ): Promise<T> {
-    const context = options.portalType ? null : PortalContextResolver.resolve();
+    // Same boundary rule as reads: profiles and other per-user singletons do
+    // not carry portal_type, so they must not require a selected portal.
+    const portalType = options.portalType
+      ?? (isPortalScoped(table) ? PortalContextResolver.resolve().portal_type : undefined);
     const user = options.userId ? { id: options.userId } : await this.getAuthenticatedUser();
 
     return executeGovernedWrite<T>(this.getClient(), {
@@ -221,7 +229,7 @@ export class Database {
       payload,
       action: options.action,
       matchFields: options.matchFields,
-      portalType: options.portalType ?? context!.portal_type,
+      portalType,
       userId: user.id,
     });
   }

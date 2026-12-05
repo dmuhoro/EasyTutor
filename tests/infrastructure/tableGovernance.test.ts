@@ -9,6 +9,7 @@ import {
   isPortalScoped,
   ownerColumnFor,
 } from '../../src/infrastructure/database/tableGovernance';
+import { resetActivePortalContext } from '../../src/infrastructure/portalContext';
 import { mockSupabase } from '../utils/mockSupabase';
 
 /** Records the filters a query builder would send to PostgREST. */
@@ -166,5 +167,82 @@ describe('table governance map', () => {
     expect(profile?.onboarding_complete).toBe(true);
     expect(profile?.learning_mode).toBe('self_directed');
     expect(isPortalScoped('profiles')).toBe(false);
+  });
+
+  it('reads a signed-in profile before any portal is selected', async () => {
+    resetActivePortalContext();
+
+    const { data, error } = await Database.governedQuery({
+      table: 'profiles',
+      columns: '*',
+      userId: mockSupabase.user.id,
+    }).maybeSingle();
+
+    expect(error).toBeNull();
+    expect((data as unknown as Record<string, unknown>)?.id).toBe(mockSupabase.user.id);
+  });
+
+  it('creates a profile before any portal is selected', async () => {
+    resetActivePortalContext();
+    mockSupabase.db.profiles = [];
+
+    await Database.governedWrite<Record<string, unknown>>('profiles', {
+      id: mockSupabase.user.id,
+      email: mockSupabase.user.email,
+      learning_mode: null,
+      onboarding_complete: false,
+    });
+
+    const stored = mockSupabase.db.profiles.find((row) => row.id === mockSupabase.user.id);
+    expect(stored?.onboarding_complete).toBe(false);
+    expect(stored && 'portal_type' in stored).toBe(false);
+  });
+
+  it('still refuses portal-scoped reads when no portal is selected', () => {
+    resetActivePortalContext();
+
+    expect(() => Database.governedQuery({
+      table: 'user_progress',
+      columns: '*',
+      userId: mockSupabase.user.id,
+    })).toThrow(/portal_type/);
+  });
+
+  it('still refuses portal-scoped writes when no portal is selected', async () => {
+    resetActivePortalContext();
+
+    await expect(Database.governedWrite('user_progress', {
+      subject_id: 'hs-math',
+      topic_id: '22222222-2222-4222-8222-222222222222',
+    }, { userId: mockSupabase.user.id })).rejects.toThrow(/portal_type/);
+
+    expect(mockSupabase.db.user_progress).toHaveLength(0);
+  });
+
+  it('updates partial profile fields without re-inserting or requiring portal_type', async () => {
+    resetActivePortalContext();
+
+    await Database.governedWrite('profiles', { xp_total: 25 }, {
+      action: 'update',
+      userId: mockSupabase.user.id,
+    });
+
+    const stored = mockSupabase.db.profiles.find((row) => row.id === mockSupabase.user.id);
+    expect(stored?.xp_total).toBe(25);
+    expect(stored?.email).toBe(mockSupabase.user.email);
+  });
+
+  it('refuses array payloads or empty bodies on governed updates', async () => {
+    resetActivePortalContext();
+
+    await expect(Database.governedWrite('profiles', [{ xp_total: 10 }], {
+      action: 'update',
+      userId: mockSupabase.user.id,
+    })).rejects.toThrow(/single row/);
+
+    await expect(Database.governedWrite('profiles', {}, {
+      action: 'update',
+      userId: mockSupabase.user.id,
+    })).rejects.toThrow(/at least one column/);
   });
 });

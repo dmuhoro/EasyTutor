@@ -16,6 +16,11 @@ vi.mock('@expo/vector-icons/Ionicons', () => ({
     React.createElement('Ionicons', { name, ...props }),
 }));
 
+vi.mock('nativewind', () => ({
+  cssInterop: vi.fn(),
+  remapProps: vi.fn(),
+}));
+
 // expo-linking and the google-fonts packages also ship syntax Vitest/Rolldown
 // cannot parse. Only createURL() / useFonts() are consumed on the app path.
 vi.mock('expo-linking', () => ({

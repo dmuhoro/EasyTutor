@@ -7,7 +7,8 @@ import { governanceFor, isPortalScoped, ownerColumnFor } from './tableGovernance
 export interface PortalScopedQueryInput {
   table: string;
   columns: string;
-  portalType: PortalType;
+  /** Required only for portal-scoped tables; non-portal tables ignore it. */
+  portalType?: PortalType;
   userId?: string;
   taxonomyScope?: TaxonomyScope;
 }
