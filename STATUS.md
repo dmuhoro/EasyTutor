@@ -32,6 +32,29 @@ Production browser Lighthouse on this host was **below 80** (`/` 65→71, `/logi
 `docs/evidence/2026-11-23-vercel-access-and-live-proof.md` and
 `docs/evidence/p0-live-proof-attempt-2026-11-19.md`.
 
+**Verification update (2026-12-05):** the hosted authenticated **email core loop**
+is proven end-to-end (Playwright, Chromium 390×844) against the real production
+project `iypoln…`: sign in → `/onboarding` → 7-step setup wizard → `Setup
+complete!` → `Start Learning` → Home → reload persistence. Observed
+`[PROFILE] Sync success`, governed `profiles`/`user_progress`/`cached_roadmaps`
+reads at `200`, no page errors, and no `portal_type`/`42703` failures. Three
+blocking defects were fixed and verified: (1) `lib/normalize.ts` turned an
+explicit `onboarding_complete: false` into `true` (onboarding bypass) — now
+compared against literal `true` with a fail-first test; (2) the hosted
+`portal_type` columns were missing on `user_progress`, `quiz_sessions` and
+`cached_roadmaps` — reconciled by additive migration
+`20261205_portal_type_reconcile.sql` (applied with consent); (3) the quiz-history
+`topics(title)` embed broke on drifted FK metadata — sync now retries bare
+columns. Gate: typecheck 0, lint 0/0, **143 files / 784 tests**, boundaries 0,
+QA all systems, web export. Local AI smoke: `qwen3:4b` responds,
+`nomic-embed-text` returns 768-dim embeddings; hosted `ai-proxy` has
+`GROQ_API_KEY` by name. Evidence:
+`docs/evidence/2026-12-05-hosted-email-loop-and-schema-reconcile.md`. **Open
+blockers (owner: Daniel):** canonical `subjects`/`topics` are empty on hosted
+(data still in `legacy_topics`), so topic-id resolution and quiz *writes* remain
+blocked; `user_topic_progress` is absent (unused); the Android device is offline,
+so native blank-screen interop and on-device Google OAuth stay unverified.
+
 **Verification update (2026-12-02):** KiloCode's PRs #118–#120 are merged. Their exact main SHA `d34fa02` has GitHub Actions CI run `46744748481` green (build, RLS matrix, real stack). Independent local verification after the corrective changes is recorded in `docs/evidence/sprint102-kilo-report-verification.md`; that worktree was uncommitted at the time of the report, and the later Sprint 104 product commit `e074a8c` is covered by green CI run `47057627482`.
 
 **Sprint 104 G-27 semantic cleanup (2026-12-03):** the remaining fabricated
@@ -78,9 +101,13 @@ the broader semantic marker cleanup landed on 2026-12-03 and is recorded above.
 an exported-artifact installability audit, CI and mobile browser asset checks.
 G-19 now enforces 44×44 CSS px minimum web targets; desktop Playwright proves
 login target sizes, and axe reports zero violations across 48 checks of `/`,
-login, study, and quiz at 360/390/768/1280 px. Physical-device PWA installation,
-native touch targets, complete route coverage, and native assistive-technology
-review are not proven. See
+login, study, and quiz at 360/390/768/1280 px. Physical-device PWA installation is
+now **proven**: Chrome 158 on the attached Android 16 device created WebAPK
+`org.chromium.webapk.a4b64a6ada62937ad_v2` at 2026-12-04 15:12:45 and the installed
+app launches in a standalone window rendering the cached shell. Native touch targets,
+complete route coverage, an authenticated PWA flow, and native assistive-technology
+review are still not proven. See
+`docs/evidence/2026-12-04-pwa-device-install-proof.md` and
 `docs/evidence/sprint103-g18-pwa-installability.md` and
 `docs/evidence/sprint103-g19-web-targets.md`.
 

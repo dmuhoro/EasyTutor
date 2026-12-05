@@ -1,3 +1,48 @@
+## [1.19.1] — 2026-12-05
+
+Hosted-readiness patch: the authenticated email core loop is proven end-to-end
+against the real hosted project, with the defects that blocked it fixed. Gate:
+143 files / 784 tests, typecheck 0, lint 0/0, boundaries 0, QA all systems, web
+export. Evidence: `docs/evidence/2026-12-05-hosted-email-loop-and-schema-reconcile.md`.
+
+### Onboarding gate — explicit `false` no longer becomes `true`
+
+- `lib/normalize.ts` returned the *type predicate* `isBoolean(x)` as the value,
+  so a stored `onboarding_complete: false` normalized to `true` and a fresh
+  learner skipped `/onboarding`. It now uses `raw.x === true` (fail closed for
+  missing/null/non-boolean). Added `tests/lib/normalize.test.ts`; the red/green
+  control was observed (`expected true to be false` before the fix). The hosted
+  loop confirms a `false` profile lands on `/onboarding` and only advances after
+  the wizard writes `onboarding_complete: true`.
+
+### Hosted schema reconciliation — `portal_type` restored
+
+- `supabase/migrations/20261205_portal_type_reconcile.sql` adds the missing
+  `portal_type` column to `user_progress`, `quiz_sessions` and
+  `cached_roadmaps`, backfills existing rows from each profile's mode
+  (`university`/`self_directed → knowledge_explorer`/`high_school`) and sets the
+  `NOT NULL` default. Additive, idempotent and transactional; dry-run confirmed a
+  single file, and it was applied to the linked production project with explicit
+  consent. The three governed reads now return `200` instead of `42703`.
+
+### Progress sync — quiz titles can no longer break history
+
+- The quiz-history read embedded `topics(title)`. On hosted the FK still points
+  at `legacy_topics` (the `20260403` rename), so the embed returned `PGRST200`
+  and dropped quiz history. Sync now retries the bare columns and falls back to
+  the topic id, logging `quiz_sessions_topic_embed_unavailable`. Added a
+  fail-first flow test.
+
+### Known open data gaps (documented, not silently claimed)
+
+- Canonical `subjects`/`topics` are empty on hosted while `legacy_topics` holds
+  13 rows; topic-id resolution and quiz *writes* stay blocked until reference
+  data is seeded (a product data decision).
+- `user_topic_progress` is absent on hosted but declared portal-scoped; unused
+  by app code, no live impact.
+- Android device offline: native blank-screen interop and on-device Google OAuth
+  remain unverified.
+
 ## [1.19.0] — 2026-12-03
 
 Release for the Sprint 104 truth pass. The updated gate is 141 files / 768
