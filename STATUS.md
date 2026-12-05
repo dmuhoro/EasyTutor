@@ -137,6 +137,16 @@ review are still not proven. See
 
 ## Current state at a glance
 
+**Sprint 106 spec — Automotive curriculum path (2026-12-05, SPEC only, no
+behaviour changed):** the learner's local Automotive Engineering corpus (4 basic
++ 12 core units) will be modelled as a school in the **University portal**
+(structure only — no copyrighted text committed), with the canonical
+`subjects`/`topics` seeded, the `legacy_*` FKs repointed, the quiz write path
+carrying a real `topicId`, local private ingestion, and provenance-gated hybrid
+AI. Decisions and real `file:line` boundaries are in
+[`sprints/sprint_106_automotive_curriculum.md`](sprints/sprint_106_automotive_curriculum.md).
+Layers 1–5 are not yet implemented; three open decisions are listed there.
+
 **Sprint 103 local verification (2026-12-02):** commit hooks passed typecheck,
 lint (0 errors / 114 warnings), and Vitest (135 files / 749 tests). The exported
 PWA asset audit passed; mobile smoke passed 9/9; desktop interaction/44 px
