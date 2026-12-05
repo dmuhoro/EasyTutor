@@ -55,6 +55,15 @@ blockers (owner: Daniel):** canonical `subjects`/`topics` are empty on hosted
 blocked; `user_topic_progress` is absent (unused); the Android device is offline,
 so native blank-screen interop and on-device Google OAuth stay unverified.
 
+**Verification update (2026-12-05, CI):** the first CI run on `da2e8e6`
+(`47518937618`) failed only the web entry budget (`450,109 B` gzip vs the
+`450,000 B` cap; the RLS matrix and real-stack jobs were green). The cap was
+**not** raised. The entry path's two `cn()` users (`Toast`, `Skeleton`) were
+the only reason `tailwind-merge`+`clsx` sat in the boot chunk; both now join
+their class strings directly, and the library moves to lazy chunks. Re-measured
+entry: `439,914 B` gzip / `1,671,184 B` raw, 42 route chunks; local gate on the
+fix is typecheck 0, lint 0/0, 143 files / 784 tests, both secret guards green.
+
 **Verification update (2026-12-02):** KiloCode's PRs #118–#120 are merged. Their exact main SHA `d34fa02` has GitHub Actions CI run `46744748481` green (build, RLS matrix, real stack). Independent local verification after the corrective changes is recorded in `docs/evidence/sprint102-kilo-report-verification.md`; that worktree was uncommitted at the time of the report, and the later Sprint 104 product commit `e074a8c` is covered by green CI run `47057627482`.
 
 **Sprint 104 G-27 semantic cleanup (2026-12-03):** the remaining fabricated

@@ -33,6 +33,19 @@ export. Evidence: `docs/evidence/2026-12-05-hosted-email-loop-and-schema-reconci
   the topic id, logging `quiz_sessions_topic_embed_unavailable`. Added a
   fail-first flow test.
 
+### Entry bundle — `tailwind-merge` leaves the critical path
+
+- The first CI run on `da2e8e6` failed the entry budget at `450,109 B` gzip
+  against the `450,000 B` cap. The budget was **not** raised. `components/ui/Toast.tsx`
+  and `components/ui/Skeleton.tsx` are rendered from the boot shell and were the
+  only entry-path importers of `cn()` → `tailwind-merge` + `clsx` (≈103 KB of
+  source in the entry chunk). Both now compose their class strings directly;
+  `tailwind-merge` moves to lazy route chunks. Entry fell to `439,914 B` gzip
+  (`−9,143 B`) and `1,671,184 B` raw (`−30,304 B`), with the same 42 route
+  chunks. No conflicting utilities are merged in either component (Toast
+  variants only add border/background colours; no caller passes `className` to
+  `Skeleton`).
+
 ### Known open data gaps (documented, not silently claimed)
 
 - Canonical `subjects`/`topics` are empty on hosted while `legacy_topics` holds

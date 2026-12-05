@@ -8,7 +8,6 @@ import React, {
 } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { cn } from '../../lib/utils';
 import { COLORS, DURATION, Z_INDEX } from '../../src/design/tokens';
 
 export type ToastVariant = 'info' | 'success' | 'warning' | 'error';
@@ -121,10 +120,10 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               accessibilityRole="alert"
               activeOpacity={0.9}
               onPress={() => dismiss(item.id)}
-              className={cn(
+              className={[
                 'mb-2 flex-row items-start rounded-2xl border px-4 py-3',
                 CONTAINER[item.variant],
-              )}
+              ].join(' ')}
             >
               <Ionicons
                 name={ICON[item.variant]}

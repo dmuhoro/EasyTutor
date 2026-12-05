@@ -1,6 +1,5 @@
 import React, { useEffect, useRef } from 'react';
 import { Animated, Platform } from 'react-native';
-import { cn } from '../../lib/utils';
 
 export interface SkeletonProps {
   width?: number | `${number}%`;
@@ -42,7 +41,7 @@ export function Skeleton({ width = '100%', height = 16, rounded = 'md', classNam
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
       style={{ width, height, opacity: Platform.OS === 'web' ? 0.7 : opacity }}
-      className={cn('bg-surface-elevated', RADIUS_CLASS[rounded], className)}
+      className={['bg-surface-elevated', RADIUS_CLASS[rounded], className].filter(Boolean).join(' ')}
     />
   );
 }

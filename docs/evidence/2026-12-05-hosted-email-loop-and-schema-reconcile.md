@@ -128,6 +128,28 @@ Screenshots (`docs/evidence/img/`):
 - Local models available and smoke-tested (per the local-machine constraint):
   `qwen3:4b` responds; `nomic-embed-text` returns 768-dim embeddings.
 
+## Post-push CI entry-budget regression (fixed)
+
+The first CI run on `da2e8e6` (`47518937618`) failed the build job's web entry
+budget: `450,109 B` gzip against `450,000 B` (raw `1,701,100 B`, 42 route
+chunks). The RLS matrix and real-stack jobs were green. The budget was **not**
+raised.
+
+Root cause: `components/ui/Toast.tsx` and `components/ui/Skeleton.tsx` are
+rendered by the boot shell and were the only entry-path importers of `cn()`,
+which pulls `tailwind-merge` (≈103 KB source) and `clsx` into the entry chunk.
+`tailwind-merge` was otherwise used only by lazy route screens.
+
+Fix: both components compose their class strings directly. Neither merges
+conflicting utilities (Toast variants add border/background colours; no caller
+passes `className` to `Skeleton`), so the merged output is unchanged for every
+current call site.
+
+Measured after the fix: entry `439,914 B` gzip / `1,671,184 B` raw, 42 route
+chunks — `−9,143 B` gzip and `−30,304 B` raw. `tailwind-merge`/`clsx` now load
+only inside lazy chunks. Local gate on the fix: typecheck 0, lint 0/0, 143
+files / 784 tests, both secret guards green.
+
 ## Open blockers (owner: Daniel unless noted)
 
 1. **Canonical `subjects` / `topics` are empty on hosted.** `legacy_topics`

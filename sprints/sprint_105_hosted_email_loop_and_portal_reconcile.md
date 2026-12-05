@@ -37,6 +37,24 @@ the defects that blocked it — without printing or committing any secret.
 
 `docs/evidence/2026-12-05-hosted-email-loop-and-schema-reconcile.md`
 
+## Post-push CI bundle-gate regression (fixed, 2026-12-05)
+
+The first CI run on `da2e8e6` (`47518937618`) passed the RLS matrix and the
+real-stack e2e job but failed the build job's entry budget: `450,109 B` gzip
+against `450,000 B`. The cap was not raised.
+
+Root cause: `components/ui/Toast.tsx` and `components/ui/Skeleton.tsx` render
+from the boot shell and were the only entry-reachable users of `cn()`, which
+pulls `tailwind-merge` + `clsx` (≈103 KB source) into the entry chunk. Both now
+compose their class strings directly; neither merges conflicting utilities and
+no caller passes `className` to `Skeleton`. `tailwind-merge` now loads only in
+lazy route chunks.
+
+Measured after the fix: entry `439,914 B` gzip / `1,671,184 B` raw, 42 route
+chunks (`−9,143 B` gzip, `−30,304 B` raw). The annotated `v1.19.1` tag was
+removed from the red SHA before any release was published and will be re-cut on
+the green product commit.
+
 ## Open (owner: Daniel)
 
 - Canonical `subjects`/`topics` empty on hosted (data in `legacy_topics`) →
