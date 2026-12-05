@@ -168,3 +168,14 @@ files / 784 tests, both secret guards green.
    verified until it reconnects; the installed APK predates these changes.
 5. **Groq functional proof / Google OAuth post-auth capture** blocked on (4)
    plus an interactive Google account.
+
+## Release binding (2026-12-05)
+
+- `v1.19.1` annotated tag object `179e0d1`, peeled to product commit `5b161c8`.
+- `git ls-remote` verified `refs/tags/v1.19.1` = `179e0d1` and
+  `refs/tags/v1.19.1^{}` = `5b161c8`; `v1.19.0` still `88500c9` → `e074a8c`.
+- CI run `47521571851` green on `5b161c8`: build (entry budget PASS), RLS matrix
+  (251 assertions), real-stack e2e.
+- GitHub release `v1.19.1` published, `isDraft=false`, `isPrerelease=false`.
+- The first `v1.19.1` tag on `da2e8e6` was deleted before any release existed
+  because that SHA failed the entry budget; the re-cut tag points at green code.

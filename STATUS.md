@@ -11,7 +11,7 @@ Claims are verified against the code and gates this session, not trusted from hi
 > **Readiness:** computed completeness, milestone scores and the next unblocked rows live in
 > [`docs/READINESS.md`](docs/READINESS.md), generated from `docs/readiness/register.json`. Percentages are deliberately not duplicated here.
 
-**Version:** 1.19.0 (`v1.19.0` annotated tag object `88500c9` peeled to product SHA `e074a8c`, non-draft release published; `v1.18.0` and `v1.17.0` remain published, untouched) · **Expo SDK:** 57 · **React Native:** 0.86.3 · **React:** 19.2.3 ·
+**Version:** 1.19.1 (`v1.19.1` annotated tag object `179e0d1` peeled to product SHA `5b161c8`, non-draft release published, green CI run `47521571851` on that SHA; `v1.19.0` remains `88500c9` → `e074a8c`, `v1.18.0` and `v1.17.0` untouched) · **Expo SDK:** 57 · **React Native:** 0.86.3 · **React:** 19.2.3 ·
 **TypeScript:** 6.0.3 · **Last verified:** 2026-12-03 (remote: green `main` CI run `47057627482` on `e074a8c` — build, RLS matrix, real-stack e2e; local full gate on the same commit: typecheck 0, lint 0 errors / 0 warnings, 141 files / 768 tests, boundaries 0, cycles 0 errors / 6 documented orphans, both secret guards, QA all systems, web export, entry 447,930 / 450,000 B, login 675,656 / 733,000 B; previous remote verification 2026-11-30, green `main` CI run `46448632147` on final docs SHA `e4e548a`, preceded by `46445438455` on `03a44ca`, `v1.18.0` tag object `a6d3565` peeled to product SHA `7f21700` and non-draft release published, hosted migration constraint, production Vercel `dpl_4yPp4uxCMYvSBWZrABYC7rqu8Fc8` READY on `e4e548a`; historical full gate, 118 files / 622 tests, login 675,543 / 733,000 B; Sprint 85 C30/GT-15/E13-T1/E13-T2 `VERIFIED-IN-CI` on runs `45893123264` / `45894081399`, tag `v1.16.7` pushed and verified (annotated `22ffd0c69fb512da074a890213d905726a65b5fd`, peeled `85bb4b7389babe8504ef462564f7bd4437d38616`, docs merge main run `45895802210` success); Sprint 84 C36/GT-19/E14-T1/E14-T2 `VERIFIED-IN-CI` on runs `45881056821` / `45882269703`, tag `v1.16.6` pushed and verified; Sprint 83 C31/GT-16 `VERIFIED-IN-CI` on runs `45875822495` / `45876273379`, tag `v1.16.5` pushed and verified; Sprint 82 GT-06/E11-T1/E11-T2 `VERIFIED-IN-CI` on runs `45869512081` / `45870030054`, tag `v1.16.4` pushed and verified; Sprint 81 C22/E10-T2 `VERIFIED-IN-CI` on runs `45852268904` / `45852837904`, tag `v1.16.3` pushed and verified; earlier C03/C04 `VERIFIED-IN-CI` on pushed green run `45780554213` with red/green proof in `docs/evidence/C03-C04-real-screen.md` and `docs/evidence/sprint78-ci-proof.md`; E11 adapter spike locally green but rejected by three failed real-stack CI attempts on run `45775046681`, reverted with evidence in `docs/evidence/sprint77-e11-ci-rejected.md`; curriculum source-status real-screen proof in `docs/evidence/sprint76-curriculum-status-badge.md`; earlier E11 rejections in `docs/evidence/sprint59-mastery-unification-rejected.md` and `docs/evidence/sprint62-mastery-headroom-rejected.md` remain historical); earlier 2026-11-25 full gate run, due-review + actionable recommendation real-screen proofs in `docs/evidence/sprint60-spaced-repetition-surface.md` and `docs/evidence/sprint63-recommendation-surface.md`; earlier 2026-11-24 full gate run, secret-boundary verification
 and attached Android device in `docs/evidence/2026-11-24-verification-and-secret-boundaries.md`;
 release `v1.16.0`; Sprint 33 gate proof in `docs/evidence/2026-11-23-lighthouse-80.md`; Vercel
@@ -54,6 +54,14 @@ blockers (owner: Daniel):** canonical `subjects`/`topics` are empty on hosted
 (data still in `legacy_topics`), so topic-id resolution and quiz *writes* remain
 blocked; `user_topic_progress` is absent (unused); the Android device is offline,
 so native blank-screen interop and on-device Google OAuth stay unverified.
+
+**Release binding (2026-12-05):** `v1.19.1` was cut from product commit `5b161c8`
+as annotated tag object `179e0d1`, pushed and verified with `git ls-remote`
+(peeled `5b161c8`), and published as a non-draft, non-prerelease GitHub release.
+CI run `47521571851` is green on the exact tagged SHA (build incl. entry budget,
+RLS matrix 251 assertions, real-stack e2e). An earlier `v1.19.1` tag was cut on
+`da2e8e6` but removed before any release because that SHA's build job failed the
+entry budget; `v1.19.0` and older tags were never moved.
 
 **Verification update (2026-12-05, CI):** the first CI run on `da2e8e6`
 (`47518937618`) failed only the web entry budget (`450,109 B` gzip vs the

@@ -63,3 +63,10 @@ the green product commit.
 - `user_topic_progress` absent on hosted (unused by app code).
 - Android device offline → native blank-screen interop and on-device Google
   OAuth unverified; installed APK predates these changes.
+
+## Release binding
+
+`v1.19.1` annotated tag object `179e0d1` peeled to `5b161c8`; remote refs
+verified with `git ls-remote`; CI `47521571851` green on that SHA; non-draft
+GitHub release published. The earlier tag on the red `da2e8e6` was removed
+before publication. `v1.19.0` and older tags were not moved.
