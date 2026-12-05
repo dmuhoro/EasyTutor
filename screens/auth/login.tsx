@@ -10,6 +10,9 @@ import {
   ScrollView,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { ensureStyleInterop } from '../../lib/nativewindInterop';
+
+ensureStyleInterop(LinearGradient);
 import { StatusBar } from 'expo-status-bar';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { supabase, isSupabaseAvailable } from '../../lib/supabase';
@@ -179,6 +182,7 @@ export default function LoginScreen() {
         <LinearGradient
           colors={['transparent', COLORS.overlay, COLORS.surface.bg]}
           className="flex-1"
+          style={{ flex: 1 }}
         >
           <ScrollView
             role="main"

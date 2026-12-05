@@ -39,6 +39,7 @@ const EXCLUDED_DIRS = Object.freeze({
   Anthropic: 'owner reference notes, not shipped source',
   'ai-context': 'owner reference notes, not shipped source',
   android: 'native build output and Gradle project',
+  'app icons-assets': 'owner-supplied icons and device screenshots, not shipped source',
   archive: 'archived code, kept for history and not shipped',
   assets: 'binary assets with no TypeScript or JavaScript source',
   audits: 'generated audit logs',

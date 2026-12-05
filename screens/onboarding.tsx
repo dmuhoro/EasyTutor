@@ -9,6 +9,9 @@ import { useRoadmapStore, LearningMode } from "../store/roadmapStore";
 import { useAuthStore } from "../store/authStore";
 import * as Haptics from '../lib/haptics';
 import { LinearGradient } from 'expo-linear-gradient';
+import { ensureStyleInterop } from '../lib/nativewindInterop';
+
+ensureStyleInterop(LinearGradient);
 
 export default function Onboarding() {
   const router = useRouter();
@@ -77,6 +80,7 @@ export default function Onboarding() {
     <LinearGradient
       colors={[LEGACY_COLORS.nightCanvas, LEGACY_COLORS.nightSurface, LEGACY_COLORS.nightCanvas]}
       className="flex-1"
+      style={{ flex: 1 }}
     >
       <SafeAreaView className="flex-1 px-6 py-10">
         <View className="mb-12">

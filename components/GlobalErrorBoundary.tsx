@@ -1,8 +1,12 @@
 import { LEGACY_COLORS } from '../src/design/legacyPalette';
 import React, { ErrorInfo, ReactNode } from 'react';
-import { View, Text, TouchableOpacity, SafeAreaView, ScrollView } from 'react-native';
+import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { LinearGradient } from 'expo-linear-gradient';
+import { ensureStyleInterop } from '../lib/nativewindInterop';
+
+ensureStyleInterop(LinearGradient);
 
 interface Props {
   children: ReactNode;
@@ -42,6 +46,7 @@ export class GlobalErrorBoundary extends React.Component<Props, State> {
           <LinearGradient
             colors={[LEGACY_COLORS.nightCanvas, LEGACY_COLORS.nightSurface]}
             className="flex-1 px-8 items-center justify-center"
+            style={{ flex: 1 }}
           >
             <View className="w-24 h-24 bg-legacy-red500/10 rounded-[32px] items-center justify-center mb-10 shadow-2xl shadow-legacy-red500/20">
               <Ionicons name="bug" size={48} color={LEGACY_COLORS.red500} />

@@ -8,6 +8,9 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { CANONICAL_CURRICULUM } from '../../src/knowledge/taxonomies/curriculum';
 import { PortalHeader } from '../../components/PortalHeader';
 import { BlurView } from 'expo-blur';
+import { ensureStyleInterop } from '../../lib/nativewindInterop';
+
+ensureStyleInterop(BlurView);
 
 export default function SchoolDetailsScreen() {
   const { schoolId, title } = useLocalSearchParams();

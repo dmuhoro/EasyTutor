@@ -12,6 +12,9 @@ import {
   Alert,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { ensureStyleInterop } from '../../lib/nativewindInterop';
+
+ensureStyleInterop(LinearGradient);
 import { StatusBar } from 'expo-status-bar';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { supabase, isSupabaseAvailable } from '../../lib/supabase';
@@ -95,7 +98,7 @@ export default function UpdatePasswordScreen() {
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         className="flex-1"
       >
-        <LinearGradient colors={['transparent', COLORS.overlay, COLORS.surface.bg]} className="flex-1">
+        <LinearGradient colors={['transparent', COLORS.overlay, COLORS.surface.bg]} className="flex-1" style={{ flex: 1 }}>
           <ScrollView
             className="flex-1 px-6"
             contentContainerStyle={{ flexGrow: 1, justifyContent: 'center' }}
