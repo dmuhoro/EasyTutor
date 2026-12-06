@@ -21,6 +21,7 @@ import {
 } from '../../lib/ollamaModels';
 import { COLORS } from '../../src/design/tokens';
 import { cn } from '../../lib/utils';
+import { getBuildStamp } from '../../lib/buildInfo';
 import { t } from '../../src/locales';
 
 const STATUS_STYLES: Record<OllamaModelStatus, { label: string; color: string; className: string }> = {
@@ -58,6 +59,12 @@ export function ProfileScreen() {
   const displayName = user?.email?.split('@')[0] ?? t('student');
   const email = user?.email ?? '';
   const level = getLevel(xpTotal);
+  const stamp = getBuildStamp();
+  const buildStampText = t('buildStamp', {
+    version: stamp.version,
+    sha: stamp.sha,
+    date: stamp.builtAt,
+  });
 
   const [themeValue, setThemeValue] = useState(theme);
   const [lowDataValue, setLowDataValue] = useState(lowDataMode);
@@ -333,6 +340,12 @@ export function ProfileScreen() {
 
         <View className="h-24" />
       </ScrollView>
+      <Text
+        accessibilityLabel={buildStampText}
+        className="pb-6 text-center font-mono text-[11px] text-text-muted"
+      >
+        {buildStampText}
+      </Text>
     </SafeAreaView>
   );
 }

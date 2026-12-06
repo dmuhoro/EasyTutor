@@ -590,6 +590,7 @@
   "no": "University Master",
   "bs": "UNKNOWN",
   "upToDate": "Imesawazishwa",
+  "buildStamp": "Toleo {{version}} · {{sha}} · {{date}}",
   "es": "Update Password",
   "updateLearningPreferences": "Sasirisha maelezo yako ya kutengeneza",
   "uploadTextFile": "Pakia faili ya ndani",

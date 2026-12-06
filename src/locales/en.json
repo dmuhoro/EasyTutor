@@ -590,6 +590,7 @@
   "no": "University Master",
   "bs": "UNKNOWN",
   "upToDate": "Up to date",
+  "buildStamp": "Build {{version}} · {{sha}} · {{date}}",
   "es": "Update Password",
   "updateLearningPreferences": "Update your learning preferences",
   "uploadTextFile": "Upload a local file",
