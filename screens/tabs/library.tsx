@@ -15,6 +15,11 @@ import { useRoadmapStore, portalFromMode } from '../../store/roadmapStore';
 import { useStudyStore } from '../../store/studyStore';
 import { SUBJECTS } from '../../lib/subjects';
 import { importPrivateNotes, listPrivateDocuments, type LibraryDocument } from '../../lib/library';
+import {
+  DOCUMENT_PICKER_ACCEPT,
+  DocumentExtractionError,
+  extractDocumentText,
+} from '../../lib/documentExtraction';
 import { logError } from '../../lib/logEvent';
 import { Sheet } from '../../components/Sheet';
 import { EmptyState } from '../../components/ui/EmptyState';
@@ -43,6 +48,7 @@ export default function LibraryTab() {
   const [sourceText, setSourceText] = useState('');
   const [subjectId, setSubjectId] = useState(selectedSubjectId ?? DEFAULT_SUBJECT_ID);
   const [importing, setImporting] = useState(false);
+  const [extracting, setExtracting] = useState(false);
   const [progress, setProgress] = useState<ImportProgress>({ processed: 0, total: 0 });
   const [importMessage, setImportMessage] = useState<string | null>(null);
   const [importError, setImportError] = useState<string | null>(null);
@@ -79,7 +85,7 @@ export default function LibraryTab() {
   }, [documents, search]);
 
   const handleImport = async () => {
-    if (importing) return;
+    if (importing || extracting) return;
     if (!user?.id) {
       setImportError(t('signInToImportNotes'));
       return;
@@ -116,15 +122,34 @@ export default function LibraryTab() {
     }
   };
 
+  const extractionErrorMessage = (error: unknown): string => {
+    if (error instanceof DocumentExtractionError) {
+      switch (error.code) {
+        case 'empty_text':
+          return t('documentNoText');
+        case 'native_unavailable':
+          return t('nativeExtractionUnavailable');
+        case 'unsupported_type':
+          return t('supportedTextFiles');
+        default:
+          return t('fileReadFailed');
+      }
+    }
+    return t('fileReadFailed');
+  };
+
   const chooseTextFile = () => {
     if (Platform.OS !== 'web' || typeof document === 'undefined') {
+      // No native file picker is bundled yet. Fail closed with an explicit
+      // message instead of pretending the device can read a local file.
       setImportError(t('fileUploadWebOnly'));
       return;
     }
+    if (extracting) return;
 
     const input = document.createElement('input');
     input.type = 'file';
-    input.accept = '.txt,.md,.pdf,text/plain,text/markdown,application/pdf';
+    input.accept = DOCUMENT_PICKER_ACCEPT;
     input.onchange = () => {
       const file = input.files?.item(0);
       if (!file) return;
@@ -132,27 +157,25 @@ export default function LibraryTab() {
         setImportError(t('fileTooLarge'));
         return;
       }
-      if (file.name.toLocaleLowerCase().endsWith('.pdf')) {
-        setImportError(t('pdfImportUnavailable'));
-        return;
-      }
-      if (!/\.(txt|md)$/i.test(file.name)) {
-        setImportError(t('supportedTextFiles'));
-        return;
-      }
 
-      void file.text().then((text) => {
-        if (!text.trim()) {
-          setImportError(t('noTextToImport'));
-          return;
-        }
-        setTitle(file.name.replace(/\.(txt|md)$/i, ''));
-        setSourceText(text);
-        setImportError(null);
-      }).catch((error: unknown) => {
-        logError('LIBRARY_FILE_READ_FAILED', error);
-        setImportError(t('fileReadFailed'));
-      });
+      setExtracting(true);
+      setImportError(null);
+      setImportMessage(null);
+      void file.arrayBuffer()
+        .then(async (buffer) => {
+          // Local, on-device extraction. No bytes leave the device here.
+          const text = await extractDocumentText({
+            name: file.name,
+            bytes: new Uint8Array(buffer),
+          });
+          setTitle(file.name.replace(/\.[^.]+$/, ''));
+          setSourceText(text);
+        })
+        .catch((error: unknown) => {
+          logError('LIBRARY_FILE_EXTRACT_FAILED', error);
+          setImportError(extractionErrorMessage(error));
+        })
+        .finally(() => setExtracting(false));
     };
     input.click();
   };
@@ -330,12 +353,19 @@ export default function LibraryTab() {
 
               <TouchableOpacity
                 onPress={chooseTextFile}
-                disabled={importing}
+                disabled={importing || extracting}
                 accessibilityRole="button"
+                accessibilityState={{ disabled: importing || extracting, busy: extracting }}
                 className="mb-4 min-h-[48px] flex-row items-center justify-center gap-2 rounded-md border border-surface-border bg-surface-card px-4"
               >
-                <Ionicons name="folder-open-outline" size={18} color={COLORS.primary.DEFAULT} />
-                <Text className="text-sm font-dmsans-semibold text-text-primary">{t('uploadTextFile')}</Text>
+                {extracting ? (
+                  <ActivityIndicator color={COLORS.primary.DEFAULT} />
+                ) : (
+                  <Ionicons name="folder-open-outline" size={18} color={COLORS.primary.DEFAULT} />
+                )}
+                <Text className="text-sm font-dmsans-semibold text-text-primary">
+                  {extracting ? t('extractingDocument') : t('uploadTextFile')}
+                </Text>
               </TouchableOpacity>
 
               {importing && progress.total > 0 && (
@@ -363,11 +393,11 @@ export default function LibraryTab() {
 
               <TouchableOpacity
                 onPress={() => void handleImport()}
-                disabled={importing || !title.trim() || !sourceText.trim() || !subjectId}
+                disabled={importing || extracting || !title.trim() || !sourceText.trim() || !subjectId}
                 accessibilityRole="button"
-                accessibilityState={{ disabled: importing || !title.trim() || !sourceText.trim() || !subjectId, busy: importing }}
+                accessibilityState={{ disabled: importing || extracting || !title.trim() || !sourceText.trim() || !subjectId, busy: importing }}
                 className={`min-h-[52px] flex-row items-center justify-center gap-2 rounded-md px-5 ${
-                  importing || !title.trim() || !sourceText.trim() || !subjectId
+                  importing || extracting || !title.trim() || !sourceText.trim() || !subjectId
                     ? 'bg-primary/40'
                     : 'bg-primary'
                 }`}
