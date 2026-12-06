@@ -17,6 +17,7 @@ const fixtures = vi.hoisted(() => ({
   quizScores: [] as Record<string, unknown>[],
   topicsStudied: {} as Record<string, string[]>,
   pendingProgressSync: false,
+  pendingTaskSyncs: [] as string[],
 }));
 
 const push = vi.hoisted(() => vi.fn());
@@ -49,6 +50,7 @@ vi.mock('../../store/roadmapStore', () => ({
   useRoadmapStore: () => ({
     roadmaps: fixtures.roadmaps,
     checkedTasks: fixtures.checkedTasks,
+    pendingTaskSyncs: fixtures.pendingTaskSyncs,
     learningMode: 'high_school',
     getRoadmapProgress: () => fixtures.progress,
     syncQueuedTasks: async () => {},
@@ -139,6 +141,7 @@ beforeEach(() => {
   ];
   fixtures.topicsStudied = { 'auto-eng': ['Hydraulic Pascal Ratio'] };
   fixtures.pendingProgressSync = false;
+  fixtures.pendingTaskSyncs = [];
 });
 
 afterEach(() => {
@@ -282,7 +285,11 @@ describe('Home / Today — real store data, reference structure', () => {
 
     fixtures.pendingProgressSync = true;
     const pending = await mount();
-    expect(allText(pending)).toContain('Syncing');
+    expect(allText(pending)).toContain('Syncing · 1');
+
+    fixtures.pendingTaskSyncs = ['roadmap-1', 'roadmap-2'];
+    const queued = await mount();
+    expect(allText(queued)).toContain('Syncing · 3');
   });
 
   it('marks a complete plan instead of inventing a next task', async () => {

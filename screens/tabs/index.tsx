@@ -249,7 +249,11 @@ export default function HomeTab() {
   } = !isConnected
     ? { icon: 'cloud-offline-outline', label: t('offlineChip'), color: COLORS.warning.dark }
     : canonical.syncState === 'pending'
-      ? { icon: 'cloud-upload-outline', label: t('syncing'), color: COLORS.warning.dark }
+      ? {
+          icon: 'cloud-upload-outline',
+          label: `${t('syncing')} · ${canonical.pendingSyncCount}`,
+          color: COLORS.warning.dark,
+        }
       : { icon: 'checkmark-circle', label: t('upToDate'), color: COLORS.primary.DEFAULT };
 
   const quickActions: {

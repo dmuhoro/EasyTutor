@@ -47,6 +47,7 @@ export interface CanonicalLearnerState {
   reviewDue: boolean;
   evidenceCount: number;
   syncState: 'local' | 'pending' | 'synced';
+  pendingSyncCount: number;
   stateVersion: number;
 }
 
@@ -98,6 +99,7 @@ export function projectCanonicalLearnerState(input: CanonicalLearnerStateInput):
     reviewDue: Boolean(input.reviewDue),
     evidenceCount: input.evidence.length,
     syncState,
+    pendingSyncCount: input.pendingSyncCount,
     stateVersion: input.stateVersion ?? 1,
   };
 }

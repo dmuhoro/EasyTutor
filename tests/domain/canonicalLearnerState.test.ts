@@ -55,6 +55,7 @@ describe('canonical learner state projection', () => {
       pendingSyncCount: 2,
     });
     expect(s.syncState).toBe('pending');
+    expect(s.pendingSyncCount).toBe(2);
     expect(s.masteryConfidence).toBe(0);
   });
 });

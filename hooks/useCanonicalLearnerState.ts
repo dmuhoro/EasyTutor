@@ -97,6 +97,10 @@ export function useCanonicalLearnerState(): CanonicalLearnerState {
     const gaps = [...new Set((progress.wrongAnswers ?? []).map((answer) => answer.topic))].filter(
       (topic) => !mastered.has(topic),
     );
+    // Honest pending-unit count: one for the progress sync plus one per
+    // queued roadmap-task sync. Missing queue state counts as zero, never
+    // as an invented number.
+    const queuedTaskSyncs = (roadmapState.pendingTaskSyncs ?? []).length;
 
     return projectScreenCanonicalState({
       learnerId,
@@ -105,7 +109,7 @@ export function useCanonicalLearnerState(): CanonicalLearnerState {
       strengths: [...mastered],
       gaps,
       scores: progress.quizScores ?? [],
-      pendingSyncCount: progress.pendingProgressSync ? 1 : 0,
+      pendingSyncCount: (progress.pendingProgressSync ? 1 : 0) + queuedTaskSyncs,
     });
   }, [
     learnerId,
@@ -113,6 +117,7 @@ export function useCanonicalLearnerState(): CanonicalLearnerState {
     progress.quizScores,
     progress.topicsStudied,
     progress.wrongAnswers,
+    roadmapState.pendingTaskSyncs,
     roadmapState.roadmaps,
   ]);
 }
