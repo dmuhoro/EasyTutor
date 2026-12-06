@@ -37,6 +37,7 @@ export default [
       ".expo/**",
       "coverage/**",
       "supabase/.temp/**",
+      "public/pdf.worker.min.mjs",
       "*.config.{js,mjs,cjs}",
       "vitest.config.js",
       "eslint.config.mjs",
@@ -78,6 +79,10 @@ export default [
     rules: {
       "no-unused-vars": "off",
       "@typescript-eslint/no-unused-vars": ["warn", { argsIgnorePattern: "^_", varsIgnorePattern: "^_" }],
+      // Warn, not error: the tracked `any` backlog still exists (STATUS.md known
+      // gaps), so an error would break the green gate. New code must introduce
+      // zero new warnings; backlog cleanup is a separate sprint.
+      "@typescript-eslint/no-explicit-any": "warn",
       "no-undef": "off",
     },
   },

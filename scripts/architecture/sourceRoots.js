@@ -29,8 +29,12 @@ const SCANNED_DIRS = Object.freeze([
 const EXCLUDED_DIRS = Object.freeze({
   '.agents': 'agent configuration, not shipped source',
   '.aws': 'execution-environment credentials/configuration, not shipped source; never scanned or read',
+  '.eden': 'environment/runtime metadata, not shipped source',
   '.expo': 'generated Expo output',
   '.git': 'version-control metadata',
+  '.hg': 'version-control metadata from alternative tooling, not shipped source',
+  '.muse': 'environment/runtime metadata, not shipped source',
+  '.sl': 'version-control metadata from alternative tooling, not shipped source',
   '.github': 'CI configuration and templates, not app source',
   '.husky': 'git hooks, not shipped source',
   '.tmp-analytics-scripts': 'temporary owner scripts, not shipped source',

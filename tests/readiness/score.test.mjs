@@ -52,7 +52,11 @@ beforeAll(() => {
 
 afterAll(() => fs.rmSync(dir, { recursive: true, force: true }));
 
-describe('readiness scorer', () => {
+// Each case spawns a fresh node process per register variant (scripts/readiness/score.mjs);
+// on a loaded box a spawn can exceed vitest's 5s default and flake while the
+// assertions themselves are instant. The budget below covers scheduling
+// variance only — it never weakens an assertion.
+describe('readiness scorer', { timeout: 60000 }, () => {
   it('computes the weighted score by arithmetic, never from a typed percentage', () => {
     const reg = baseRegister([
       row(),
