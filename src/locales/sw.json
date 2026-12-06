@@ -72,7 +72,7 @@
   "checking": "Inakagua…",
   "mg": "CHECKING…",
   "subjects.chemistry": "Kemia",
-  "supportedTextFiles": "Chagua faili ya .txt au .md.",
+  "supportedTextFiles": "Chagua faili ya .txt, .md, .csv, .pdf au .docx.",
   "ll": "Choose a strong password you'll remember.",
   "he": "Choose corpus.jsonl",
   "iy": "Choose your curriculum track",
@@ -592,7 +592,10 @@
   "upToDate": "Imesawazishwa",
   "es": "Update Password",
   "updateLearningPreferences": "Sasirisha maelezo yako ya kutengeneza",
-  "uploadTextFile": "Pakia .txt au .md",
+  "uploadTextFile": "Pakia faili ya ndani",
+  "extractingDocument": "Inatoa maandishi kutoka faili…",
+  "documentNoText": "Hakuna maandishi yanayosomwa kwenye faili hiyo.",
+  "nativeExtractionUnavailable": "Utoaji wa maandishi hupatikana kwenye wavuti. Bandika maandishi kwenye kifaa hiki.",
   "pr": "Use a hint (",
   "useLocalAI": "Tumia AI yaNdani (Ollama)",
   "gd": "used)",
@@ -696,5 +699,6 @@
   "notesImported": "Vipande {{count}} vya dondoo vimeingizwa.",
   "notesPartiallyImported": "Vipande {{stored}} kati ya {{total}} vimehifadhiwa; {{failed}} vimeshindwa.",
   "someNoteChunksFailed": "Baadhi ya vipande havikuhifadhiwa. Unaweza kuingiza tena bila kutengeneza nakala.",
+  "automotiveDraftBadge": "RASIMU · SI RASMI — INAHITAJI UKAGUZI",
   "yd": "Tumia muundo wa YYYY-MM-DD (mf. 2026-12-31)."
 }

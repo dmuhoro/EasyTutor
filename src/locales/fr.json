@@ -72,7 +72,7 @@
   "checking": "Vérification…",
   "mg": "CHECKING…",
   "subjects.chemistry": "Chimie",
-  "supportedTextFiles": "Choisissez un fichier .txt ou .md.",
+  "supportedTextFiles": "Choisissez un fichier .txt, .md, .csv, .pdf ou .docx.",
   "ll": "Choose a strong password you'll remember.",
   "he": "Choose corpus.jsonl",
   "iy": "Choose your curriculum track",
@@ -592,7 +592,10 @@
   "upToDate": "À jour",
   "es": "Update Password",
   "updateLearningPreferences": "Mettre à jour vos préférences d'apprentissage",
-  "uploadTextFile": "Importer .txt ou .md",
+  "uploadTextFile": "Importer un fichier local",
+  "extractingDocument": "Extraction du texte du fichier…",
+  "documentNoText": "Aucun texte lisible n’a été trouvé dans ce fichier.",
+  "nativeExtractionUnavailable": "L’extraction de fichiers est disponible sur le Web. Collez le texte sur cet appareil.",
   "pr": "Use a hint (",
   "useLocalAI": "Utiliser l'IA locale (Ollama)",
   "gd": "used)",
@@ -696,5 +699,6 @@
   "notesImported": "{{count}} extraits de notes importés.",
   "notesPartiallyImported": "{{stored}} extraits sur {{total}} enregistrés ; {{failed}} échec(s).",
   "someNoteChunksFailed": "Certains extraits n’ont pas été enregistrés. Vous pouvez importer à nouveau sans créer de doublons.",
+  "automotiveDraftBadge": "BROUILLON · NON OFFICIEL — À RÉVISER",
   "yd": "Utilisez le format YYYY-MM-DD (ex. 2026-12-31)."
 }

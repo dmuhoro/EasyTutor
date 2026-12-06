@@ -72,7 +72,7 @@
   "checking": "Checking…",
   "mg": "CHECKING…",
   "subjects.chemistry": "Chemistry",
-  "supportedTextFiles": "Choose a .txt or .md file.",
+  "supportedTextFiles": "Choose a .txt, .md, .csv, .pdf or .docx file.",
   "ll": "Choose a strong password you'll remember.",
   "he": "Choose corpus.jsonl",
   "iy": "Choose your curriculum track",
@@ -592,7 +592,10 @@
   "upToDate": "Up to date",
   "es": "Update Password",
   "updateLearningPreferences": "Update your learning preferences",
-  "uploadTextFile": "Upload .txt or .md",
+  "uploadTextFile": "Upload a local file",
+  "extractingDocument": "Extracting text from file…",
+  "documentNoText": "No readable text was found in that file.",
+  "nativeExtractionUnavailable": "File extraction is available on web. Paste the text on this device.",
   "pr": "Use a hint (",
   "useLocalAI": "Use Local AI (Ollama)",
   "gd": "used)",
@@ -696,5 +699,6 @@
   "notesImported": "Imported {{count}} note chunks.",
   "notesPartiallyImported": "Stored {{stored}} of {{total}} note chunks; {{failed}} failed.",
   "someNoteChunksFailed": "Some note chunks were not saved. Re-importing is safe.",
+  "automotiveDraftBadge": "DRAFT · NOT OFFICIAL — NEEDS REVIEW",
   "yd": "Use YYYY-MM-DD format (e.g. 2026-12-31)."
 }
