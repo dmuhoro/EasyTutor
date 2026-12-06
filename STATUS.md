@@ -145,7 +145,16 @@ behaviour changed):** the learner's local Automotive Engineering corpus (4 basic
 carrying a real `topicId`, local private ingestion, and provenance-gated hybrid
 AI. Decisions and real `file:line` boundaries are in
 [`sprints/sprint_106_automotive_curriculum.md`](sprints/sprint_106_automotive_curriculum.md).
-Layers 1–5 are not yet implemented; three open decisions are listed there.
+Layers 1–5 are **implemented** (2026-12-06, unreleased): automotive school +
+module picker + persisted quiz writes, local PDF/DOCX ingestion, and
+provenance-gated grounded quizzes — full local gate green (typecheck 0,
+lint 0/0, 151 files / 818 tests, boundaries 0, QA all systems, export, entry
+441,226 / 450,000 B). Build record:
+[`sprints/sprint_107_automotive_layers_1_to_5.md`](sprints/sprint_107_automotive_layers_1_to_5.md);
+evidence:
+[`docs/evidence/2026-12-06-automotive-layers-1-to-5.md`](docs/evidence/2026-12-06-automotive-layers-1-to-5.md).
+Still open: hosted migration push (needs consent), hosted quiz-write proof
+(creds missing), on-device verification (device offline), Groq origin.
 
 **Sprint 103 local verification (2026-12-02):** commit hooks passed typecheck,
 lint (0 errors / 114 warnings), and Vitest (135 files / 749 tests). The exported
@@ -455,6 +464,9 @@ offline/online without losing data.
 ## Known gaps
 
 - `any`-typed sites remain in `src/`/`lib/` (tracked backlog; no new `any` permitted).
+  Since Sprint 108, `eslint` warns on `no-explicit-any` (warn, not error, so the
+  gate stays green); new code must introduce zero new warnings. Evidence:
+  `docs/evidence/sprint108-governance-upgrades.md`.
 - ESLint is at **0 errors / 0 warnings** on current `HEAD` (Sprint 104 G-28 cleared the
   last 106 `no-unused-vars` warnings). 6 dependency-cruiser `no-orphans` warnings remain;
   they are genuine unwired modules documented in

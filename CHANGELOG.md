@@ -1,3 +1,34 @@
+## [Unreleased] — Sprint 108 (2026-12-06)
+
+Governance upgrades, no product behavior change. Constitution gains a
+`Precedence` section (newer record wins; superseded ADRs point at their
+replacement). `AGENTS.md` names the `lib/governedIntelligence.ts` facade as
+the canonical governed entry, drops the hardcoded suite count (now points at
+`STATUS.md`), and records precedence. New `validate_boundaries.js` rule fails
+a render/store/hook file that imports governed internals directly.
+`no-explicit-any` added as warn (backlog stays green; new code must add zero
+warnings). New `docs/template/` starter kit (Constitution/AGENTS/STATUS/
+ADR-001 templates + porting guide) for new repos and sibling-codebase
+upgrades. Spec: `sprints/sprint_108_governance_upgrades_and_template.md`;
+evidence: `docs/evidence/sprint108-governance-upgrades.md`. Gate runs not
+executed (sandbox shell unavailable); first full gate left to next session.
+
+## [Unreleased] — Sprint 107 Automotive Layers 1–5 (2026-12-06)
+
+University portal gains a real School of Automotive Engineering (16 units ×
+48 modules, DRAFT-badged): unit → module picker → roadmap → quiz carries a
+real `topicId` so quiz writes persist against canonical topics; the library
+imports local `.txt/.md/.csv/.pdf/.docx` on-device into `USER_PRIVATE`; quiz
+generation grounds in the learner's own chunks with `Sources:` citations under
+a provenance gate (`private` content can never select the hosted rail).
+Structure-only seed (`20261206`) + legacy→canonical FK repoint (`20261207`)
+are committed but **not yet applied to hosted** (needs explicit consent).
+Gate: typecheck 0, lint 0/0, 151 files / 818 tests, boundaries 0, QA all
+systems, web export, entry 441,226 / 450,000 B. Evidence:
+`docs/evidence/2026-12-06-automotive-layers-1-to-5.md`; spec:
+`sprints/sprint_106_automotive_curriculum.md`; build record:
+`sprints/sprint_107_automotive_layers_1_to_5.md`.
+
 ## [1.19.1] — 2026-12-05
 
 Hosted-readiness patch: the authenticated email core loop is proven end-to-end
