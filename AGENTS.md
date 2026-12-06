@@ -6,9 +6,11 @@ Read `CONSTITUTION.md` and `STATUS.md` first, every session, before touching thi
 ## Core principles (non-negotiable)
 - Execution safety: fail closed, never fail open, no silent drops, enforcement at the real boundary
   (Constitution Article I).
-- Governance: governed reads/writes go through `src/infrastructure/database` with a resolved
-  portal (`portalFromMode`), never a magic string and never a direct Supabase call from UI
-  (Constitution Article III; ADR-006).
+- Governance: feature code enters through the `lib/governedIntelligence.ts` facade
+  (`governedQuery`/`governedWrite`) with a resolved portal (`portalFromMode`), never a
+  magic string and never a direct Supabase call from UI (Constitution Article III;
+  ADR-006). Only the facade and `src/infrastructure/database/` internals may import
+  `governedQueries`/`governedWrites`/`taxonomyGuards`; render/store layers never do.
 - Portal-mapped routing: `high_school` / `university` / `knowledge_explorer` only.
 - Local-first, idempotent sync; learner progress is never silently dropped (Constitution Article II).
 - Honest docs: every sprint writes `sprints/` + `docs/evidence/` and updates `STATUS.md` + `CHANGELOG.md`
@@ -25,7 +27,8 @@ Read `CONSTITUTION.md` and `STATUS.md` first, every session, before touching thi
 ## Commands (green before push)
 - `npm run typecheck` — `tsc --noEmit` (must be 0 errors)
 - `npm run lint` — ESLint (must be 0 errors; the gate is enforced, no `|| true`)
-- `npm test` — vitest (138 files / 759 tests current; suite is scoped to the live app path)
+- `npm test` — vitest (suite is scoped to the live app path; current count lives in
+  `STATUS.md`, never hardcoded here)
 - `npm run build` — `npx expo export --platform web` (the Vercel gate)
 - `node scripts/architecture/validate_boundaries.js` — 0 violations
 - `node scripts/qa/qa_runner.js` — QA suite
@@ -43,6 +46,8 @@ Read `CONSTITUTION.md` and `STATUS.md` first, every session, before touching thi
 
 ## Deterministic invariants
 1. Spec-driven: no code without a spec entry (sprint/ADR/issue) first.
+   Precedence: the newer record wins; a superseded ADR keeps its text with a
+   header naming its replacement (Constitution §Precedence).
 2. Boundary-safe: no UI direct DB calls; governed layer only.
 3. Memory-persistent: every failure and lesson is recorded before moving on.
 4. Verified: no completion without the full green gate.

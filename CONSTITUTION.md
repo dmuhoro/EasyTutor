@@ -118,6 +118,15 @@ lose progress, or destroy trust. Every article below is written to make
 4. Honesty over optimism: closing one gap never means "risk is complete" —
    record what remains in `STATUS.md`.
 
+## Precedence
+
+When two records disagree, the newer one wins and the older one must say so.
+An ADR that is superseded keeps its text but carries a header naming the ADR
+that replaces it (as ADR-002 does for ADR-010). Where this document and
+another ecosystem document disagree, this repository's source of truth is this
+document. Silence is never precedence — an unsigned note, a stale count, or an
+unmarked duplicate does not override a ratified record.
+
 ## Ratification
 
 Ratified 2026-09-11. Codifies the execution-safety doctrine already enforced

@@ -7,6 +7,13 @@ const { ROOT, assertClassified, walkScanned } = require('./sourceRoots');
 const RENDER_DIRS = ['app', 'components', 'screens'];
 const IMPORT_DIRS = ['app', 'components', 'screens', 'hooks', 'lib'];
 const STORE_DIRS = ['store'];
+// Render/store/hook layers must enter the governed DB through the
+// lib/governedIntelligence.ts facade, never the internals directly. `lib/`
+// engines and `src/` internals may use the modules below; `portalFilters`
+// stays allowed everywhere (pure normalizer, no table access — e.g.
+// components/PortalHeader.tsx). Verified additive: no file in these dirs
+// imports the three modules today.
+const GOVERNED_FACADE_DIRS = ['app', 'components', 'screens', 'hooks', 'store'];
 
 // Files that are the governed Supabase layer itself; allowed to import
 // @supabase/supabase-js directly.
@@ -29,6 +36,12 @@ const FORBIDDEN_IMPORTS = [
     message:
       'Store layer must not import services/learningPort directly. Resolve the port via store/learningGateway.ts (lazy, injectable, cycle-free).',
     dirs: STORE_DIRS,
+  },
+  {
+    pattern: /from\s+['"][^'"]*src\/infrastructure\/database\/(governedQueries|governedWrites|taxonomyGuards)['"]/,
+    message:
+      'Direct governed-DB internal import. Use governedQuery/governedWrite from lib/governedIntelligence.ts instead.',
+    dirs: GOVERNED_FACADE_DIRS,
   },
 ];
 
