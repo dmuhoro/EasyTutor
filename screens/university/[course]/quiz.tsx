@@ -7,11 +7,28 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { QuizEngine } from "../../../components/QuizEngine";
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useProgressStore } from "../../../store/progressStore";
+import { useRoadmapStore } from "../../../store/roadmapStore";
 
 export default function UniversityQuiz() {
   const router = useRouter();
-  const { course, topic } = useLocalSearchParams();
+  const { course, topic, topicId: routeTopicId } = useLocalSearchParams();
   const { addQuizScore } = useProgressStore();
+  const storeTopicId = useRoadmapStore((state) => state.topicId);
+  const resolvedTopicId =
+    typeof routeTopicId === 'string' ? routeTopicId : storeTopicId ?? undefined;
+
+  const handleFinish = async (score: number, total: number) => {
+    if (typeof course !== 'string') {
+      throw new Error('[FATAL] topic_id resolution failed');
+    }
+    await addQuizScore(
+      score,
+      total,
+      typeof topic === 'string' ? topic : t('ac'),
+      course,
+      resolvedTopicId,
+    );
+  };
 
   return (
     <SafeAreaView className="flex-1 bg-legacy-night-canvas" edges={['top']}>
@@ -32,14 +49,10 @@ export default function UniversityQuiz() {
           subjectName={typeof course === 'string' ? course : 'University Course'} 
           topicName={typeof topic === 'string' ? topic : t('ac')}
           totalQuestions={15} // University level gets more questions
-          onFinish={async (score, total) => {
-            if (typeof course !== 'string') {
-              throw new Error('[FATAL] topic_id resolution failed');
-            }
-            await addQuizScore(score, total, typeof topic === 'string' ? topic : 'Academic Module', course);
-          }}
+          onFinish={handleFinish}
           onContinue={() => router.back()}
           subjectId={typeof course === 'string' ? course : undefined}
+          topicId={resolvedTopicId}
         />
       </View>
     </SafeAreaView>

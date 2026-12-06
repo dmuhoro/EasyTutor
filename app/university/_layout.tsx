@@ -33,6 +33,7 @@ export default function UniversityLayout() {
       {/* See app/high-school/_layout.tsx: nested routes are hoisted here and
           must each be declared, or they leak into the tab bar. */}
       <Tabs.Screen name="school-details" options={{ href: null }} />
+      <Tabs.Screen name="[course]/topics" options={{ href: null }} />
       <Tabs.Screen name="[course]/roadmap" options={{ href: null }} />
       <Tabs.Screen name="[course]/quiz" options={{ href: null }} />
     </Tabs>

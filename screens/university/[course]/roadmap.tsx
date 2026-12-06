@@ -14,7 +14,7 @@ import { FeedbackModal } from "../../../components/FeedbackModal";
 
 export default function UniversityRoadmap() {
   const router = useRouter();
-  const { course, topic } = useLocalSearchParams();
+  const { course, topic, topicId: routeTopicId } = useLocalSearchParams();
   const { roadmaps, addRoadmap, checkedTasks, toggleTask, saveRoadmap, userId, learningMode } = useRoadmapStore();
   
   
@@ -60,7 +60,16 @@ export default function UniversityRoadmap() {
     setError(null);
     const generationStartedAt = Date.now();
     try {
-      const res = await generateStudyRoadmap(topic);
+      // Carry the real topic id resolved by the module picker so the roadmap,
+      // quiz and write path all speak about the same canonical topic row.
+      const res = await generateStudyRoadmap(
+        topic,
+        typeof course === 'string' ? course : undefined,
+        typeof routeTopicId === 'string' ? routeTopicId : undefined,
+        userId ?? undefined,
+        2,
+        { context: 'university' },
+      );
       if (res.success && res.data) {
         const newRoadmap = {
           id: Date.now().toString(),
@@ -122,7 +131,14 @@ export default function UniversityRoadmap() {
         </View>
         <View className="flex-row">
           <TouchableOpacity 
-            onPress={() => router.push({ pathname: '/university/[course]/quiz', params: { course, topic } })}
+            onPress={() => router.push({
+              pathname: '/university/[course]/quiz',
+              params: {
+                course,
+                topic,
+                topicId: typeof routeTopicId === 'string' ? routeTopicId : undefined,
+              },
+            })}
             className="bg-legacy-purple500-bright/10 px-4 py-2 rounded-xl border border-legacy-purple500-bright/20"
           >
             <Text className="text-legacy-purple500-bright font-bold font-syne text-xs">{t('or')}</Text>

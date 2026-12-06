@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { CANONICAL_CURRICULUM } from '../../src/knowledge/taxonomies/curriculum';
+import { AUTOMOTIVE_SCHOOL_ID, automotiveUnitFor } from '../../src/knowledge/taxonomies/automotive';
 import { PortalHeader } from '../../components/PortalHeader';
 import { BlurView } from 'expo-blur';
 import { ensureStyleInterop } from '../../lib/nativewindInterop';
@@ -38,6 +39,13 @@ export default function SchoolDetailsScreen() {
         <View className="mb-10">
           <Text className="text-white text-3xl font-bold font-syne mb-2">{title}</Text>
           <Text className="text-legacy-night-text-muted font-dmsans">{t('gq')}</Text>
+          {school.id === AUTOMOTIVE_SCHOOL_ID && (
+            <View className="mt-3 self-start rounded-full border border-warning/30 bg-warning/10 px-3 py-1">
+              <Text className="text-warning text-[10px] font-syne uppercase tracking-widest">
+                {t('automotiveDraftBadge')}
+              </Text>
+            </View>
+          )}
         </View>
 
         {school.departments.map((dept) => (
@@ -52,10 +60,17 @@ export default function SchoolDetailsScreen() {
                   {prog.courses.map((course) => (
                     <TouchableOpacity
                       key={course.id}
-                      onPress={() => router.push({
-                        pathname: '/university/[course]/roadmap',
-                        params: { course: course.id, topic: course.title }
-                      })}
+                      onPress={() => router.push(
+                        automotiveUnitFor(course.id)
+                          ? {
+                              pathname: '/university/[course]/topics',
+                              params: { course: course.id, courseTitle: course.title }
+                            }
+                          : {
+                              pathname: '/university/[course]/roadmap',
+                              params: { course: course.id, topic: course.title }
+                            }
+                      )}
                       className="bg-white/5 p-4 rounded-2xl flex-row items-center justify-between mb-2"
                     >
                       <View className="flex-row items-center flex-1">
