@@ -36,6 +36,26 @@ export const SUBJECTS: SubjectDef[] = [
   { id: 'uni-medicine',         name: 'Medicine & Health Sciences',level: 'university', icon: '🩺', description: 'Degree-level Medicine' },
   { id: 'uni-law',              name: 'Law',                      level: 'university', icon: '⚖️', description: 'Degree-level Law' },
   { id: 'uni-business',         name: 'Business & Economics',     level: 'university', icon: '📊', description: 'Degree-level Business & Economics' },
+  // Automotive Engineering school (Sprint 106 — School of Automotive Engineering).
+  // Ids and names mirror src/knowledge/taxonomies/automotive.ts so a library
+  // import tagged here carries the same taxonomy_scope the quiz grounding
+  // retrieves on. Titles are factual index terms, never textbook prose.
+  { id: 'UNI-AUTO-COMMUNICATION-SKILLS', name: 'Communication Skills', level: 'university', icon: '🗣️', description: 'Automotive unit (DRAFT): Communication Skills' },
+  { id: 'UNI-AUTO-DIGITAL-LITERACY', name: 'Digital Literacy', level: 'university', icon: '💻', description: 'Automotive unit (DRAFT): Digital Literacy' },
+  { id: 'UNI-AUTO-ENTREPRENEURSHIP-SKILLS', name: 'Entrepreneurship Skills', level: 'university', icon: '💡', description: 'Automotive unit (DRAFT): Entrepreneurship Skills' },
+  { id: 'UNI-AUTO-WORK-ETHICS-AND-PRACTICES', name: 'Work Ethics and Practices', level: 'university', icon: '🤝', description: 'Automotive unit (DRAFT): Work Ethics and Practices' },
+  { id: 'UNI-AUTO-AUTOMOTIVE-ENGINEERING-SCIENCE', name: 'Automotive Engineering Science Principles', level: 'university', icon: '⚙️', description: 'Automotive unit (DRAFT): Automotive Engineering Science Principles' },
+  { id: 'UNI-AUTO-ENGINE', name: 'Engine', level: 'university', icon: '🔧', description: 'Automotive unit (DRAFT): Engine' },
+  { id: 'UNI-AUTO-ENGINEERING-DRAWING', name: 'Engineering Drawing', level: 'university', icon: '📐', description: 'Automotive unit (DRAFT): Engineering Drawing' },
+  { id: 'UNI-AUTO-ENGINEERING-MATHEMATICS', name: 'Engineering Mathematics', level: 'university', icon: '🧮', description: 'Automotive unit (DRAFT): Engineering Mathematics' },
+  { id: 'UNI-AUTO-VEHICLE-BASIC-MAINTENANCE', name: 'Vehicle Basic Maintenance', level: 'university', icon: '🚗', description: 'Automotive unit (DRAFT): Vehicle Basic Maintenance' },
+  { id: 'UNI-AUTO-VEHICLE-BRAKING-SYSTEM', name: 'Vehicle Braking System', level: 'university', icon: '🛑', description: 'Automotive unit (DRAFT): Vehicle Braking System' },
+  { id: 'UNI-AUTO-VEHICLE-ELECTRICAL-SYSTEMS', name: 'Vehicle Electrical Systems', level: 'university', icon: '🔋', description: 'Automotive unit (DRAFT): Vehicle Electrical Systems' },
+  { id: 'UNI-AUTO-VEHICLE-FUEL-SYSTEM', name: 'Vehicle Fuel System', level: 'university', icon: '⛽', description: 'Automotive unit (DRAFT): Vehicle Fuel System' },
+  { id: 'UNI-AUTO-VEHICLE-STEERING-SYSTEMS', name: 'Vehicle Steering Systems', level: 'university', icon: '🎡', description: 'Automotive unit (DRAFT): Vehicle Steering Systems' },
+  { id: 'UNI-AUTO-VEHICLE-SUSPENSION-SYSTEM', name: 'Vehicle Suspension System', level: 'university', icon: '🔩', description: 'Automotive unit (DRAFT): Vehicle Suspension System' },
+  { id: 'UNI-AUTO-VEHICLE-TRANSMISSION-SYSTEMS', name: 'Vehicle Transmission Systems', level: 'university', icon: '⚙️', description: 'Automotive unit (DRAFT): Vehicle Transmission Systems' },
+  { id: 'UNI-AUTO-WORKSHOP-TECHNOLOGY', name: 'Workshop Technology', level: 'university', icon: '🏭', description: 'Automotive unit (DRAFT): Workshop Technology' },
   // Self-Directed
   { id: 'sd-automotive',       name: 'Automotive Engineering', level: 'self_directed', icon: '🚗', description: 'Automotive systems and engineering' },
   { id: 'sd-german',           name: 'German (Deutsch)',       level: 'self_directed', icon: '🇩🇪', description: 'Self-directed German A1–B1, including automotive workshop vocabulary' },
