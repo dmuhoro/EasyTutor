@@ -9,9 +9,13 @@ import { getSupabaseClient } from '../supabaseOps';
 import { canUseLocalModelServer, isLocalModelServerReachable } from './endpointPolicy';
 import {
   selectProvider,
+  type ContentSensitivity,
   type ProviderSelection,
   type ProviderSelectionContext,
 } from './providerSelection';
+
+/** Provenance used when a caller does not state one: generic, non-private. */
+export const DEFAULT_CONTENT_SENSITIVITY: ContentSensitivity = 'public';
 
 const hostedProxyReady = async (): Promise<boolean> => {
   try {
@@ -40,6 +44,16 @@ export async function resolveProviderSelection(
     (localEnabled ? await isLocalModelServerReachable(ollamaUrl) : false);
   const hostedReady = overrides.hostedReady ?? await hostedProxyReady();
   const online = overrides.online ?? true;
+  // Fail closed: an unspecified provenance is treated as public only because
+  // every caller that carries learner content must pass `contentSensitivity:
+  // 'private'` explicitly. Private-content paths (`askTutor` grounding) do.
+  const contentSensitivity = overrides.contentSensitivity ?? DEFAULT_CONTENT_SENSITIVITY;
 
-  return selectProvider({ online, hostedReady, localEnabled, localReachable });
+  return selectProvider({
+    online,
+    hostedReady,
+    localEnabled,
+    localReachable,
+    contentSensitivity,
+  });
 }

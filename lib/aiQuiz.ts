@@ -1,5 +1,47 @@
 import { AIQuizQuestion } from '../types/quiz';
 import { askTutor } from './api';
+import { buildCitation } from './retrieval';
+import type { RetrievalChunk } from './retrieval/ranking';
+
+/** A grounded request: the prompt is built only from these private chunks. */
+export interface QuizGrounding {
+  chunks: RetrievalChunk[];
+}
+
+interface GroundingBlock {
+  prompt: string;
+  citations: string[];
+}
+
+/**
+ * Build a citable context block from retrieved private chunks. The same
+ * `buildCitation` used by the tutor is reused so a quiz explanation points at
+ * the exact source the learner imported.
+ */
+const buildGrounding = (chunks: RetrievalChunk[]): GroundingBlock => {
+  const citations: string[] = [];
+  const segments = chunks.map((chunk, index) => {
+    const citation = buildCitation(chunk.metadata);
+    if (citation && !citations.includes(citation)) citations.push(citation);
+    return `[Segment ${index + 1}]${citation ? ` ${citation}` : ''}\n${chunk.content}`;
+  });
+  return {
+    prompt: segments.join('\n\n---\n\n'),
+    citations,
+  };
+};
+
+/** Provenance is decided by the payload contents, never by the caller's intent. */
+const sensitivityFor = (chunks: RetrievalChunk[]): 'private' | 'public' =>
+  chunks.length > 0 ? 'private' : 'public';
+
+/** Append deterministic source citations to a generated explanation. */
+const withCitations = (question: AIQuizQuestion, citations: string[]): AIQuizQuestion => {
+  if (citations.length === 0) return question;
+  const suffix = `\n\nSources: ${citations.join(' ')}`;
+  if (question.explanation.endsWith(suffix)) return question;
+  return { ...question, explanation: `${question.explanation}${suffix}` };
+};
 
 /**
  * Validates that the AI output matches the strict AIQuizQuestion contract.
@@ -33,26 +75,38 @@ export const safeParseQuiz = (raw: string): AIQuizQuestion | null => {
 
 /**
  * Generates a single quiz question using AI.
+ *
+ * When `grounding.chunks` is non-empty the request carries learner-private
+ * content, so the provenance gate forces the local rail (or refuses offline);
+ * it can never reach the hosted proxy.
  */
 export const generateAIQuiz = async ({
   topicTitle,
   difficulty,
-  subjectId
+  subjectId,
+  grounding,
 }: {
   topicTitle: string;
   difficulty: string;
   subjectId: string;
+  grounding?: QuizGrounding;
 }): Promise<AIQuizQuestion | null> => {
   try {
+    const chunks = grounding?.chunks ?? [];
+    const grounded = buildGrounding(chunks);
     const systemPrompt = `You are a professional quiz generator specializing in ${subjectId}. Respond ONLY with raw JSON.`;
-    
+
+    const groundingBlock = grounded.prompt
+      ? `\nBase the question strictly on this learner-provided context. Do not use outside facts.\nCONTEXT:\n${grounded.prompt}\n`
+      : '';
+
     const prompt = `
 Generate ONE multiple-choice question.
 
 Topic: ${topicTitle}
 Subject: ${subjectId}
 Difficulty: ${difficulty}
-
+${groundingBlock}
 Rules:
 - 4 options only
 - 1 correct answer
@@ -68,17 +122,19 @@ Format:
 }
 `;
 
-    console.log('[AI QUIZ] generating question', { topicTitle, difficulty });
-    
-    const res = await askTutor(systemPrompt, [{ role: 'user', content: prompt }]);
+    console.log('[AI QUIZ] generating question', { topicTitle, difficulty, grounded: chunks.length > 0 });
+
+    const res = await askTutor(systemPrompt, [{ role: 'user', content: prompt }], 'reasoning', {
+      contentSensitivity: sensitivityFor(chunks),
+    });
 
     if (!res.success || !res.data) {
       console.error('[ERROR] [AI QUIZ] AI call failed', res.error);
       return null;
     }
 
-    return safeParseQuiz(res.data);
-
+    const parsed = safeParseQuiz(res.data);
+    return parsed ? withCitations(parsed, grounded.citations) : null;
   } catch (err) {
     console.error('[ERROR] [AI QUIZ]', err);
     return null;
@@ -87,20 +143,31 @@ Format:
 
 /**
  * Batch generate quiz questions using AI.
+ *
+ * Grounding (and therefore provenance) is derived from the retrieved chunks:
+ * any private chunk makes the whole batch local-only.
  */
 export const generateAIQuizBatch = async ({
   topicTitle,
   difficulty,
   subjectId,
-  count = 5
+  count = 5,
+  grounding,
 }: {
   topicTitle: string;
   difficulty: string;
   subjectId: string;
   count?: number;
+  grounding?: QuizGrounding;
 }): Promise<AIQuizQuestion[]> => {
   try {
+    const chunks = grounding?.chunks ?? [];
+    const grounded = buildGrounding(chunks);
     const systemPrompt = `You are a professional quiz generator specializing in ${subjectId}. Respond ONLY with a valid JSON array of objects.`;
+
+    const groundingBlock = grounded.prompt
+      ? `\nBase every question strictly on this learner-provided context. Do not use outside facts.\nCONTEXT:\n${grounded.prompt}\n`
+      : '';
 
     const prompt = `
 Generate ${count} multiple-choice questions.
@@ -108,7 +175,7 @@ Generate ${count} multiple-choice questions.
 Topic: ${topicTitle}
 Subject: ${subjectId}
 Difficulty: ${difficulty}
-
+${groundingBlock}
 Rules:
 - Each question must have 4 options
 - Only 1 correct answer
@@ -126,15 +193,16 @@ Format:
 ]
 `;
 
-    const res = await askTutor(systemPrompt, [{ role: 'user', content: prompt }]);
+    const res = await askTutor(systemPrompt, [{ role: 'user', content: prompt }], 'reasoning', {
+      contentSensitivity: sensitivityFor(chunks),
+    });
 
     if (!res.success || !res.data) {
       console.error('[ERROR] [AI BATCH] AI call failed', res.error);
       return [];
     }
 
-    return safeParseQuizArray(res.data);
-
+    return safeParseQuizArray(res.data).map((question) => withCitations(question, grounded.citations));
   } catch (err) {
     console.error('[AI BATCH ERROR]', err);
     return [];

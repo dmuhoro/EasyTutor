@@ -2,6 +2,46 @@ import { AIQuizQuestion } from '../types/quiz';
 import { generateAIQuizBatch } from './aiQuiz';
 import { getCacheKey, getCachedQuiz, setCachedQuiz } from './quizCache';
 import { getSupabaseClient, logSupabaseError, getAuthenticatedUser } from './supabaseOps';
+import { retrieveRelevantChunks } from './retrieval';
+import type { RetrievalChunk } from './retrieval/ranking';
+import { getActiveLearningMode } from '../src/infrastructure/portalContext';
+import { portalFromMode, type LearningMode } from '../src/domain/learning/portal';
+
+const curriculumScopeFor = (mode: LearningMode): string => {
+  if (mode === 'high_school') return 'KICD_KCSE';
+  if (mode === 'university') return 'HEB_UNIV';
+  return 'GLOBAL_OPEN';
+};
+
+/**
+ * Retrieve the learner's own private chunks for grounding. Retrieval is
+ * best-effort: if it fails, we fall back to an ungrounded generic prompt and
+ * NO private content enters the request. Grounding only ever marks the payload
+ * private when real chunks are included, so a failed read can never leak.
+ */
+const retrieveQuizGrounding = async (
+  topicTitle: string,
+  subjectId: string,
+): Promise<RetrievalChunk[]> => {
+  try {
+    const mode = getActiveLearningMode() ?? 'high_school';
+    return await retrieveRelevantChunks(
+      topicTitle,
+      {
+        portal_type: portalFromMode(mode),
+        curriculum_scope: curriculumScopeFor(mode),
+        taxonomy_scope: subjectId,
+        mastery_level: 0,
+        user_goal: topicTitle,
+        active_path: [subjectId],
+      },
+      { maxChunks: 3 },
+    );
+  } catch (err) {
+    console.warn('[QUIZ] grounding retrieval unavailable; using an ungrounded generic quiz', err);
+    return [];
+  }
+};
 
 export const fetchCachedFromDB = async (topicId: string): Promise<AIQuizQuestion[]> => {
   try {
@@ -64,13 +104,16 @@ export const getQuizBatch = async ({
     }
   }
 
-  // 3. Generate new batch
+  // 3. Generate new batch, grounded in the learner's private chunks when any
+  //    exist (which forces the local rail via the provenance gate).
   console.log('[QUIZ BATCH] Generating new questions for', topicTitle);
+  const groundingChunks = await retrieveQuizGrounding(topicTitle, subjectId);
   const generated = await generateAIQuizBatch({
     topicTitle,
     subjectId,
     difficulty,
-    count
+    count,
+    grounding: { chunks: groundingChunks },
   });
 
   if (generated.length > 0) {

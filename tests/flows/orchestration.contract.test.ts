@@ -67,6 +67,7 @@ describe('learning orchestration contracts', () => {
       hostedReady: true,
       localEnabled: true,
       localReachable: true,
+      contentSensitivity: 'public',
     });
     const router = new HybridInferenceRouter();
 
@@ -84,6 +85,7 @@ describe('learning orchestration contracts', () => {
       hostedReady: true,
       localEnabled: false,
       localReachable: false,
+      contentSensitivity: 'public',
     });
     expect(noLocal).toEqual({ provider: 'offline', reason: 'offline-no-network' });
     expect(router.decide(noLocal)).toEqual({
