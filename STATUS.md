@@ -179,13 +179,18 @@ Blocked at release: hosted seed/FK migration push needs explicit consent
 connected Android device (none attached); live-URL proof of the footer/chip
 needs the Vercel rebuild after push; login-route transfer figure re-runs in CI.
 
-**Release binding — v1.20.0 (2026-12-07):** cut from the release commit after a
-full local green gate (typecheck 0, lint 0 errors / 152 tracked warnings,
-153 files / 824 tests, boundaries 0, i18n PASS, secret guards PASS, QA all
-systems, web export PASS, entry 441,262 / 450,000 B gzip). Contents: Automotive
-Layers 1–5, the private-content provenance leak fix, Sprint 108 governance and
-Sprint 110 aliveness. The tag SHA, CI run and release URL are bound after push
-and the hosted migrations remain unapplied pending explicit consent.
+**Release binding — v1.20.0 (2026-12-07):** cut from `92d853f` (annotated tag
+object `e724752`, peeled `92d853f`) after a full local green gate (typecheck 0,
+lint 0 errors / 152 tracked warnings, 153 files / 824 tests, boundaries 0, i18n
+PASS, secret guards PASS, QA all systems, web export PASS, entry 441,262 /
+450,000 B gzip) and green `main` CI run `47884314703` (RLS matrix 251
+assertions, build, real-stack e2e). A first `v1.20.0` tag pointed at `5cd0ac0`,
+whose CI failed on a fresh-db FK-repoint assumption and a stale AGENTS.md grep;
+both were fixed (`1c170bb`, `3b2daa9`), and the tag was re-cut at `92d853f`
+before any consumer. A fresh-db reset now applies all migrations (16 subjects /
+47 topics, quiz/progress FKs on canonical tables). Contents: Automotive Layers
+1–5, the private-content provenance leak fix, Sprint 108 governance and Sprint
+110 aliveness. The hosted migrations remain unapplied pending explicit consent.
 
 **Sprint 103 local verification (2026-12-02):** commit hooks passed typecheck,
 lint (0 errors / 114 warnings), and Vitest (135 files / 749 tests). The exported

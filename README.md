@@ -13,7 +13,7 @@
 
 **Live web build:** https://easytutor-ten.vercel.app
 
-**Current release:** [`v1.20.0`](https://github.com/dmuhoro/EasyTutor/releases/tag/v1.20.0) — Automotive Engineering curriculum path in the University portal, on-device PDF/DOCX ingestion into a private library, and provenance-gated hybrid AI (private content is local-only). Details in [`CHANGELOG.md`](CHANGELOG.md). The previously released `v1.19.1` remains on `5b161c8ec6b0b68995ada626a1ca68358a2b225d`, `v1.19.0` remains on `e074a8c406ae3502fa9990179ec2c2fc62e4494b`, `v1.18.0` remains on `7f21700fe7fd4c541b4ad40728777335165405b7`, and `v1.17.0` is unchanged.
+**Current release:** [`v1.20.0`](https://github.com/dmuhoro/EasyTutor/releases/tag/v1.20.0) — annotated tag `e724752e408dce82fae04e5749fcaba906374741`, peeled commit `92d853f3af2193ad0346c8035bb596099aa03825`, non-draft release published, green `main` CI run `47884314703` on that SHA (RLS matrix, build, real-stack e2e). Automotive Engineering curriculum path in the University portal, on-device PDF/DOCX ingestion into a private library, and provenance-gated hybrid AI (private content is local-only). Details in [`CHANGELOG.md`](CHANGELOG.md). The previously released `v1.19.1` remains on `5b161c8ec6b0b68995ada626a1ca68358a2b225d`, `v1.19.0` remains on `e074a8c406ae3502fa9990179ec2c2fc62e4494b`, `v1.18.0` remains on `7f21700fe7fd4c541b4ad40728777335165405b7`, and `v1.17.0` is unchanged.
 
 **Android preview build (web download):** [Download APK](https://expo.dev/artifacts/eas/pfetjd88ev51rvkroZBBvzlM5nhprZxHkI61DXn2_Hs.apk) · [build page](https://expo.dev/accounts/dmuhoro/projects/easytutor/builds/2bc96cd4-60fb-4f7b-ab50-7881785d29af) · 111,927,323 bytes · SHA-256 `33092ed6ddd8d345c021040d90fde8d5395458171a60f0754d0c303ab4990235`.
 

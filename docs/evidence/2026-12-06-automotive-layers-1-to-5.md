@@ -74,3 +74,26 @@ hosted/on-device proofs remain explicitly open (see blockers).
 - Groq proof needs an allowed origin/deployment or device; hybrid runs
   local-only until then.
 - Licensing review before any corpus material is ever shared.
+
+## Release-close corrections (2026-12-07, v1.20.0)
+
+- **Private-content provenance leak (fixed in `ce8a2db`).** The grounded tutor
+  (`screens/tutor/session.tsx`) and study (`screens/tabs/study.tsx`) paths put
+  retrieved private chunks into the prompt but called `askTutor` without a
+  sensitivity, so they defaulted to `public`; the offline queue replayed the
+  same grounded prompt with none. `lib/ai/provenance.ts`
+  (`sensitivityForChunks` / `sensitivityForGrounding`) now derives provenance
+  from the payload in every grounded path, and `PendingAIRequest` carries the
+  captured sensitivity (legacy rows fail closed to `private`). Regression tests
+  assert both grounded prompts are refused and never call `fetch`.
+- **Fresh-db proof.** `supabase db reset` applies every migration including
+  `20261206` and `20261207`; the DB holds 16 canonical subjects / 47 topics and
+  `quiz_sessions`/`user_progress` FKs point at `subjects`/`topics`. This also
+  exposed that the docs' "48 modules" was wrong — corrected to 47.
+- **CI fixes.** `20261207` now skips a table/column absent on a partial schema
+  (fresh DB has no `profiles.preferred_subject_id`), and the stale CI grep for
+  `138 files / 759 tests` in `AGENTS.md` was replaced with the real invariant
+  (no hardcoded suite count; delegate to `STATUS.md`).
+- **Tag.** A first `v1.20.0` pointed at the red `5cd0ac0`; fixes `1c170bb` and
+  `3b2daa9` landed, and the tag was re-cut at green `92d853f` (CI run
+  `47884314703`) before any consumer.
