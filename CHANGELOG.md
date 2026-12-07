@@ -1,3 +1,19 @@
+## [Unreleased] — Sprint 110 product aliveness, Steps 5–7 (2026-12-06)
+
+Settings footer shows a generated `Build {version} · {sha} · {date}` stamp
+(`scripts/build-info.mjs` → gitignored `constants/buildInfo.ts`, wired into
+`prebuild`/`postinstall`/`prestart`/`preweb`; `app.json` aligned to `1.19.1`).
+Home sync chip shows the honest pending count from progress + queued task
+syncs (`CanonicalLearnerState` gains `pendingSyncCount`). Entry budget holds
+(441,259 / 450,000 B gzip, 44 route chunks). New `npm run smoke:live`
+proves production `/`, `/login`, manifest and entry JS reachable and fails
+closed otherwise. Gate: typecheck 0, lint 0 errors, 153 files / 821 tests,
+boundaries 0, i18n PASS, secret guards PASS, QA all systems, export PASS.
+Spec: `sprints/sprint_110_product_aliveness.md`; evidence:
+`docs/evidence/2026-12-06-sprint110-aliveness.md`. Blocked from here: `git
+push` (invalid gh token), hosted seed/FK (Supabase CLI broken in sandbox),
+login-route transfer figure (localhost unreachable in sandbox).
+
 ## [Unreleased] — Sprint 108 (2026-12-06)
 
 Governance upgrades, no product behavior change. Constitution gains a
@@ -10,8 +26,10 @@ a render/store/hook file that imports governed internals directly.
 warnings). New `docs/template/` starter kit (Constitution/AGENTS/STATUS/
 ADR-001 templates + porting guide) for new repos and sibling-codebase
 upgrades. Spec: `sprints/sprint_108_governance_upgrades_and_template.md`;
-evidence: `docs/evidence/sprint108-governance-upgrades.md`. Gate runs not
-executed (sandbox shell unavailable); first full gate left to next session.
+evidence: `docs/evidence/sprint108-governance-upgrades.md`. Update 2026-12-06:
+the full gate has since run on the tree including these changes — typecheck 0,
+lint 0 errors (152 warn-gate warnings, the tracked backlog), boundaries 0
+violations, i18n PASS.
 
 ## [Unreleased] — Sprint 107 Automotive Layers 1–5 (2026-12-06)
 

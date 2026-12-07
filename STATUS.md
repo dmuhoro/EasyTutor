@@ -156,6 +156,25 @@ evidence:
 Still open: hosted migration push (needs consent), hosted quiz-write proof
 (creds missing), on-device verification (device offline), Groq origin.
 
+**Sprint 110 aliveness — Steps 5–7 code-owned (2026-12-06, uncommitted
+→ committed this session, unpushed with Layers):** Settings shows a generated
+`Build {version} · {sha} · {date}` stamp (`scripts/build-info.mjs` →
+gitignored `constants/buildInfo.ts`, wired into `prebuild`/`postinstall`;
+`app.json` aligned `1.19.0` → `1.19.1`); Home sync chip shows the honest
+pending count (`Syncing · n` from progress + queued task syncs, contract
+gained `pendingSyncCount`); entry budget holds at 441,259 / 450,000 B gzip
+with 44 route chunks; `npm run smoke:live` proves `/`, `/login`, manifest and
+entry JS all `200` on production and exits 1 on a dead origin. Full local
+gate green (typecheck 0, lint 0 errors, 153 files / 821 tests, boundaries 0,
+i18n PASS, secret guards PASS, QA all systems, export). Evidence:
+[`docs/evidence/2026-12-06-sprint110-aliveness.md`](docs/evidence/2026-12-06-sprint110-aliveness.md);
+spec: [`sprints/sprint_110_product_aliveness.md`](sprints/sprint_110_product_aliveness.md).
+Still blocked: `git push` refused (gh token invalid + sandbox denies host
+credential socket); Supabase CLI non-functional in sandbox (hosted seed/FK
+have consent but cannot run from here); login-route transfer measurement
+needs a reachable localhost (re-runs in CI); live-URL proof of the new
+footer/chip and live AI answer need the Vercel rebuild + hosted data.
+
 **Sprint 103 local verification (2026-12-02):** commit hooks passed typecheck,
 lint (0 errors / 114 warnings), and Vitest (135 files / 749 tests). The exported
 PWA asset audit passed; mobile smoke passed 9/9; desktop interaction/44 px
