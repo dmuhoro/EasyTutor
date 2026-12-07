@@ -34,8 +34,14 @@ jobs:
         run: npm run lint
       - name: Tests
         run: npm test
-      - name: AGENTS.md suite count is current (fail closed on drift)
-        run: grep -q "138 files / 759 tests" AGENTS.md
+      - name: AGENTS.md suite count is delegated (fail closed on stale hardcoding)
+        run: |
+          if grep -Eq '[0-9]+ files / [0-9]+ tests' AGENTS.md; then
+            echo "AGENTS.md must not hardcode a suite count; the current count lives in STATUS.md."
+            exit 1
+          fi
+          grep -q "current count lives in" AGENTS.md
+          grep -q "STATUS.md" AGENTS.md
       - name: Production dependency audit (no critical advisories)
         run: npm audit --omit=dev --audit-level=critical
       - name: Circular dependency check
