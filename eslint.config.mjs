@@ -18,6 +18,7 @@ const nodeGlobals = {
   fetch: "readonly",
   Headers: "readonly",
   FormData: "readonly",
+  AbortController: "readonly",
   URLSearchParams: "readonly",
   Request: "readonly",
   Response: "readonly",
