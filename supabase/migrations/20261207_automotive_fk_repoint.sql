@@ -24,6 +24,8 @@ DECLARE
   spec record;
   old_con record;
   has_canonical boolean;
+  has_table boolean;
+  has_column boolean;
 BEGIN
   FOR spec IN
     SELECT * FROM (VALUES
@@ -34,6 +36,26 @@ BEGIN
       ('profiles',      'preferred_subject_id', 'subjects', 'profiles_preferred_subject_id_fkey','NO ACTION')
     ) AS t(tbl, col, ref, conname, ondelete)
   LOOP
+    -- Fail safe on a fresh/partial schema: a table or column that does not
+    -- exist here cannot carry this FK, so skip it rather than aborting the
+    -- whole transaction. On hosted/production both exist and the repoint runs.
+    SELECT to_regclass(format('public.%I', spec.tbl)) IS NOT NULL INTO has_table;
+    IF NOT has_table THEN
+      CONTINUE;
+    END IF;
+
+    SELECT EXISTS (
+      SELECT 1
+      FROM pg_attribute a
+      WHERE a.attrelid = format('public.%I', spec.tbl)::regclass
+        AND a.attname = spec.col
+        AND a.attnum > 0
+        AND NOT a.attisdropped
+    ) INTO has_column;
+    IF NOT has_column THEN
+      CONTINUE;
+    END IF;
+
     -- Does a FK on this exact column already reference the canonical table?
     SELECT EXISTS (
       SELECT 1
