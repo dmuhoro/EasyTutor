@@ -78,10 +78,14 @@ describe('document extraction — local, fail-closed', () => {
     expect(() => extractDocxText(bytes)).toThrow(DocumentExtractionError);
   });
 
+  // pdf.js warms its worker/parser on first use. Under the 4-worker flow
+  // suite (and the QA runner) cold-start plus parsing can exceed the 5s
+  // default, so allow a bounded 20s. The assertion is unchanged; this only
+  // stops a slow first parse from being reported as a failure.
   it('extracts PDF text with pdf.js', async () => {
     const text = await extractPdfText(pdfBytes());
     expect(text).toContain('Hello Auto');
-  });
+  }, 20000);
 
   it('rejects an unsupported type instead of importing an empty document', async () => {
     await expectCode(
