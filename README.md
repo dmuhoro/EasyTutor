@@ -48,7 +48,7 @@ Three portal-mapped surfaces with distinct prompts, depth, and branding. High Sc
 ### Automotive Engineering in the University portal
 
 The University portal ships a real **School of Automotive Engineering**: 16
-units (12 core + 4 basic) × 48 modules, seeded from factual index terms only
+units (12 core + 4 basic) × 47 modules, seeded from factual index terms only
 (no textbook prose, `source_status: DRAFT`). A learner goes unit → module/topic
 picker → roadmap → quiz, and the quiz result persists against a real canonical
 `topicId`. The structure is committed data; the copyrighted source material is

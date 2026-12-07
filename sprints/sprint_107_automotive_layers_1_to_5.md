@@ -28,7 +28,7 @@ provenance gate that can never route private content to the hosted rail.
   the picker carries the exact `taxonomy_scope` the quiz grounding retrieves
   on. Titles are factual index terms, never textbook prose.
 - `supabase/migrations/20261206_automotive_curriculum_seed.sql`: seeds the
-  same structure into canonical `subjects`/`topics` (16 subjects, 48 topics),
+  same structure into canonical `subjects`/`topics` (16 subjects, 47 topics),
   transactional, idempotent (`ON CONFLICT (id) DO UPDATE` + unique
   `(subject_id, title)` index). NOT yet applied to hosted (needs consent).
 - `tests/knowledge/automotiveCurriculum.test.ts`: 11 lockstep tests —

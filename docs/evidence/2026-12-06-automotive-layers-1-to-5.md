@@ -38,7 +38,7 @@ hosted/on-device proofs remain explicitly open (see blockers).
 ## New-behaviour proofs (unit/flow, hermetic)
 
 - `tests/knowledge/automotiveCurriculum.test.ts` (11 tests): both registries
-  contain the school; 16 units / 48 topics; every seed-migration id equals
+  contain the school; 16 units / 47 topics; every seed-migration id equals
   `automotiveTopicId()`; library `constants/subjects|topics` mirror every
   unit/module title.
 - `tests/flows/universityAutomotive.flow.test.ts`: quiz completion persists
@@ -58,7 +58,7 @@ hosted/on-device proofs remain explicitly open (see blockers).
 ## Schema artefacts (not yet applied to hosted)
 
 - `supabase/migrations/20261206_automotive_curriculum_seed.sql` — 16
-  subjects + 48 topics, stable UUIDs, transactional + idempotent.
+  subjects + 47 topics, stable UUIDs, transactional + idempotent.
 - `supabase/migrations/20261207_automotive_fk_repoint.sql` — legacy → canonical
   FK repoint for `quiz_sessions`, `user_progress`, `profiles`, idempotent,
   fail-closed. `to_regclass` comparison hardened this session.

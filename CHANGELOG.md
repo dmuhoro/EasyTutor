@@ -9,7 +9,7 @@ systems, web export PASS, entry 441,262 / 450,000 B gzip.
 ### Automotive Layers 1–5 (Sprint 107 build; spec Sprint 106)
 
 University portal gains a real School of Automotive Engineering (16 units ×
-48 modules, DRAFT-badged): unit → module picker → roadmap → quiz carries a
+47 modules, DRAFT-badged): unit → module picker → roadmap → quiz carries a
 real `topicId` so quiz writes persist against canonical topics; the library
 imports local `.txt/.md/.csv/.pdf/.docx` on-device into `USER_PRIVATE`; quiz
 generation grounds in the learner's own chunks with `Sources:` citations under
