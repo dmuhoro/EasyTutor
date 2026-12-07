@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { selectProvider } from '../../lib/ai/providerSelection';
+import { sensitivityForChunks, sensitivityForGrounding } from '../../lib/ai/provenance';
 import { resetLocalModelReachability } from '../../lib/ai/endpointPolicy';
 import { useSettingsStore } from '../../store/settingsStore';
 
@@ -82,6 +83,76 @@ describe('askTutor — private requests cannot reach the network', () => {
     expect(result.success).toBe(false);
     expect(result.provider).toBe('offline');
     expect(result.selectedProvider).toBe('offline');
+    expect(result.error).toMatch(/private|local model/i);
+  });
+});
+
+describe('grounded tutor/study paths — derived provenance refuses hosted', () => {
+  beforeEach(() => {
+    vi.stubGlobal('fetch', vi.fn());
+    resetLocalModelReachability();
+    useSettingsStore.setState({ aiMode: 'hosted', ollamaUrl: '' });
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+    resetLocalModelReachability();
+    useSettingsStore.setState(originalSettings);
+  });
+
+  it('maps payload contents to provenance, never caller intent', () => {
+    expect(sensitivityForChunks([])).toBe('public');
+    expect(sensitivityForChunks([{ content: 'private note' }])).toBe('private');
+    expect(sensitivityForGrounding('')).toBe('public');
+    expect(sensitivityForGrounding('   ')).toBe('public');
+    expect(
+      sensitivityForGrounding('\n\nRelevant context from your documents:\n- engine notes'),
+    ).toBe('private');
+  });
+
+  it('a study prompt grounded in retrieved chunks is refused, not hosted', async () => {
+    const { askTutor } = await import('../../lib/api');
+    const fetchMock = vi.mocked(fetch);
+
+    // The exact shape the study screen builds when retrieval returns chunks.
+    const ragContext =
+      '\n\nRelevant context from your documents:\n- Thermostat regulates coolant flow. [Engine Ch2 p.14]';
+    const sysPrompt = `You are a tutor.${ragContext}`;
+
+    const result = await askTutor(
+      sysPrompt,
+      [{ role: 'user', content: 'Explain cooling.' }],
+      'reasoning',
+      { contentSensitivity: sensitivityForGrounding(ragContext) },
+    );
+
+    expect(sensitivityForGrounding(ragContext)).toBe('private');
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(result.success).toBe(false);
+    expect(result.provider).toBe('offline');
+    expect(result.error).toMatch(/private|local model/i);
+  });
+
+  it('a tutor prompt grounded in retrieved chunks is refused, not hosted', async () => {
+    const { askTutor } = await import('../../lib/api');
+    const fetchMock = vi.mocked(fetch);
+
+    const chunks = [
+      { content: 'The thermostat opens as the engine warms.', metadata: { source: 'Engine' } },
+    ];
+    const systemPrompt = `You are a tutor.\n\nRelevant context from your documents:\n- ${chunks[0].content}`;
+
+    const result = await askTutor(
+      systemPrompt,
+      [{ role: 'user', content: 'Explain cooling.' }],
+      'reasoning',
+      { contentSensitivity: sensitivityForChunks(chunks) },
+    );
+
+    expect(sensitivityForChunks(chunks)).toBe('private');
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(result.success).toBe(false);
     expect(result.error).toMatch(/private|local model/i);
   });
 });

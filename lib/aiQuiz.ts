@@ -2,6 +2,7 @@ import { AIQuizQuestion } from '../types/quiz';
 import { askTutor } from './api';
 import { buildCitation } from './retrieval';
 import type { RetrievalChunk } from './retrieval/ranking';
+import { sensitivityForChunks } from './ai/provenance';
 
 /** A grounded request: the prompt is built only from these private chunks. */
 export interface QuizGrounding {
@@ -30,10 +31,6 @@ const buildGrounding = (chunks: RetrievalChunk[]): GroundingBlock => {
     citations,
   };
 };
-
-/** Provenance is decided by the payload contents, never by the caller's intent. */
-const sensitivityFor = (chunks: RetrievalChunk[]): 'private' | 'public' =>
-  chunks.length > 0 ? 'private' : 'public';
 
 /** Append deterministic source citations to a generated explanation. */
 const withCitations = (question: AIQuizQuestion, citations: string[]): AIQuizQuestion => {
@@ -125,7 +122,7 @@ Format:
     console.log('[AI QUIZ] generating question', { topicTitle, difficulty, grounded: chunks.length > 0 });
 
     const res = await askTutor(systemPrompt, [{ role: 'user', content: prompt }], 'reasoning', {
-      contentSensitivity: sensitivityFor(chunks),
+      contentSensitivity: sensitivityForChunks(chunks),
     });
 
     if (!res.success || !res.data) {
@@ -194,7 +191,7 @@ Format:
 `;
 
     const res = await askTutor(systemPrompt, [{ role: 'user', content: prompt }], 'reasoning', {
-      contentSensitivity: sensitivityFor(chunks),
+      contentSensitivity: sensitivityForChunks(chunks),
     });
 
     if (!res.success || !res.data) {

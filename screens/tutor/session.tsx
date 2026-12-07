@@ -14,6 +14,7 @@ import { MockExamPanel } from '../../components/exam/MockExamPanel';
 import type { MockExam } from '../../src/domain/exam/mockExam';
 import { askTutor } from '../../lib/api';
 import { retrieveRelevantChunks, buildCitation } from '../../lib/retrieval';
+import { sensitivityForChunks } from '../../lib/ai/provenance';
 import { citedSources, type CitableSource } from '../../lib/citations';
 import { buildSystemPrompt } from '../../services/systemPrompts';
 import { useNetInfo } from '@react-native-community/netinfo';
@@ -154,7 +155,11 @@ export function TutorScreen() {
       }) + ragContext
         + '\nCITE YOUR SOURCES: When you use the document context above, support claims with the source in brackets, e.g. [Bird Ch15 p.171].';
 
-      const response = await askTutor(systemPrompt, contextMessages);
+      const response = await askTutor(systemPrompt, contextMessages, 'reasoning', {
+        // This prompt carries the learner's retrieved private chunks; provenance
+        // must force the local rail (or refuse) and never reach the hosted proxy.
+        contentSensitivity: sensitivityForChunks(chunks),
+      });
 
       // Terminal daily-cap refusal: the proxy already counted this call. Never
       // turn a refusal into an assistant answer with a source or citation.

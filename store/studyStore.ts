@@ -4,6 +4,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import type { CitationSource } from '../lib/citations';
 import type { AIProvider } from '../lib/ai/reliability';
+import type { ContentSensitivity } from '../lib/ai/providerSelection';
 
 export interface ChatMessage {
   id: string;
@@ -41,6 +42,13 @@ export interface PendingAIRequest {
   subjectId: string;
   systemPrompt: string;
   messages: Array<{ role: 'user' | 'assistant'; content: string }>;
+  /**
+   * Provenance of the stored prompt, captured when it was built. A request
+   * whose prompt embeds retrieved private chunks must replay as `private` so
+   * the provenance gate can never send it to the hosted proxy. Optional only
+   * for requests persisted before this field existed; replay fails closed.
+   */
+  contentSensitivity?: ContentSensitivity;
   timestamp: number;
 }
 

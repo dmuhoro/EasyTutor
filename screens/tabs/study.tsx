@@ -14,6 +14,7 @@ import { useSettingsStore } from "../../store/settingsStore";
 import { useNetInfo } from "@react-native-community/netinfo";
 import { saveResponse, getCachedResponse, getCachedTopicsForSubject } from "../../lib/cache";
 import { retrieveRelevantChunks, buildCitation, getAvailableChapters, type ChapterRef } from "../../lib/retrieval";
+import { sensitivityForGrounding } from "../../lib/ai/provenance";
 import { portalFromMode } from "../../store/roadmapStore";
 import * as Haptics from '../../lib/haptics';
 import Markdown from 'react-native-markdown-display';
@@ -176,7 +177,11 @@ export default function StudyTab() {
             role: m.role,
             content: m.content
           }));
-          const res = await askTutor(req.systemPrompt, contextMessages);
+          const res = await askTutor(req.systemPrompt, contextMessages, 'reasoning', {
+            // Replay keeps the provenance captured when the prompt was built.
+            // Requests persisted before the field existed fail closed to local.
+            contentSensitivity: req.contentSensitivity ?? 'private',
+          });
 
           if (res.success && res.data) {
             await saveResponse(req.subjectId, req.topicId, 'Explain', res.data);
@@ -372,7 +377,11 @@ export default function StudyTab() {
       localeExamples,
     }) + ragContext + (ragContext ? '\nCITE YOUR SOURCES: When you use the document context above, support claims with the source in brackets, e.g. [Bird Ch15 p.171].' : '') + (lowDataMode ? '\nLOW-DATA MODE: Keep your answer concise and text-first. Give the shortest useful answer — no long explanations, no fluff, no markdown tables. One short paragraph maximum.' : '');
 
-    const res = await askTutor(sysPrompt, contextMessages);
+    const res = await askTutor(sysPrompt, contextMessages, 'reasoning', {
+      // ragContext embeds retrieved private chunks when present; derive
+      // provenance from the payload so a grounded prompt can never be hosted.
+      contentSensitivity: sensitivityForGrounding(ragContext),
+    });
 
     setLoading(false);
 
@@ -394,6 +403,8 @@ export default function StudyTab() {
         subjectId: currentSubject.id,
         systemPrompt: sysPrompt,
         messages: contextMessages,
+        // Capture provenance with the prompt so replay cannot downgrade it.
+        contentSensitivity: sensitivityForGrounding(ragContext),
       });
       addMessage(selectedTopic, {
         id: (Date.now() + 1).toString(),
