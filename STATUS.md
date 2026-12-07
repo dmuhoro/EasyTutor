@@ -11,7 +11,7 @@ Claims are verified against the code and gates this session, not trusted from hi
 > **Readiness:** computed completeness, milestone scores and the next unblocked rows live in
 > [`docs/READINESS.md`](docs/READINESS.md), generated from `docs/readiness/register.json`. Percentages are deliberately not duplicated here.
 
-**Version:** 1.19.1 (`v1.19.1` annotated tag object `179e0d1` peeled to product SHA `5b161c8`, non-draft release published, green CI run `47521571851` on that SHA; `v1.19.0` remains `88500c9` → `e074a8c`, `v1.18.0` and `v1.17.0` untouched) · **Expo SDK:** 57 · **React Native:** 0.86.3 · **React:** 19.2.3 ·
+**Version:** 1.20.0 (release prep 2026-12-07 — tag and CI bound after push, see the release-binding note below. Previous: `v1.19.1` annotated tag object `179e0d1` peeled to product SHA `5b161c8`, non-draft release published, green CI run `47521571851` on that SHA; `v1.19.0` remains `88500c9` → `e074a8c`, `v1.18.0` and `v1.17.0` untouched) · **Expo SDK:** 57 · **React Native:** 0.86.3 · **React:** 19.2.3 ·
 **TypeScript:** 6.0.3 · **Last verified:** 2026-12-03 (remote: green `main` CI run `47057627482` on `e074a8c` — build, RLS matrix, real-stack e2e; local full gate on the same commit: typecheck 0, lint 0 errors / 0 warnings, 141 files / 768 tests, boundaries 0, cycles 0 errors / 6 documented orphans, both secret guards, QA all systems, web export, entry 447,930 / 450,000 B, login 675,656 / 733,000 B; previous remote verification 2026-11-30, green `main` CI run `46448632147` on final docs SHA `e4e548a`, preceded by `46445438455` on `03a44ca`, `v1.18.0` tag object `a6d3565` peeled to product SHA `7f21700` and non-draft release published, hosted migration constraint, production Vercel `dpl_4yPp4uxCMYvSBWZrABYC7rqu8Fc8` READY on `e4e548a`; historical full gate, 118 files / 622 tests, login 675,543 / 733,000 B; Sprint 85 C30/GT-15/E13-T1/E13-T2 `VERIFIED-IN-CI` on runs `45893123264` / `45894081399`, tag `v1.16.7` pushed and verified (annotated `22ffd0c69fb512da074a890213d905726a65b5fd`, peeled `85bb4b7389babe8504ef462564f7bd4437d38616`, docs merge main run `45895802210` success); Sprint 84 C36/GT-19/E14-T1/E14-T2 `VERIFIED-IN-CI` on runs `45881056821` / `45882269703`, tag `v1.16.6` pushed and verified; Sprint 83 C31/GT-16 `VERIFIED-IN-CI` on runs `45875822495` / `45876273379`, tag `v1.16.5` pushed and verified; Sprint 82 GT-06/E11-T1/E11-T2 `VERIFIED-IN-CI` on runs `45869512081` / `45870030054`, tag `v1.16.4` pushed and verified; Sprint 81 C22/E10-T2 `VERIFIED-IN-CI` on runs `45852268904` / `45852837904`, tag `v1.16.3` pushed and verified; earlier C03/C04 `VERIFIED-IN-CI` on pushed green run `45780554213` with red/green proof in `docs/evidence/C03-C04-real-screen.md` and `docs/evidence/sprint78-ci-proof.md`; E11 adapter spike locally green but rejected by three failed real-stack CI attempts on run `45775046681`, reverted with evidence in `docs/evidence/sprint77-e11-ci-rejected.md`; curriculum source-status real-screen proof in `docs/evidence/sprint76-curriculum-status-badge.md`; earlier E11 rejections in `docs/evidence/sprint59-mastery-unification-rejected.md` and `docs/evidence/sprint62-mastery-headroom-rejected.md` remain historical); earlier 2026-11-25 full gate run, due-review + actionable recommendation real-screen proofs in `docs/evidence/sprint60-spaced-repetition-surface.md` and `docs/evidence/sprint63-recommendation-surface.md`; earlier 2026-11-24 full gate run, secret-boundary verification
 and attached Android device in `docs/evidence/2026-11-24-verification-and-secret-boundaries.md`;
 release `v1.16.0`; Sprint 33 gate proof in `docs/evidence/2026-11-23-lighthouse-80.md`; Vercel
@@ -54,6 +54,12 @@ blockers (owner: Daniel):** canonical `subjects`/`topics` are empty on hosted
 (data still in `legacy_topics`), so topic-id resolution and quiz *writes* remain
 blocked; `user_topic_progress` is absent (unused); the Android device is offline,
 so native blank-screen interop and on-device Google OAuth stay unverified.
+
+**Verification update (2026-12-07, owner-host observed):** six-command gate
+pasted by owner — typecheck 0, lint 0 errors / 152 warn-only, 151 files /
+818 tests pass, boundaries 0, QA all systems, web export ok. Recorded in
+`docs/evidence/2026-12-07-easytutor-gate.md`. Tree-top entry claims 153/821
+(Sprint 110), so re-run on current HEAD before push.
 
 **Release binding (2026-12-05):** `v1.19.1` was cut from product commit `5b161c8`
 as annotated tag object `179e0d1`, pushed and verified with `git ls-remote`
@@ -156,11 +162,10 @@ evidence:
 Still open: hosted migration push (needs consent), hosted quiz-write proof
 (creds missing), on-device verification (device offline), Groq origin.
 
-**Sprint 110 aliveness — Steps 5–7 code-owned (2026-12-06, uncommitted
-→ committed this session, unpushed with Layers):** Settings shows a generated
+**Sprint 110 aliveness — Steps 5–7 (2026-12-06, shipped in v1.20.0):** Settings shows a generated
 `Build {version} · {sha} · {date}` stamp (`scripts/build-info.mjs` →
 gitignored `constants/buildInfo.ts`, wired into `prebuild`/`postinstall`;
-`app.json` aligned `1.19.0` → `1.19.1`); Home sync chip shows the honest
+`app.json` aligned to the release version); Home sync chip shows the honest
 pending count (`Syncing · n` from progress + queued task syncs, contract
 gained `pendingSyncCount`); entry budget holds at 441,259 / 450,000 B gzip
 with 44 route chunks; `npm run smoke:live` proves `/`, `/login`, manifest and
@@ -169,11 +174,18 @@ gate green (typecheck 0, lint 0 errors, 153 files / 821 tests, boundaries 0,
 i18n PASS, secret guards PASS, QA all systems, export). Evidence:
 [`docs/evidence/2026-12-06-sprint110-aliveness.md`](docs/evidence/2026-12-06-sprint110-aliveness.md);
 spec: [`sprints/sprint_110_product_aliveness.md`](sprints/sprint_110_product_aliveness.md).
-Still blocked: `git push` refused (gh token invalid + sandbox denies host
-credential socket); Supabase CLI non-functional in sandbox (hosted seed/FK
-have consent but cannot run from here); login-route transfer measurement
-needs a reachable localhost (re-runs in CI); live-URL proof of the new
-footer/chip and live AI answer need the Vercel rebuild + hosted data.
+Blocked at release: hosted seed/FK migration push needs explicit consent
+(Supabase CLI 3.4.0 is available on this host); on-device verification needs a
+connected Android device (none attached); live-URL proof of the footer/chip
+needs the Vercel rebuild after push; login-route transfer figure re-runs in CI.
+
+**Release binding — v1.20.0 (2026-12-07):** cut from the release commit after a
+full local green gate (typecheck 0, lint 0 errors / 152 tracked warnings,
+153 files / 824 tests, boundaries 0, i18n PASS, secret guards PASS, QA all
+systems, web export PASS, entry 441,262 / 450,000 B gzip). Contents: Automotive
+Layers 1–5, the private-content provenance leak fix, Sprint 108 governance and
+Sprint 110 aliveness. The tag SHA, CI run and release URL are bound after push
+and the hosted migrations remain unapplied pending explicit consent.
 
 **Sprint 103 local verification (2026-12-02):** commit hooks passed typecheck,
 lint (0 errors / 114 warnings), and Vitest (135 files / 749 tests). The exported

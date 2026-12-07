@@ -1,37 +1,12 @@
-## [Unreleased] — Sprint 110 product aliveness, Steps 5–7 (2026-12-06)
+## [1.20.0] — 2026-12-07
 
-Settings footer shows a generated `Build {version} · {sha} · {date}` stamp
-(`scripts/build-info.mjs` → gitignored `constants/buildInfo.ts`, wired into
-`prebuild`/`postinstall`/`prestart`/`preweb`; `app.json` aligned to `1.19.1`).
-Home sync chip shows the honest pending count from progress + queued task
-syncs (`CanonicalLearnerState` gains `pendingSyncCount`). Entry budget holds
-(441,259 / 450,000 B gzip, 44 route chunks). New `npm run smoke:live`
-proves production `/`, `/login`, manifest and entry JS reachable and fails
-closed otherwise. Gate: typecheck 0, lint 0 errors, 153 files / 821 tests,
-boundaries 0, i18n PASS, secret guards PASS, QA all systems, export PASS.
-Spec: `sprints/sprint_110_product_aliveness.md`; evidence:
-`docs/evidence/2026-12-06-sprint110-aliveness.md`. Blocked from here: `git
-push` (invalid gh token), hosted seed/FK (Supabase CLI broken in sandbox),
-login-route transfer figure (localhost unreachable in sandbox).
+Automotive Engineering curriculum path, local document ingestion and
+provenance-gated hybrid AI, plus the Sprint 110 aliveness polish. Full local
+gate on the release tree: typecheck 0, lint 0 errors (152 tracked warnings),
+153 files / 824 tests, boundaries 0, i18n PASS, secret guards PASS, QA all
+systems, web export PASS, entry 441,262 / 450,000 B gzip.
 
-## [Unreleased] — Sprint 108 (2026-12-06)
-
-Governance upgrades, no product behavior change. Constitution gains a
-`Precedence` section (newer record wins; superseded ADRs point at their
-replacement). `AGENTS.md` names the `lib/governedIntelligence.ts` facade as
-the canonical governed entry, drops the hardcoded suite count (now points at
-`STATUS.md`), and records precedence. New `validate_boundaries.js` rule fails
-a render/store/hook file that imports governed internals directly.
-`no-explicit-any` added as warn (backlog stays green; new code must add zero
-warnings). New `docs/template/` starter kit (Constitution/AGENTS/STATUS/
-ADR-001 templates + porting guide) for new repos and sibling-codebase
-upgrades. Spec: `sprints/sprint_108_governance_upgrades_and_template.md`;
-evidence: `docs/evidence/sprint108-governance-upgrades.md`. Update 2026-12-06:
-the full gate has since run on the tree including these changes — typecheck 0,
-lint 0 errors (152 warn-gate warnings, the tracked backlog), boundaries 0
-violations, i18n PASS.
-
-## [Unreleased] — Sprint 107 Automotive Layers 1–5 (2026-12-06)
+### Automotive Layers 1–5 (Sprint 107 build; spec Sprint 106)
 
 University portal gains a real School of Automotive Engineering (16 units ×
 48 modules, DRAFT-badged): unit → module picker → roadmap → quiz carries a
@@ -41,11 +16,44 @@ generation grounds in the learner's own chunks with `Sources:` citations under
 a provenance gate (`private` content can never select the hosted rail).
 Structure-only seed (`20261206`) + legacy→canonical FK repoint (`20261207`)
 are committed but **not yet applied to hosted** (needs explicit consent).
-Gate: typecheck 0, lint 0/0, 151 files / 818 tests, boundaries 0, QA all
-systems, web export, entry 441,226 / 450,000 B. Evidence:
-`docs/evidence/2026-12-06-automotive-layers-1-to-5.md`; spec:
+Evidence: `docs/evidence/2026-12-06-automotive-layers-1-to-5.md`; spec:
 `sprints/sprint_106_automotive_curriculum.md`; build record:
 `sprints/sprint_107_automotive_layers_1_to_5.md`.
+
+### Private-content provenance leak fix (2026-12-07)
+
+The provenance gate only protects requests that declare their sensitivity.
+The grounded tutor and study paths injected retrieved private chunks into the
+prompt but called `askTutor` without one, so they defaulted to `public` and
+could route learner documents to the hosted proxy; the offline queue stored
+the same grounded prompt and replayed it with no sensitivity. New
+`lib/ai/provenance.ts` derives sensitivity from the payload in every grounded
+path (quiz, tutor, study) and `PendingAIRequest` carries it so replay cannot
+downgrade (legacy rows fail closed to `private`). Regression tests assert both
+grounded prompts are refused and never call `fetch`.
+
+### Product aliveness (Sprint 110, Steps 5–7)
+
+Settings footer shows a generated `Build {version} · {sha} · {date}` stamp
+(`scripts/build-info.mjs` → gitignored `constants/buildInfo.ts`, wired into
+`prebuild`/`postinstall`/`prestart`/`preweb`). Home sync chip shows the honest
+pending count from progress + queued task syncs (`CanonicalLearnerState`
+gains `pendingSyncCount`). New `npm run smoke:live` proves production `/`,
+`/login`, manifest and entry JS reachable and fails closed otherwise.
+Spec: `sprints/sprint_110_product_aliveness.md`; evidence:
+`docs/evidence/2026-12-06-sprint110-aliveness.md`.
+
+### Governance (Sprint 108)
+
+No product behavior change. Constitution gains a `Precedence` section (newer
+record wins; superseded ADRs point at their replacement). `AGENTS.md` names
+`lib/governedIntelligence.ts` as the canonical governed entry and records
+precedence. New `validate_boundaries.js` rule fails a render/store/hook file
+that imports governed internals directly. `no-explicit-any` added as warn so
+the backlog stays green and new code adds zero warnings. New `docs/template/`
+starter kit for new repos and sibling-codebase upgrades. Spec:
+`sprints/sprint_108_governance_upgrades_and_template.md`; evidence:
+`docs/evidence/sprint108-governance-upgrades.md`.
 
 ## [1.19.1] — 2026-12-05
 

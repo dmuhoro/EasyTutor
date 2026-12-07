@@ -7,17 +7,17 @@
 [![Supabase](https://img.shields.io/badge/Backend-Supabase%20%2B%20pgvector-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com)
 [![Ollama](https://img.shields.io/badge/Local%20AI-Ollama-000000?style=for-the-badge&logo=ollama&logoColor=white)](https://ollama.com)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![Tests](https://img.shields.io/badge/tests-768%20passing-emerald)](https://github.com/dmuhoro/easytutor)
+[![Tests](https://img.shields.io/badge/tests-824%20passing-emerald)](https://github.com/dmuhoro/easytutor)
 [![Constitution](https://img.shields.io/badge/constitution-Article%20I--VII-purple)](CONSTITUTION.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
 
 **Live web build:** https://easytutor-ten.vercel.app
 
-**Current release:** [`v1.19.1`](https://github.com/dmuhoro/EasyTutor/releases/tag/v1.19.1) — annotated tag `179e0d14ffd0d1b4779458a447b6acd57fef54d2`, peeled commit `5b161c8ec6b0b68995ada626a1ca68358a2b225d`, non-draft release published, green `main` CI run `47521571851` on that SHA. The previously released `v1.19.0` remains on `e074a8c406ae3502fa9990179ec2c2fc62e4494b`, `v1.18.0` remains on `7f21700fe7fd4c541b4ad40728777335165405b7`, and `v1.17.0` is unchanged.
+**Current release:** [`v1.20.0`](https://github.com/dmuhoro/EasyTutor/releases/tag/v1.20.0) — Automotive Engineering curriculum path in the University portal, on-device PDF/DOCX ingestion into a private library, and provenance-gated hybrid AI (private content is local-only). Details in [`CHANGELOG.md`](CHANGELOG.md). The previously released `v1.19.1` remains on `5b161c8ec6b0b68995ada626a1ca68358a2b225d`, `v1.19.0` remains on `e074a8c406ae3502fa9990179ec2c2fc62e4494b`, `v1.18.0` remains on `7f21700fe7fd4c541b4ad40728777335165405b7`, and `v1.17.0` is unchanged.
 
 **Android preview build (web download):** [Download APK](https://expo.dev/artifacts/eas/pfetjd88ev51rvkroZBBvzlM5nhprZxHkI61DXn2_Hs.apk) · [build page](https://expo.dev/accounts/dmuhoro/projects/easytutor/builds/2bc96cd4-60fb-4f7b-ab50-7881785d29af) · 111,927,323 bytes · SHA-256 `33092ed6ddd8d345c021040d90fde8d5395458171a60f0754d0c303ab4990235`.
 
-This is a signed `preview` build from `main` `71b388f` after the v1.17.0 German-track integration, C13 Socratic wiring and the 1.18.0 source version. The two public Supabase config values are inlined once each and `STITCH_API_KEY` is absent; only counts were checked. EAS reported `appVersion 1.0.0` (remote app version source); the source version is now 1.19.1 and this APK predates the Sprint 104 truth release. This is **not** a Play Store release and not a release artifact; the current tag/release is `v1.19.1` (annotated `179e0d1`, peeled `5b161c8`). No physical-device walkthrough has been performed. See `docs/evidence/S101-final-apk.md` and `docs/evidence/S101-v1.18.0-release-closeout.md`.
+This is a signed `preview` build from `main` `71b388f` after the v1.17.0 German-track integration, C13 Socratic wiring and the 1.18.0 source version. The two public Supabase config values are inlined once each and `STITCH_API_KEY` is absent; only counts were checked. EAS reported `appVersion 1.0.0` (remote app version source); the source version is now 1.20.0 and this APK predates the Sprint 104 truth release. This is **not** a Play Store release and not a release artifact; the current tag/release is `v1.20.0`. No physical-device walkthrough has been performed. See `docs/evidence/S101-final-apk.md` and `docs/evidence/S101-v1.18.0-release-closeout.md`.
 
 The live web host was observed `READY` for merged `main` commits `485bd79`, `71b388f`, `1bab683`, `7f21700` (the `v1.18.0` tag SHA, deployment `dpl_FQEUFjNzYzxzqpgCugZdXTKHtwc5`), `03a44ca` (first docs merge, deployment `dpl_2SWNsFDwWTNhFHE6W418KqfFsYMR`) and `e4e548a` (second docs merge, deployment `dpl_4yPp4uxCMYvSBWZrABYC7rqu8Fc8`) with HTTP `200` on `/` and `/login` for the earlier SHAs and on `/` for `7f21700`, `03a44ca` and `e4e548a`; no browser performance, device or live-user proof is claimed. See `docs/evidence/S101-promotion-ci-deployment.md` and `docs/evidence/S101-v1.18.0-release-closeout.md`.
 
@@ -44,6 +44,26 @@ Sign-up requests an email confirmation and opens the **Check Your Email** screen
 ### Multi-Portal Curriculum
 
 Three portal-mapped surfaces with distinct prompts, depth, and branding. High School is pre-seeded with 14 KCSE subjects; University covers degree programmes; Polymath accepts arbitrary free-form topics. A self-directed German track (`sd-german`) ships a validated `COMMUNITY` pack with A1–B1 workshop exercises and a deterministic review ID set; it is a learnable subject, not a UI locale. The lazy `/language/drill` route (Home → German) serves word-bank, article-cloze and context cards from that pack, schedules reviews through the existing spaced-repetition engine, labels queued sync explicitly, requests `de-DE` speech with a text fallback, and hands the learner's own answer to the tutor as an editable composer draft. An optional AI explanation goes through the governed reliability wrapper and is labelled by the rail that actually answered; on quota, rate-limit or offline refusals it shows the pack grammar note instead. Native reminders remain blocked until a device and owner proof exist. Bundled curriculum and language packs carry a validated `source_status`: DRAFT/COMMUNITY packs are labelled on the subject topics screen and in the tutor prompt, and no pack is presented as official unless its own status says so.
+
+### Automotive Engineering in the University portal
+
+The University portal ships a real **School of Automotive Engineering**: 16
+units (12 core + 4 basic) × 48 modules, seeded from factual index terms only
+(no textbook prose, `source_status: DRAFT`). A learner goes unit → module/topic
+picker → roadmap → quiz, and the quiz result persists against a real canonical
+`topicId`. The structure is committed data; the copyrighted source material is
+never committed or served.
+
+### Local document ingestion and provenance-gated AI
+
+The library imports `.txt/.md/.csv/.pdf/.docx` **on-device** (web) or plain text
+(native), extracts and chunks locally, and stores every chunk as `USER_PRIVATE`
+in the learner's own RLS-scoped library. Quiz and tutor generation ground in the
+learner's retrieved chunks and append real `Sources: [Source ChN p.N]` citations.
+Provenance is a property of the payload, not the caller's intent: any retrieved
+private chunk forces the **local** model rail (`qwen3:4b` + `nomic-embed-text`)
+and can never reach the hosted proxy — if no local model is available the request
+is refused, not downgraded. See `lib/ai/provenance.ts` and ADR-009.
 
 ### Real RAG (Documents → Grounded Answers)
 
