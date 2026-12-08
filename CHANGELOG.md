@@ -1,3 +1,12 @@
+## [Unreleased — SWE web verification] — 2026-12-08
+
+Local web verification (`docs/evidence/2026-12-08-swe-web-verification.md`):
+production export exit 0 with the governed drill as its own lazy chunk
+(`SweDrillScreen-*.js`); `smoke:live` all `200` on the pre-push production
+bundle (`entry-d362d354…`, no SWE routes live yet). Live-URL SWE proof and
+the on-device walk remain open (owner push + Vercel rebuild; host-side `adb`
+visibility).
+
 ## [Unreleased — SWE explorer cross-link] — 2026-12-08
 
 Implemented spec `sprints/sprint_122_swe_explorer_crosslink.md` (impl

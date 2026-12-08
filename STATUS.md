@@ -237,6 +237,17 @@ boundaries 0. Local proof only — no hosted write, no secrets, no device;
 NOT pushed (owner pushes). Evidence:
 `docs/evidence/2026-12-08-swe-explorer.md`.
 
+**Verification update (2026-12-08, SWE web):** `npm run build` exit 0 on
+post-cross-link HEAD; `dist/_expo/static/js/web/` ships the governed drill
+as its own lazy chunk (`SweDrillScreen-d92a0cb6f7b27d6c4d8b124c7e74f976.js`,
+never in the entry chunk). `npm run smoke:live` all `200` (`/` 1281 ms,
+`/login` 573 ms, manifest 498 ms, entry 4838 ms) — but production serves
+the pre-push bundle (`entry-d362d354…`), so no SWE route is live on the URL
+yet; live-URL SWE proof waits on the owner push + Vercel rebuild. On-device
+walk blocked: `adb devices` is empty inside this sandbox (host-side
+visibility unresolved). Evidence:
+`docs/evidence/2026-12-08-swe-web-verification.md`.
+
 **Verification update (2026-12-07, owner-host observed):** six-command gate
 pasted by owner — typecheck 0, lint 0 errors / 152 warn-only, 151 files /
 818 tests pass, boundaries 0, QA all systems, web export ok. Recorded in
