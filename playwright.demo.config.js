@@ -1,17 +1,21 @@
 const { defineConfig, devices } = require('@playwright/test');
 
 /**
- * W1-5 — Phase 1 DONE demo config.
+ * Real-browser demo/verification config.
  *
  * Dev-only test tooling. Runs the REAL exported web app (dist/) at 390 px
  * against the REAL local Supabase stack, with a deterministic stub at the
  * app -> ai-proxy HTTP boundary. No product code or product guard is changed.
  *
+ * - coreLoop.demo.spec.ts — sign-up → onboarding → setup wizard → a11y.
+ * - automotiveFlow.demo.spec.ts — v1.20.0 verification: automotive path,
+ *   persisted quiz against the canonical topic, and local PDF ingestion.
+ *
  * Run after `npm run build`: npm run e2e:full
  */
 module.exports = defineConfig({
   testDir: './tests/e2e',
-  testMatch: ['coreLoop.demo.spec.ts'],
+  testMatch: ['coreLoop.demo.spec.ts', 'automotiveFlow.demo.spec.ts'],
   // A full sign-up -> onboard -> answer -> offline/online walkthrough is slower
   // than a unit test. This is a NEW suite; no existing test timeout is raised.
   timeout: 120000,
