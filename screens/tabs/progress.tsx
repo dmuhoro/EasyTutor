@@ -10,6 +10,7 @@ import { useProgressStore } from '../../store/progressStore';
 import { useAuthStore } from '../../store/authStore';
 import { useRoadmapStore } from '../../store/roadmapStore';
 import { getMasteryDistribution, getXPTrend, getStreak } from '../../lib/dashboard';
+import { ProjectSubmissions } from '../../components/ProjectSubmissions';
 import { useCanonicalLearnerState } from '../../hooks/useCanonicalLearnerState';
 import { t } from '../../src/locales';
 import { COLORS } from '../../src/design/tokens';
@@ -125,6 +126,9 @@ export default function ProgressTab() {
           </ScrollView>
         )}
       </View>
+
+      {/* Project submissions: portfolio evidence from governed data */}
+      <ProjectSubmissions userId={user?.id ?? null} />
 
       {/* Wrong answers summary */}
       {totalWrong > 0 && (

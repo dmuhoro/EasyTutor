@@ -711,5 +711,17 @@
   "someNoteChunksFailed": "Some note chunks were not saved. Re-importing is safe.",
   "automotiveDraftBadge": "DRAFT · NOT OFFICIAL — NEEDS REVIEW",
   "sweDraftBadge": "DRAFT · NOT OFFICIAL — NEEDS REVIEW",
-  "yd": "Use YYYY-MM-DD format (e.g. 2026-12-31)."
+  "yd": "Use YYYY-MM-DD format (e.g. 2026-12-31).",
+  "projectSubmissions": "Project Submissions",
+  "portfolioEvidence": "Portfolio evidence",
+  "noSubmissionsYet": "No project submissions yet. Submit your first project below.",
+  "submissionTopic": "Topic ID",
+  "submissionTitle": "Project title",
+  "submissionReflection": "Reflection",
+  "submissionArtifact": "Artifact link (optional)",
+  "submitProject": "Submit project",
+  "submissionSaved": "Submission saved.",
+  "submissionsLoadFailed": "Could not load project submissions.",
+  "submissionSaveFailed": "Could not save the submission.",
+  "signInToSubmitProjects": "Sign in to submit and review your projects."
 }

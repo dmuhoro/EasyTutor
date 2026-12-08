@@ -711,5 +711,17 @@
   "someNoteChunksFailed": "Baadhi ya vipande havikuhifadhiwa. Unaweza kuingiza tena bila kutengeneza nakala.",
   "automotiveDraftBadge": "RASIMU · SI RASMI — INAHITAJI UKAGUZI",
   "sweDraftBadge": "RASIMU · SI RASMI — INAHITAJI UKAGUZI",
-  "yd": "Tumia muundo wa YYYY-MM-DD (mf. 2026-12-31)."
+  "yd": "Tumia muundo wa YYYY-MM-DD (mf. 2026-12-31).",
+  "projectSubmissions": "Miradi Iliyowasilishwa",
+  "portfolioEvidence": "Ushahidi wa portfolio",
+  "noSubmissionsYet": "Hakuna miradi bado. Wasilisha mradi wako wa kwanza hapa chini.",
+  "submissionTopic": "Kitambulisho cha mada",
+  "submissionTitle": "Kichwa cha mradi",
+  "submissionReflection": "Tafakari",
+  "submissionArtifact": "Kiungo cha kazi (hiari)",
+  "submitProject": "Wasilisha mradi",
+  "submissionSaved": "Mradi umehifadhiwa.",
+  "submissionsLoadFailed": "Imeshindwa kupakia miradi.",
+  "submissionSaveFailed": "Imeshindwa kuhifadhi mradi.",
+  "signInToSubmitProjects": "Ingia ili kuwasilisha na kukagua miradi yako."
 }

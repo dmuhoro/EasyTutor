@@ -167,6 +167,30 @@ pre-existing), `npm test` 164 files / 879 tests, boundaries 0, QA
 secrets. Evidence: `docs/evidence/2026-12-08-swe-b4.md`. **Still open:**
 hosted quiz-write (B10, owner-gated), on-device verification.
 
+**Verification update (2026-12-08, B6 project submissions):** implemented spec
+`sprints/sprint_118_swe_b6_submissions.md` (impl
+`sprints/sprint_119_swe_b6_submissions_impl.md`): additive + idempotent
+`supabase/migrations/20261209_project_submissions.sql` (class user, owner
+`user_id`, `topic_id` UUID FK into `topics`, natural key
+`UNIQUE (user_id, topic_id, title)`, 4 forced `et_` owner policies, WITH CHECK
+anti-rehome, fail-closed post-conditions); `TABLE_GOVERNANCE` entry
+(`user_id`, non-portal — no `portal_type` column by design); new
+`lib/projectSubmissions.ts` (submit upserts on the natural key and lists via
+`governedQuery`/`governedWrite` only, validated + fail-closed); new
+`components/ProjectSubmissions.tsx` portfolio evidence + submit form surfaced
+on the progress screen (12 new `t()` keys in en/fr/sw); RLS matrix wired
+(fixture mirror, runner applies 20261209 twice, new user-kind SPEC entry with
+owner/cross-owner/anon assertions; unhardened branch untouched so the red
+control still fails). New `tests/flows/projectSubmissions.flow.test.ts` 6/6
+(submit→readback, validation/unauthenticated/read-error/write-error
+fail-closed, no-direct-DB negative control). Full green gate: typecheck 0,
+lint 0 errors (152 warnings pre-existing), `npm test` 165 files / 885 tests,
+boundaries 0, ai-boundary PASS, i18n PASS, QA SUCCESS, web export clean.
+Local proof only — no hosted write, no secrets; real-PostgREST matrix is
+CI-executed (no docker daemon on this host). Evidence:
+`docs/evidence/2026-12-08-swe-b6.md`. **Still open:** hosted quiz-write (B10,
+owner-gated), on-device verification, push of this commit (owner pushes).
+
 **Verification update (2026-12-07, owner-host observed):** six-command gate
 pasted by owner — typecheck 0, lint 0 errors / 152 warn-only, 151 files /
 818 tests pass, boundaries 0, QA all systems, web export ok. Recorded in

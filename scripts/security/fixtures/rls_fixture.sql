@@ -515,4 +515,20 @@ CREATE TABLE IF NOT EXISTS public.learning_evidence (
   unique (user_id, client_event_id)
 );
 
+-- from migrations/20261209_project_submissions.sql
+CREATE TABLE IF NOT EXISTS public.project_submissions (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  topic_id UUID NOT NULL REFERENCES public.topics(id) ON DELETE CASCADE,
+  title TEXT NOT NULL CHECK (char_length(title) BETWEEN 1 AND 200),
+  artifact_url TEXT,
+  reflection TEXT,
+  status TEXT NOT NULL DEFAULT 'draft'
+    CHECK (status IN ('draft', 'submitted', 'reviewed')),
+  score NUMERIC CHECK (score IS NULL OR (score >= 0 AND score <= 100)),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (user_id, topic_id, title)
+);
+
 -- End structural fixture.

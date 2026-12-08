@@ -1,3 +1,18 @@
+## [Unreleased — B6 project submissions] — 2026-12-08
+
+Implemented SWE B6: new `project_submissions` governed table (migration
+`20261209`, user-class RLS forced owner-only with anti-rehome WITH CHECK,
+natural-key upsert idempotency), `TABLE_GOVERNANCE` entry (non-portal),
+facade-only `lib/projectSubmissions.ts`, portfolio + submit UI
+(`components/ProjectSubmissions.tsx`) surfaced on the progress screen with
+12 new locale keys (en/fr/sw), RLS matrix wiring (fixture mirror, 2× apply,
+user-kind SPEC entry; unhardened red control preserved), and
+`tests/flows/projectSubmissions.flow.test.ts` (6 tests incl. fail-closed and
+no-direct-DB controls). Gates: typecheck 0, lint 0 errors, full suite
+165 files / 885 tests, boundaries 0, ai-boundary + i18n PASS, QA SUCCESS,
+web export clean. Real-PostgREST matrix is CI-executed (no docker here).
+Evidence: `docs/evidence/2026-12-08-swe-b6.md`.
+
 ## [Unreleased — B4 SWE packs, lessons + drills] — 2026-12-08
 
 Validated SWE foundations pack + fail-closed drill runtime (B4), mirroring

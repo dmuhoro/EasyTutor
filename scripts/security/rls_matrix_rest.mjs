@@ -186,6 +186,7 @@ const SPEC = [
   { table: 'adaptive_learning_paths', kind: 'user', owner: 'user_id', seed: () => ({ current_position: { n: 1 }, destination: { n: 2 }, recommended_path: [{ n: 1 }] }), patch: { explanation: 'et-sentinel' } },
   { table: 'learning_goals', kind: 'user', owner: 'user_id', seed: () => ({ topic: `proof-${suffix}` }), patch: { data: { sentinel: true } } },
   { table: 'documents', kind: 'user', owner: 'user_id', seed: () => ({ title: 'proof' }), patch: { title: 'et-sentinel' } },
+  { table: 'project_submissions', kind: 'user', owner: 'user_id', needsTopic: true, conflict: 'user_id,topic_id,title', seed: () => ({ title: `proof-${suffix}`, reflection: 'proof' }), patch: { reflection: 'et-sentinel' } },
   {
     table: 'document_chunks',
     kind: 'user',

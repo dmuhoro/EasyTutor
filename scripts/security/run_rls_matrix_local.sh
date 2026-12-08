@@ -100,6 +100,12 @@ else
   echo "▶ applying it a second time (idempotency)"
   docker exec -i "$PG" psql -U postgres -v ON_ERROR_STOP=1 -q \
     < "$ROOT/supabase/migrations/20261104_rls_hardening.sql"
+
+  echo "▶ applying 20261209_project_submissions.sql (twice: idempotency)"
+  docker exec -i "$PG" psql -U postgres -v ON_ERROR_STOP=1 -q \
+    < "$ROOT/supabase/migrations/20261209_project_submissions.sql"
+  docker exec -i "$PG" psql -U postgres -v ON_ERROR_STOP=1 -q \
+    < "$ROOT/supabase/migrations/20261209_project_submissions.sql"
 fi
 
 echo "▶ seeding learners and reference rows"

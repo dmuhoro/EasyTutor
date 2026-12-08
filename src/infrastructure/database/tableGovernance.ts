@@ -45,6 +45,7 @@ export const TABLE_GOVERNANCE: Readonly<Record<string, TableGovernance>> = {
   knowledge_chunks: { ownerColumn: 'user_id', portalScoped: true },
 
   // ── User tables without a portal_type column ───────────────────────────────
+  project_submissions: { ownerColumn: 'user_id', portalScoped: false },
   subject_mastery: { ownerColumn: 'user_id', portalScoped: false },
   practice_sessions: { ownerColumn: 'user_id', portalScoped: false },
   learning_recommendations: { ownerColumn: 'user_id', portalScoped: false },
