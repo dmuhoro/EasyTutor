@@ -1,7 +1,8 @@
 import { AIQuizQuestion } from '../types/quiz';
 import { generateAIQuizBatch } from './aiQuiz';
 import { getCacheKey, getCachedQuiz, setCachedQuiz } from './quizCache';
-import { getSupabaseClient, logSupabaseError, getAuthenticatedUser } from './supabaseOps';
+import { logSupabaseError, getAuthenticatedUser } from './supabaseOps';
+import { governedQuery, governedWrite } from './governedIntelligence';
 import { retrieveRelevantChunks } from './retrieval';
 import type { RetrievalChunk } from './retrieval/ranking';
 import { getActiveLearningMode } from '../src/infrastructure/portalContext';
@@ -43,12 +44,24 @@ const retrieveQuizGrounding = async (
   }
 };
 
-export const fetchCachedFromDB = async (topicId: string): Promise<AIQuizQuestion[]> => {
+export const fetchCachedFromDB = async (
+  topicId: string,
+  userId?: string,
+): Promise<AIQuizQuestion[]> => {
   try {
-    const supabase = getSupabaseClient();
-    const { data, error } = await supabase
-      .from('quiz_sessions')
-      .select('*')
+    // The governed read always applies the owner filter. When the caller did
+    // not thread a userId, resolve it from the session; unauthenticated reads
+    // fail closed to [] so no cross-owner row can ever leak (SWE B8 §2.1).
+    let ownerId = userId;
+    if (!ownerId) {
+      try {
+        ownerId = (await getAuthenticatedUser()).id;
+      } catch {
+        return [];
+      }
+      if (!ownerId) return [];
+    }
+    const { data, error } = await governedQuery('quiz_sessions', '*', ownerId)
       .eq('topic_id', topicId)
       .eq('ai_generated', true)
       .limit(10);
@@ -121,26 +134,21 @@ export const getQuizBatch = async ({
 
     // persist
     if (topicId) {
-      const supabase = getSupabaseClient();
       try {
         const user = await getAuthenticatedUser();
-        
-        await Promise.all(
-          generated.map((q) =>
-            supabase.from('quiz_sessions').insert({
-              user_id: user.id,
-              subject_id: subjectId,
-              topic_id: topicId,
-              question_text: q.question,
-              options: q.options,
-              correct_index: q.correctIndex,
-              explanation: q.explanation,
-              ai_generated: true,
-              score: 0,
-              total: 1
-            })
-          )
-        );
+
+        await governedWrite('quiz_sessions', user.id, generated.map((q) => ({
+          user_id: user.id,
+          subject_id: subjectId,
+          topic_id: topicId,
+          question_text: q.question,
+          options: q.options,
+          correct_index: q.correctIndex,
+          explanation: q.explanation,
+          ai_generated: true,
+          score: 0,
+          total: 1
+        })), 'insert');
       } catch (e) {
         console.warn('[FALLBACK] Could not persist generated questions', e);
       }

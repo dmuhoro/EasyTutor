@@ -46,6 +46,7 @@ describe('Progress System', () => {
         user_id: TEST_USER_ID,
         topic_id: topicId,
         subject_id: subjectId,
+        portal_type: 'high_school',
         attempts: 1,
         correct_answers: 0,
         mastery_level: 0
@@ -74,6 +75,7 @@ describe('Progress System', () => {
         user_id: TEST_USER_ID,
         topic_id: topicId,
         subject_id: subjectId,
+        portal_type: 'high_school',
         attempts: 3,
         correct_answers: 1,
         mastery_level: 33

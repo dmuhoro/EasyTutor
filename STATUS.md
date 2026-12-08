@@ -130,6 +130,23 @@ Local proof only — no hosted write, no secrets. Evidence:
 quiz-write (B10, owner-gated), on-device verification, push of `8631b6b`
 + this commit (remote denies anonymous write; owner must push).
 
+**Verification update (2026-12-08, B8 SWE facade migration):** the 6
+spec-named legacy `.from()` sites (`lib/progress.ts` ×3, `lib/quizProvider.ts`
+×2, `lib/api.ts` ×1; spec `sprints/sprint_115_swe_b8_facade_migration.md`)
+now route through `lib/governedIntelligence.ts` (`governedQuery` /
+`governedWrite`) with portal resolution and fail-closed semantics preserved —
+no behavior change beyond routing. Two spec-flagged decisions recorded in
+`sprints/sprint_116_swe_b8_facade_migration_impl.md`: §1.3 uses read-then-upsert
+on `(user_id, topic_id)` because governed `update` scopes by owner+portal only
+(would touch every topic row), and `fetchCachedFromDB` resolves the session
+user when no `userId` is threaded, failing closed to `[]` unauthenticated.
+Gate on the touched area: new `tests/flows/b8.facadeMigration.test.ts` 7/7
+(RED 5/7 on pre-B8 code, GREEN after), neighbors all green, typecheck 0
+errors, lint 0 errors (152 warnings pre-existing), boundaries 0. Local proof
+only — no hosted write, no secrets. Evidence:
+`docs/evidence/2026-12-08-swe-b8.md`. **Still open:** B4 packs, hosted
+quiz-write (B10, owner-gated), on-device verification.
+
 **Verification update (2026-12-07, owner-host observed):** six-command gate
 pasted by owner — typecheck 0, lint 0 errors / 152 warn-only, 151 files /
 818 tests pass, boundaries 0, QA all systems, web export ok. Recorded in

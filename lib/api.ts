@@ -3,7 +3,8 @@
 import { buildSystemPrompt } from '../services/systemPrompts';
 import { RoadmapSchema, QuizQuestionSchema } from './schemas';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { getAuthenticatedUser, getSupabaseClient, logSupabaseError } from './supabaseOps';
+import { getAuthenticatedUser, logSupabaseError } from './supabaseOps';
+import { governedWrite } from './governedIntelligence';
 import { resolveTopicId } from './resolveTopicId';
 import { executeWithReliability, type AIProvider } from './ai/reliability';
 import { logEvent } from './logEvent';
@@ -192,18 +193,21 @@ export async function generateStudyRoadmap(
 
     if (result.success && result.data && userId && subjectId && topicId && result.provider !== 'cache') {
       try {
-        const client = getSupabaseClient();
         const user = await getAuthenticatedUser();
         const resolvedTopicId = await resolveTopicId(topicId || topic, subjectId);
         if (resolvedTopicId) {
-          const { error } = await client.from('cached_roadmaps').upsert({
-            user_id: user.id,
-            subject_id: subjectId,
-            topic_id: resolvedTopicId,
-            roadmap_json: result.data
-          }, { onConflict: 'user_id,topic_id' });
-          if (error) {
-            logSupabaseError('cached_roadmaps', 'upsert', error);
+          // Governed upsert: the facade stamps portal_type + user_id, and the
+          // matchFields keys become the onConflict target, preserving today's
+          // 'user_id,topic_id' conflict behaviour (SWE B8 §3.1).
+          try {
+            await governedWrite('cached_roadmaps', user.id, {
+              user_id: user.id,
+              subject_id: subjectId,
+              topic_id: resolvedTopicId,
+              roadmap_json: result.data
+            }, 'upsert', { user_id: user.id, topic_id: resolvedTopicId });
+          } catch (persistErr) {
+            logSupabaseError('cached_roadmaps', 'upsert', persistErr);
           }
         }
       } catch (dbErr) {

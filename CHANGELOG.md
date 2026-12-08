@@ -1,3 +1,16 @@
+## [Unreleased — B8 SWE facade migration] — 2026-12-08
+
+Migrated the 6 spec-named legacy `.from()` sites to the governed facade
+(`lib/progress.ts` ×3, `lib/quizProvider.ts` ×2, `lib/api.ts` ×1) via
+`governedQuery`/`governedWrite` with portal resolution and fail-closed
+semantics preserved; no behavior change beyond routing. §1.3 uses
+read-then-upsert on `(user_id, topic_id)` (governed `update` scopes by
+owner+portal only); `fetchCachedFromDB` resolves the session user when no
+`userId` is threaded, failing closed to `[]` unauthenticated. New
+`tests/flows/b8.facadeMigration.test.ts` (7 tests, red-before/green-after);
+`progress.system` seeds gained `portal_type`. Gates: typecheck 0, lint 0
+errors, boundaries 0. Evidence: `docs/evidence/2026-12-08-swe-b8.md`.
+
 ## [Unreleased — B3+B5 SWE credential-free] — 2026-12-08
 
 B3 skill-graph edges + diagnostic bank into the shared `runSubjectJourney`
