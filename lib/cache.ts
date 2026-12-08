@@ -2,6 +2,22 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { generateQuizQuestion } from './api';
 import { SUBJECTS } from './subjects';
 
+/**
+ * KEY OWNERSHIP (B9, Option B — intentional layer split, do not "unify"):
+ * - Screen-serving cache (THIS module, read by screens/tabs/study.tsx):
+ *   `cache_res_*` (rendered answers), `cache_topics_*` (offline rail),
+ *   `cache_quiz_*` (prefetched quizzes).
+ * - Inference-layer cache (engines only, never imported by screens):
+ *   `offline_lesson_cache:*`, `offline_quiz_cache:*`,
+ *   `offline_reasoning_cache:*` (src/runtime/offline/*), plus the unwired
+ *   `cognitive_state:*` / `execution_record:*` fail-closed backstop
+ *   (src/runtime/offline/localCognitiveStore.ts).
+ * Screens render from this module's keys; absence of `offline_*` keys must
+ * never change what a screen renders. Pinned by
+ * tests/screens/study-offline-cache.test.tsx and
+ * tests/runtime/offline-cache-wiring.test.ts.
+ */
+
 export const saveResponse = async (subjectId: string, topic: string, mode: string, response: string) => {
   const key = `cache_res_${subjectId}_${topic}_${mode}`;
   await AsyncStorage.setItem(key, response);

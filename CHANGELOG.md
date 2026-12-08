@@ -1,3 +1,19 @@
+## [Unreleased — B9 offline-cache dispositions + screen proof] — 2026-12-08
+
+Implemented SWE B9 per `sprints/sprint_120_swe_b9_cache_trace.md` (impl
+`sprints/sprint_121_swe_b9_impl.md`): both §2 dispositions Option B
+(keep-as-is, behavior-pinned), zero production-logic change (comment-only
+key-ownership table in `lib/cache.ts`). New
+`tests/runtime/offline-cache-wiring.test.ts` (8 tests: three Offline*Cache
+modules pinned engine-deep via `LocalInferenceEngine`/`OfflineInferenceEngine`,
+fail-closed misses; `LocalCognitiveStore` production-unimported + still
+rejects; no render-layer B9 imports) and
+`tests/screens/study-offline-cache.test.tsx` (4 tests mounting the real
+`screens/tabs/study.tsx` offline: cached render, honest empty state,
+cached-only rail, exact-once queue replay). Gates: typecheck 0, lint 0
+errors, touched suites 19/19, boundaries 0. Evidence:
+`docs/evidence/2026-12-08-swe-b9.md`.
+
 ## [Unreleased — B6 project submissions] — 2026-12-08
 
 Implemented SWE B6: new `project_submissions` governed table (migration

@@ -191,6 +191,35 @@ CI-executed (no docker daemon on this host). Evidence:
 `docs/evidence/2026-12-08-swe-b6.md`. **Still open:** hosted quiz-write (B10,
 owner-gated), on-device verification, push of this commit (owner pushes).
 
+**Verification update (2026-12-08, B9 offline caches):** implemented spec
+`sprints/sprint_120_swe_b9_cache_trace.md` (impl
+`sprints/sprint_121_swe_b9_impl.md`). Both §2 dispositions are Option B
+(keep-as-is, behavior-pinned) with zero production-logic change (one
+comment-only key-ownership table in `lib/cache.ts`): `LocalCognitiveStore`
+stays unwired (repo-wide walk finds zero production importers;
+`executeGeneric` still rejects) and `lib/cache.ts` (`cache_res_*` /
+`cache_topics_*`) stays the screen-serving cache while the three
+`Offline*Cache` modules stay the inference-layer cache (no render-layer
+file imports any B9 engine/store module). New
+`tests/runtime/offline-cache-wiring.test.ts` (8 tests: per-cache engine-deep
+wiring through `LocalInferenceEngine` + `OfflineInferenceEngine.tryCache`,
+miss/context-mismatch fail-closed) and
+`tests/screens/study-offline-cache.test.tsx` (4 tests against the REAL
+`screens/tabs/study.tsx`: seeded `cache_res_*` renders offline with no
+`askTutor` call; unseeded offline renders the honest empty state; offline
+rail limited to cached topics with zero `offline_*` keys present; failed
+request queued then replayed with byte-identical payload, drained, persisted
+and rendered exactly once). Gate: typecheck 0 errors, lint 0 errors (152
+warnings pre-existing, touched files warning-clean), touched suites 19/19
+green, boundary validator 0 violations; full `npm test` 895–896/897 with the
+only red a 5 s `boundary-roots` subprocess timeout under full-suite load,
+green on isolated re-run (14/14). Local proof only — no hosted write, no
+secrets, no device. Evidence: `docs/evidence/2026-12-08-swe-b9.md`.
+**Still open:** hosted quiz-write (B10, owner-gated), on-device verification,
+SWE `UNI-SWE-*` free-form cross-link (non-B9), push of this commit (owner
+pushes). Observed (not fixed, out of scope): zustand-persist rehydrate
+landing mid queue-replay can refire the replay effect (no in-flight guard).
+
 **Verification update (2026-12-07, owner-host observed):** six-command gate
 pasted by owner — typecheck 0, lint 0 errors / 152 warn-only, 151 files /
 818 tests pass, boundaries 0, QA all systems, web export ok. Recorded in
