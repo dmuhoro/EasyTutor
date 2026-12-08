@@ -150,8 +150,16 @@ export default function LibraryTab() {
     const input = document.createElement('input');
     input.type = 'file';
     input.accept = DOCUMENT_PICKER_ACCEPT;
+    // Attach the input before clicking. A detached input's programmatic click
+    // is not reliably surfaced as a file chooser (and is invisible to browser
+    // automation), which left the picker silently unopened. Hidden, then
+    // removed as soon as the selection is consumed or cancelled.
+    input.style.display = 'none';
+    document.body.appendChild(input);
+    const dispose = () => input.remove();
     input.onchange = () => {
       const file = input.files?.item(0);
+      dispose();
       if (!file) return;
       if (file.size > MAX_FILE_BYTES) {
         setImportError(t('fileTooLarge'));
@@ -177,6 +185,7 @@ export default function LibraryTab() {
         })
         .finally(() => setExtracting(false));
     };
+    input.addEventListener('cancel', dispose);
     input.click();
   };
 
