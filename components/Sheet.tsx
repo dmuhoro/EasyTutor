@@ -97,6 +97,9 @@ export function Sheet({
                 shadowOpacity: 0.25,
                 shadowRadius: 8,
                 elevation: 8,
+                // The backdrop is z-40; the panel must sit above it or the
+                // backdrop intercepts every tap on the sheet's controls.
+                zIndex: 50,
                 minHeight: 200,
                 maxHeight: SCREEN_HEIGHT * 0.9,
               },

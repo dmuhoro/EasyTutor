@@ -92,6 +92,13 @@ export const Animated = {
   Value: class {
     setValue() {}
   },
+  ValueXY: class {
+    setValue() {}
+    getLayout() { return { x: 0, y: 0 }; }
+  },
+};
+export const PanResponder = {
+  create: () => ({ panHandlers: {} }),
 };
 export const Easing = {
   inOut: (x: unknown) => x,
