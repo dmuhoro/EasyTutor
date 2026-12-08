@@ -195,6 +195,19 @@ Product decision (D1): Software Engineering is canonically `UNI-SWE-*` in the
 `university` portal, cross-linked to the `knowledge_explorer` free-form rail;
 its seed is a future migration, not guessed here.
 
+**Release binding — v1.20.1 (2026-12-08):** cut from `bd85eac` (annotated tag
+object `f2edce4`, peeled `bd85eac`), from real-browser verification of the
+v1.20.0 automotive path. Non-draft release published; green `main` CI run
+`48037349743` on that SHA (RLS matrix 251 assertions, build, real-stack e2e).
+Production Vercel rebuilt on the push and serves a new entry bundle
+(`entry-d1b38696…`, 1,676,538 B); `npm run smoke:live` returned `200` for `/`,
+`/login`, `manifest.json` and the entry JS. Contents: web file-picker fix,
+Sheet stacking fix + regression test, automotive e2e proof (9/9), and the B1
+hosted production verification. Local gate: typecheck 0, lint 0 errors / 153
+warnings, 154 files / 825 tests, boundaries 0, ai-boundary PASS, i18n PASS,
+cycles 0 errors, QA all systems, build PASS, entry 441,263 / 450,000 B gzip,
+secret guards PASS.
+
 **Release binding — v1.20.0 (2026-12-07):** cut from `92d853f` (annotated tag
 object `e724752`, peeled `92d853f`) after a full local green gate (typecheck 0,
 lint 0 errors / 152 tracked warnings, 153 files / 824 tests, boundaries 0, i18n
