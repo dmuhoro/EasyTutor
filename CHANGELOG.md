@@ -1,3 +1,28 @@
+## [1.20.3] — 2026-12-08
+
+Patch release fixing a real-stack e2e fixture race exposed by CI run
+`48057326809` on `v1.20.2`. **Test tooling only** — no product code, guard,
+database or migration changed.
+
+### Fixed
+
+- **Automotive e2e fixture race.** The spec fast-forwards onboarding by writing
+  `profiles.onboarding_complete = true` with the service role and reloading, but
+  the app also bootstraps a default profile asynchronously
+  (`app/_layout.tsx:155-161`, `onboarding_complete: false`). On a slow runner the
+  late default write clobbered the fixture and the reload correctly landed on
+  `/onboarding`. The fixture now waits (bounded) for the app-created row before
+  upserting, and asserts the upserted value is `true` before reload. The URL
+  assertion is unchanged — no test was weakened.
+
+### Verification
+
+- Local real stack (Docker Supabase, `127.0.0.1:54331`), built `dist/`:
+  `tests/e2e` **9/9 passed** (automotive 4/4; coreLoop 5/5).
+- Evidence: `docs/evidence/2026-12-08-ci-automotive-onboarding-fixture.md`.
+- v1.20.2 remains a valid product release (its build and RLS matrix passed; the
+  red real-stack job was this fixture race, not a product defect).
+
 ## [1.20.2] — 2026-12-08
 
 Patch release closing **B7** (integrity P0): the governed pipeline executor can

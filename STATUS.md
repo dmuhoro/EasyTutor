@@ -11,7 +11,7 @@ Claims are verified against the code and gates this session, not trusted from hi
 > **Readiness:** computed completeness, milestone scores and the next unblocked rows live in
 > [`docs/READINESS.md`](docs/READINESS.md), generated from `docs/readiness/register.json`. Percentages are deliberately not duplicated here.
 
-**Version:** 1.20.2 (patch 2026-12-08 from B7; previous 1.20.1 patch 2026-12-07 from web verification; tag and CI bound after push, see the release-binding notes below. Previous: `v1.20.0` → `92d853f`; `v1.19.1` annotated tag object `179e0d1` peeled to product SHA `5b161c8`; `v1.19.0` remains `88500c9` → `e074a8c`, `v1.18.0` and `v1.17.0` untouched) · **Expo SDK:** 57 · **React Native:** 0.86.3 · **React:** 19.2.3 ·
+**Version:** 1.20.3 (patch 2026-12-08 from CI e2e fixture determinism; previous 1.20.2 B7 patch 2026-12-08; previous 1.20.1 patch 2026-12-07 from web verification; tag and CI bound after push, see the release-binding notes below. Previous: `v1.20.0` → `92d853f`; `v1.19.1` annotated tag object `179e0d1` peeled to product SHA `5b161c8`; `v1.19.0` remains `88500c9` → `e074a8c`, `v1.18.0` and `v1.17.0` untouched) · **Expo SDK:** 57 · **React Native:** 0.86.3 · **React:** 19.2.3 ·
 **TypeScript:** 6.0.3 · **Last verified:** 2026-12-03 (remote: green `main` CI run `47057627482` on `e074a8c` — build, RLS matrix, real-stack e2e; local full gate on the same commit: typecheck 0, lint 0 errors / 0 warnings, 141 files / 768 tests, boundaries 0, cycles 0 errors / 6 documented orphans, both secret guards, QA all systems, web export, entry 447,930 / 450,000 B, login 675,656 / 733,000 B; previous remote verification 2026-11-30, green `main` CI run `46448632147` on final docs SHA `e4e548a`, preceded by `46445438455` on `03a44ca`, `v1.18.0` tag object `a6d3565` peeled to product SHA `7f21700` and non-draft release published, hosted migration constraint, production Vercel `dpl_4yPp4uxCMYvSBWZrABYC7rqu8Fc8` READY on `e4e548a`; historical full gate, 118 files / 622 tests, login 675,543 / 733,000 B; Sprint 85 C30/GT-15/E13-T1/E13-T2 `VERIFIED-IN-CI` on runs `45893123264` / `45894081399`, tag `v1.16.7` pushed and verified (annotated `22ffd0c69fb512da074a890213d905726a65b5fd`, peeled `85bb4b7389babe8504ef462564f7bd4437d38616`, docs merge main run `45895802210` success); Sprint 84 C36/GT-19/E14-T1/E14-T2 `VERIFIED-IN-CI` on runs `45881056821` / `45882269703`, tag `v1.16.6` pushed and verified; Sprint 83 C31/GT-16 `VERIFIED-IN-CI` on runs `45875822495` / `45876273379`, tag `v1.16.5` pushed and verified; Sprint 82 GT-06/E11-T1/E11-T2 `VERIFIED-IN-CI` on runs `45869512081` / `45870030054`, tag `v1.16.4` pushed and verified; Sprint 81 C22/E10-T2 `VERIFIED-IN-CI` on runs `45852268904` / `45852837904`, tag `v1.16.3` pushed and verified; earlier C03/C04 `VERIFIED-IN-CI` on pushed green run `45780554213` with red/green proof in `docs/evidence/C03-C04-real-screen.md` and `docs/evidence/sprint78-ci-proof.md`; E11 adapter spike locally green but rejected by three failed real-stack CI attempts on run `45775046681`, reverted with evidence in `docs/evidence/sprint77-e11-ci-rejected.md`; curriculum source-status real-screen proof in `docs/evidence/sprint76-curriculum-status-badge.md`; earlier E11 rejections in `docs/evidence/sprint59-mastery-unification-rejected.md` and `docs/evidence/sprint62-mastery-headroom-rejected.md` remain historical); earlier 2026-11-25 full gate run, due-review + actionable recommendation real-screen proofs in `docs/evidence/sprint60-spaced-repetition-surface.md` and `docs/evidence/sprint63-recommendation-surface.md`; earlier 2026-11-24 full gate run, secret-boundary verification
 and attached Android device in `docs/evidence/2026-11-24-verification-and-secret-boundaries.md`;
 release `v1.16.0`; Sprint 33 gate proof in `docs/evidence/2026-11-23-lighthouse-80.md`; Vercel
@@ -71,6 +71,15 @@ locally only; no DB/deploy change. Evidence:
 `docs/evidence/2026-12-08-b7-synthetic-fallback-removal.md`. **Still open:**
 hosted quiz-write (B10, owner-gated), on-device verification (no device),
 SWE `UNI-SWE-*` seed (B2–B5).
+
+**Verification update (2026-12-08, v1.20.3 CI fixture):** CI run `48057326809`
+on `v1.20.2` (`e54e7a0`) failed one real-stack e2e test: the automotive spec's
+onboarding fixture could be clobbered by the app's asynchronous default-profile
+insert (`app/_layout.tsx:155-161`, `onboarding_complete: false`). The fixture now
+waits (bounded 15 s) for the app-created row, upserts `onboarding_complete:
+true`, and asserts it before reload; the URL assertion is unchanged. Local real
+stack: **9/9** e2e passed. Test tooling only — no product/DB change. Evidence:
+`docs/evidence/2026-12-08-ci-automotive-onboarding-fixture.md`.
 
 **Verification update (2026-12-07, owner-host observed):** six-command gate
 pasted by owner — typecheck 0, lint 0 errors / 152 warn-only, 151 files /
