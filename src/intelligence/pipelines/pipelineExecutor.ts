@@ -145,7 +145,9 @@ export class PipelineExecutor {
     const latency = Date.now() - start;
     
     let output: PipelineOutput = {
-      text: aiResponse.text || this.fallbackOutput(request),
+      // Empty provider text stays empty. Never invent lesson prose that the
+      // UI would present as generated teaching material (Article I).
+      text: aiResponse.text || '',
       route: aiResponse.route,
       difficulty: getDifficultyLevel(request.context.mastery_state.score),
       retrieved_chunks: chunks,
@@ -153,7 +155,15 @@ export class PipelineExecutor {
 
     if (request.kind === 'quiz_generation') {
       const questions = safeParseQuizArray(aiResponse.text || '');
-      output.questions = questions.length > 0 ? questions : [this.fallbackQuestion(request.context.topic_id)];
+      // Fail closed: an unparseable or empty provider response yields an empty
+      // quiz flagged as uncovered, never a synthetic scored question.
+      output.questions = questions;
+      if (questions.length === 0) {
+        output.notCovered = true;
+        output.explanation = chunks.length === 0
+          ? `No notes matched "${request.context.topic_id}". Add source material on this topic, then quiz again.`
+          : 'The learning service did not return a usable quiz from your notes. Please try again.';
+      }
     }
 
     if (request.kind === 'quiz_question_generation') {
@@ -189,10 +199,17 @@ export class PipelineExecutor {
           }
         }
       } catch {
-        // fallback to structured question
+        // Unparseable provider output falls through to the honest uncovered
+        // result below — never a fabricated question.
       }
       if (!parsedQuestion) {
-        parsedQuestion = this.fallbackSingleQuestion(request.context.topic_id);
+        parsedQuestion = {
+          question: 'A grounded question could not be generated for this topic.',
+          options: [],
+          correct: -1,
+          explanation: 'The learning service did not return a usable question from your notes. Please try again.',
+          notCovered: true,
+        };
       }
 
       // Code-level honesty guard: if nothing was retrieved from the learner's
@@ -239,33 +256,6 @@ export class PipelineExecutor {
         retrieval_depth: chunks.length,
         cache_route: aiResponse.route,
       },
-    };
-  }
-
-  private fallbackOutput(request: PipelineRequest): string {
-    return `Offline ${request.kind.replace(/_/g, ' ')} prepared for ${request.context.topic_id}.`;
-  }
-
-  private fallbackQuestion(topic: string) {
-    return {
-      question: `What is a primary concept related to ${topic}?`,
-      options: ['Core principles', 'Unrelated fringe theories', 'Historical footnotes', 'Non-standard interpretations'],
-      correctIndex: 0,
-      explanation: 'This is a foundational concept.'
-    };
-  }
-
-  private fallbackSingleQuestion(topic: string) {
-    return {
-      question: `Practice check: Which statement best describes "${topic}"?`,
-      options: [
-        'It is a fundamental concept in this topic.',
-        'It is unrelated to this topic.',
-        'It is only used in highly specialized situations.',
-        'It is not part of the standard syllabus.',
-      ],
-      correct: 0,
-      explanation: `Foundational check for "${topic}". The first option represents the standard definition.`,
     };
   }
 }

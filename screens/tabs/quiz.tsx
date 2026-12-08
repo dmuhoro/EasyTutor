@@ -15,6 +15,7 @@ import { safeEval } from "../../lib/safeEval";
 import { COLORS } from "../../src/design/tokens";
 import { QuizOption } from "../../components/ui/QuizOption";
 import { Timer } from "../../components/ui/Timer";
+import { readAnswerableQuizQuestionOutput } from "../../lib/pipelineOutputs";
 
 interface Question {
   question: string;
@@ -198,14 +199,16 @@ export default function QuizTab() {
     const targetTop = topId || currentQuizTopicId;
     try {
       const result = await generateQuizQuestion({ subject_id: targetSubj, topic_id: targetTop });
-      const output = result?.pipeline?.output as any;
-      if (output && output.question && Array.isArray(output.options)) {
+      // Fail closed on promotion: an uncovered payload (empty options or
+      // `notCovered: true`) must never be promoted to the next real question.
+      const parsed = readAnswerableQuizQuestionOutput(result?.pipeline?.output);
+      if (parsed) {
         setNextQuestionData({
-          question: output.question,
-          options: output.options,
-          correct: typeof output.correct === 'number' ? output.correct : (typeof output.correctIndex === 'number' ? output.correctIndex : 0),
-          explanation: output.explanation || 'Foundational concept.',
-          stepByStep: typeof output.stepByStep === 'string' ? output.stepByStep : undefined,
+          question: parsed.question,
+          options: parsed.options,
+          correct: parsed.correct,
+          explanation: parsed.explanation || 'Foundational concept.',
+          stepByStep: parsed.stepByStep,
         });
       }
     } catch {

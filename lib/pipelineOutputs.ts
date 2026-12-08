@@ -73,3 +73,17 @@ export const readQuizQuestionOutput = (value: unknown): PipelineQuizQuestionOutp
     notCovered: value.notCovered === true,
   };
 };
+
+/**
+ * Reads a quiz question only when it is genuinely answerable: at least two
+ * string options and not flagged as uncovered. Promotion paths (quiz prefetch)
+ * use this so an honest `notCovered` payload can never be shown to the learner
+ * as a real, scoreable question (Constitution Article I).
+ */
+export const readAnswerableQuizQuestionOutput = (value: unknown): PipelineQuizQuestionOutput | null => {
+  const parsed = readQuizQuestionOutput(value);
+  if (!parsed) return null;
+  if (parsed.notCovered === true) return null;
+  if (parsed.options.length < 2) return null;
+  return parsed;
+};
