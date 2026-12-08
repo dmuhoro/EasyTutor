@@ -1,3 +1,19 @@
+## [Unreleased — B4 SWE packs, lessons + drills] — 2026-12-08
+
+Validated SWE foundations pack + fail-closed drill runtime (B4), mirroring
+the ADR-011 language pattern. New `src/domain/swe/`: `schema.ts`
+(DRAFT-only `SwePackSchema`, duplicate superRefine), `validation.ts`,
+`runtime.ts` (unknown level/unit/id fail closed), `packs/` seed
+(`swe-foundations-community-starter`, DRAFT 0.1.0, subjects 1–2,
+structure-only). New `lib/sweReview.ts` (fail-closed throws; queue drains
+only via `Database.governedWrite`, university portal), lazy
+`screens/swe/SweDrillScreen.tsx` + `app/swe/drill.tsx` (honest no-due empty
+state), 9 `sweDrill*` locale keys in en/fr/sw. New 22 tests (7 red controls
+red→green); staged candidate under `docs/evidence/` stays unshipped.
+Gates: typecheck 0, lint 0 errors, full suite 164 files / 879 tests,
+boundaries 0, QA SUCCESS, web export clean. Evidence:
+`docs/evidence/2026-12-08-swe-b4.md`.
+
 ## [Unreleased — B8 SWE facade migration] — 2026-12-08
 
 Migrated the 6 spec-named legacy `.from()` sites to the governed facade

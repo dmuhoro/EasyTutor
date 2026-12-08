@@ -1,0 +1,41 @@
+{
+  "packId": "swe-fnd-generated-candidate",
+  "title": "SWE Foundations Generated Candidate (STAGED — NOT SHIPPED)",
+  "subjectId": "UNI-SWE-PROGRAMMING",
+  "source_status": "DRAFT",
+  "version": "0.1.0",
+  "provenance": "UNREVIEWED machine-generated candidate for the foundations band. Structure-only; requires named human review before any ship decision. NOT BYTE-REPRODUCIBLE across generator runs.",
+  "units": [
+    {
+      "unitId": "swe-candidate:programming",
+      "title": "Programming Foundations (candidate)",
+      "sweLevel": "FOUNDATIONS",
+      "challenges": [
+        {
+          "id": "swe-cand-001",
+          "lexemeId": "lex-swe-cand-function",
+          "sweLevel": "FOUNDATIONS",
+          "topicTag": "UNI-SWE-PROGRAMMING:functions",
+          "type": "recall",
+          "promptEn": "Assemble: A loop repeats steps.",
+          "targetTokens": ["A", "loop", "repeats", "steps."],
+          "distractorTokens": ["once", "never"],
+          "conceptNote": "Candidate-only note; never reviewed by a human."
+        },
+        {
+          "id": "swe-cand-002",
+          "lexemeId": "lex-swe-cand-list-append",
+          "sweLevel": "FOUNDATIONS",
+          "topicTag": "UNI-SWE-PROGRAMMING:lists",
+          "type": "code_cloze",
+          "promptEn": "Fill the blank: add to a list.",
+          "codeBefore": "items.___",
+          "codeAfter": "",
+          "options": ["append(x)", "add(x)", "push()", "insert()"],
+          "correctOption": "append(x)",
+          "conceptNote": "Candidate-only note; never reviewed by a human."
+        }
+      ]
+    }
+  ]
+}

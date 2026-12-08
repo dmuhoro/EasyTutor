@@ -147,6 +147,26 @@ only — no hosted write, no secrets. Evidence:
 `docs/evidence/2026-12-08-swe-b8.md`. **Still open:** B4 packs, hosted
 quiz-write (B10, owner-gated), on-device verification.
 
+**Verification update (2026-12-08, B4 SWE packs + drills):** implemented
+spec `sprints/sprint_116_swe_b4_packs_drills.md` (impl
+`sprints/sprint_117_swe_b4_packs_drills_impl.md`): DRAFT-only
+`SwePackSchema` + `validateSwePackSources()` + fail-closed `runtime.ts` in
+`src/domain/swe/` with seed `packs/swe-foundations-starter.json` (DRAFT
+0.1.0, B2 subjects 1–2, structure-only); `lib/sweReview.ts` fail-closed
+adapter (queue drains only via `Database.governedWrite`, university
+portal); lazy `screens/swe/SweDrillScreen.tsx` + `app/swe/drill.tsx` with
+the honest no-due empty state; 22 new tests incl. all 7 red controls
+red→green and a staged-candidate not-shipped check. Deliberate deviation:
+pack-level `subjectId` is the band id `UNI-SWE-FOUNDATIONS` while
+per-subject attribution lives on `topicTag`s (pinned for seed-drift
+re-verification once B2 merges); no separate CI script exists for language
+packs either, so vitest (`npm test`, the CI gate) is the validation gate.
+Full green gate: typecheck 0 errors, lint 0 errors (152 warnings
+pre-existing), `npm test` 164 files / 879 tests, boundaries 0, QA
+`[QA] SUCCESS`, web export clean. Local proof only — no hosted write, no
+secrets. Evidence: `docs/evidence/2026-12-08-swe-b4.md`. **Still open:**
+hosted quiz-write (B10, owner-gated), on-device verification.
+
 **Verification update (2026-12-07, owner-host observed):** six-command gate
 pasted by owner — typecheck 0, lint 0 errors / 152 warn-only, 151 files /
 818 tests pass, boundaries 0, QA all systems, web export ok. Recorded in

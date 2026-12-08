@@ -1,0 +1,94 @@
+{
+  "packId": "swe-foundations-community-starter",
+  "title": "Software Engineering Foundations Starter",
+  "subjectId": "UNI-SWE-FOUNDATIONS",
+  "source_status": "DRAFT",
+  "version": "0.1.0",
+  "provenance": "Self-authored starter cards from general programming and data-structure vocabulary. Structure-only index terms (B2 subject titles as topic tags) plus original prompts; no textbook prose. DRAFT — not an official award; requires named human review before any OFFICIAL claim.",
+  "units": [
+    {
+      "unitId": "swe-foundations:programming",
+      "title": "Programming Foundations",
+      "sweLevel": "FOUNDATIONS",
+      "challenges": [
+        {
+          "id": "swe-fnd-001",
+          "lexemeId": "lex-swe-function-def",
+          "sweLevel": "FOUNDATIONS",
+          "topicTag": "UNI-SWE-PROGRAMMING:functions",
+          "type": "recall",
+          "promptEn": "Assemble: A function returns a value.",
+          "targetTokens": ["A", "function", "returns", "a", "value."],
+          "distractorTokens": ["loop", "variable", "imports"],
+          "conceptNote": "A function groups steps under a name; return sends the result back to the caller."
+        },
+        {
+          "id": "swe-fnd-002",
+          "lexemeId": "lex-swe-loop-range",
+          "sweLevel": "FOUNDATIONS",
+          "topicTag": "UNI-SWE-PROGRAMMING:control-flow",
+          "type": "code_cloze",
+          "promptEn": "Fill the blank: loop three times.",
+          "codeBefore": "for i in ___:",
+          "codeAfter": "    print(i)",
+          "options": ["range(3)", "len(3)", "range()", "three"],
+          "correctOption": "range(3)",
+          "conceptNote": "range(3) yields 0, 1, 2 — three iterations starting at zero."
+        },
+        {
+          "id": "swe-fnd-003",
+          "lexemeId": "lex-swe-variable-assign",
+          "sweLevel": "FOUNDATIONS",
+          "topicTag": "UNI-SWE-PROGRAMMING:variables",
+          "type": "concept_mcq",
+          "questionEn": "What does total = 0 do?",
+          "options": ["Declares total holding zero", "Compares total to zero", "Deletes total", "Prints zero"],
+          "correctIndex": 0,
+          "conceptNote": "Single = assigns; comparison uses ==. total starts at zero here."
+        }
+      ]
+    },
+    {
+      "unitId": "swe-foundations:dsa",
+      "title": "Data Structures and Algorithms",
+      "sweLevel": "FOUNDATIONS",
+      "challenges": [
+        {
+          "id": "swe-fnd-004",
+          "lexemeId": "lex-swe-array-index",
+          "sweLevel": "FOUNDATIONS",
+          "topicTag": "UNI-SWE-DSA:arrays",
+          "type": "recall",
+          "promptEn": "Assemble: The first item is at index zero.",
+          "targetTokens": ["The", "first", "item", "is", "at", "index", "zero."],
+          "distractorTokens": ["one", "last", "empty"],
+          "conceptNote": "Most languages index arrays from zero; the first slot is items[0]."
+        },
+        {
+          "id": "swe-fnd-005",
+          "lexemeId": "lex-swe-big-o-lookup",
+          "sweLevel": "FOUNDATIONS",
+          "topicTag": "UNI-SWE-DSA:complexity",
+          "type": "code_cloze",
+          "promptEn": "Fill the blank: hash-map lookup cost.",
+          "codeBefore": "lookup_cost = ___",
+          "codeAfter": "",
+          "options": ["O(1)", "O(n)", "O(n^2)", "O(log n)"],
+          "correctOption": "O(1)",
+          "conceptNote": "Hash-map lookup is constant time on average; it does not grow with n."
+        },
+        {
+          "id": "swe-fnd-006",
+          "lexemeId": "lex-swe-stack-order",
+          "sweLevel": "FOUNDATIONS",
+          "topicTag": "UNI-SWE-DSA:stacks",
+          "type": "concept_mcq",
+          "questionEn": "A stack removes items in which order?",
+          "options": ["Last in, first out", "First in, first out", "Random order", "Sorted order"],
+          "correctIndex": 0,
+          "conceptNote": "A stack is LIFO: push adds to the top, pop takes from the top."
+        }
+      ]
+    }
+  ]
+}
