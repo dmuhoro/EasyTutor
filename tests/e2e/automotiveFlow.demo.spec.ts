@@ -105,6 +105,26 @@ async function restDelete(pathname: string): Promise<void> {
   if (!res.ok) throw new Error(`DELETE ${pathname} -> ${res.status}`);
 }
 
+/**
+ * Wait until the app's own profile bootstrap has created the row.
+ *
+ * Test 1 leaves the onboarding screen mounted right after sign-up; the root
+ * layout creates a default profile (`onboarding_complete: false`) asynchronously.
+ * If this fixture upserts `true` first, that late default write can clobber it
+ * and the reload lands back on /onboarding (observed in CI run 48057326809).
+ * Waiting for the row first makes the fixture deterministic without changing
+ * the assertion under test.
+ */
+async function restWaitForProfile(id: string, timeoutMs = 15000): Promise<void> {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    const rows = await restGet(`/rest/v1/profiles?id=eq.${id}&select=id`);
+    if (rows.length > 0) return;
+    await new Promise((resolve) => setTimeout(resolve, 150));
+  }
+  throw new Error(`profile row for ${id} was not created within ${timeoutMs}ms`);
+}
+
 const counters = { bundleRewrites: 0, apiCalls: 0, routeFailures: 0, proxyCalls: 0, quizBatches: 0 };
 
 /** Stub ONLY the app -> ai-proxy boundary with deterministic, valid payloads. */
@@ -242,6 +262,9 @@ test.describe.serial('v1.20.0 web verification — automotive + persistence', ()
   test('automotive school → unit → module picker carries a real topicId', async () => {
     // Onboarding is covered by the coreLoop demo. Here it is a fixture so this
     // spec stays focused on the automotive path and the write it produces.
+    // Wait for the app's async default-profile write before overriding it, so
+    // the late `onboarding_complete: false` cannot clobber this fixture.
+    await restWaitForProfile(userId);
     const patched = await restUpsertProfile({
       id: userId,
       email,
@@ -249,6 +272,7 @@ test.describe.serial('v1.20.0 web verification — automotive + persistence', ()
       learning_mode: 'university',
     });
     expect(patched.length).toBe(1);
+    expect(patched[0].onboarding_complete).toBe(true);
     await page.reload();
     await expect(page).not.toHaveURL(/\/onboarding/);
 
