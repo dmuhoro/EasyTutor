@@ -56,6 +56,22 @@ export const SUBJECTS: SubjectDef[] = [
   { id: 'UNI-AUTO-VEHICLE-SUSPENSION-SYSTEM', name: 'Vehicle Suspension System', level: 'university', icon: '🔩', description: 'Automotive unit (DRAFT): Vehicle Suspension System' },
   { id: 'UNI-AUTO-VEHICLE-TRANSMISSION-SYSTEMS', name: 'Vehicle Transmission Systems', level: 'university', icon: '⚙️', description: 'Automotive unit (DRAFT): Vehicle Transmission Systems' },
   { id: 'UNI-AUTO-WORKSHOP-TECHNOLOGY', name: 'Workshop Technology', level: 'university', icon: '🏭', description: 'Automotive unit (DRAFT): Workshop Technology' },
+  // Software Engineering school (Sprint 113 — School of Software Engineering).
+  // Ids and names mirror src/knowledge/taxonomies/swe.ts so a library
+  // import tagged here carries the same taxonomy_scope the quiz grounding
+  // retrieves on. Titles are factual index terms, never textbook prose.
+  { id: 'UNI-SWE-PROGRAMMING', name: 'Programming Foundations', level: 'university', icon: '💻', description: 'SWE unit (DRAFT): Programming Foundations' },
+  { id: 'UNI-SWE-DSA', name: 'Data Structures and Algorithms', level: 'university', icon: '🧮', description: 'SWE unit (DRAFT): Data Structures and Algorithms' },
+  { id: 'UNI-SWE-DATABASES', name: 'Databases', level: 'university', icon: '🗄️', description: 'SWE unit (DRAFT): Databases' },
+  { id: 'UNI-SWE-NETWORKS-DISTRIBUTED', name: 'Networks and Distributed Systems', level: 'university', icon: '🌐', description: 'SWE unit (DRAFT): Networks and Distributed Systems' },
+  { id: 'UNI-SWE-WEB', name: 'Web Development', level: 'university', icon: '🌍', description: 'SWE unit (DRAFT): Web Development' },
+  { id: 'UNI-SWE-API-WEB3', name: 'APIs and Web3', level: 'university', icon: '🔌', description: 'SWE unit (DRAFT): APIs and Web3' },
+  { id: 'UNI-SWE-SE-PRACTICE', name: 'Software Engineering Practice', level: 'university', icon: '⚙️', description: 'SWE unit (DRAFT): Software Engineering Practice' },
+  { id: 'UNI-SWE-AI-ML-LLM', name: 'AI, Machine Learning and LLM Systems', level: 'university', icon: '🤖', description: 'SWE unit (DRAFT): AI, Machine Learning and LLM Systems' },
+  { id: 'UNI-SWE-PROMPT-RAG', name: 'Prompt Engineering and RAG', level: 'university', icon: '💬', description: 'SWE unit (DRAFT): Prompt Engineering and RAG' },
+  { id: 'UNI-SWE-CLOUD-GIT', name: 'Cloud and Git Workflows', level: 'university', icon: '☁️', description: 'SWE unit (DRAFT): Cloud and Git Workflows' },
+  { id: 'UNI-SWE-SECURITY', name: 'Security', level: 'university', icon: '🔒', description: 'SWE unit (DRAFT): Security' },
+  { id: 'UNI-SWE-PROJECTS-INTERVIEW', name: 'Projects and Interview Preparation', level: 'university', icon: '🎯', description: 'SWE unit (DRAFT): Projects and Interview Preparation' },
   // Self-Directed
   { id: 'sd-automotive',       name: 'Automotive Engineering', level: 'self_directed', icon: '🚗', description: 'Automotive systems and engineering' },
   { id: 'sd-german',           name: 'German (Deutsch)',       level: 'self_directed', icon: '🇩🇪', description: 'Self-directed German A1–B1, including automotive workshop vocabulary' },

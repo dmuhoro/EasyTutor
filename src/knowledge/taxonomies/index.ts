@@ -1,5 +1,6 @@
 import { PortalType } from "../../types/canonical";
 import { AUTOMOTIVE_SCHOOL } from './automotive';
+import { SWE_SCHOOL } from './swe';
 
 /**
  * KNOWLEDGE TAXONOMY REGISTRY
@@ -245,7 +246,9 @@ export const TAXONOMIES: TaxonomyRegistry = {
         ]
       },
       // Sprint 106: shared automotive structure (same source as the UI registry).
-      AUTOMOTIVE_SCHOOL
+      AUTOMOTIVE_SCHOOL,
+      // Sprint 113: shared SWE structure (same source as the UI registry).
+      SWE_SCHOOL
     ]
   },
   

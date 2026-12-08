@@ -4,6 +4,7 @@
  * The authoritative spine for High School, University, and Knowledge Explorer hierarchies.
  */
 import { AUTOMOTIVE_SCHOOL } from './automotive';
+import { SWE_SCHOOL } from './swe';
 
 export const CANONICAL_CURRICULUM = {
   HIGH_SCHOOL: {
@@ -51,7 +52,11 @@ export const CANONICAL_CURRICULUM = {
       // Sprint 106: the learner's Automotive Engineering corpus, modelled as a
       // school in the existing University portal. Structure only (see
       // `automotive.ts`); no copyrighted text lives here.
-      AUTOMOTIVE_SCHOOL
+      AUTOMOTIVE_SCHOOL,
+      // Sprint 113: the learner's Software Engineering corpus, modelled as a
+      // school in the existing University portal. Structure only (see
+      // `swe.ts`); no copyrighted text lives here.
+      SWE_SCHOOL
     ]
   },
 

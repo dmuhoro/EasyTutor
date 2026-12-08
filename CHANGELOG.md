@@ -1,3 +1,47 @@
+## [Unreleased — B2 SWE taxonomy + seed] — 2026-12-08
+
+Layer-1 structure-only SWE taxonomy + idempotent seed (B2), mirroring the
+automotive Sprints 106/107 pattern. New `src/knowledge/taxonomies/swe.ts`
+single source (`UNI-SWE`, 12 subjects, DRAFT) appended to both registries;
+`constants/subjects.ts` + `constants/topics.ts` parity; new migration
+`20261208_swe_curriculum_seed.sql` (transactional, idempotent, stable-UUID
+topic ids); new 11-test lockstep suite `tests/knowledge/sweCurriculum.test.ts`.
+No portal, facade, or picker/roadmap/quiz change. Evidence:
+`docs/evidence/2026-12-08-swe-b2.md`.
+
+## [1.20.4] — 2026-12-08
+
+Patch release fixing the real-stack e2e transient exposed by CI run
+`48058637995` on `v1.20.3`. **Test tooling only** — no product code, guard,
+database or migration changed.
+
+### Fixed
+
+- **Boot-sync banner intercepted the quiz control.** On a slow runner the app's
+  bounded boot deadline paints a `z-50` banner
+  (`app/_layout.tsx:86-95`, `:356-370`) whose label ends in "Using offline
+  defaults." It covered the roadmap header "Exams (Quiz)" control
+  (`screens/university/[course]/roadmap.tsx:133-145`) and Playwright retried the
+  click until the 120 s timeout. The spec now clears the banner through its own
+  **Retry** recovery (`app/_layout.tsx:362-367` -> `setProfileError(null)` at
+  `:176`) before the reload and before the quiz click. No force-click and no
+  assertion was weakened.
+
+### Added
+
+- **Recovery control.** A new e2e test forces a real `500` on the profile REST
+  route, asserts the banner appears, then recovers through Retry and asserts it
+  hides. Observed **RED** without the Retry step (banner stays visible) and
+  **GREEN** with it.
+
+### Verification
+
+- Local real stack (Docker Supabase, `127.0.0.1:54331`), built `dist/`:
+  `tests/e2e` **10/10 passed** (automotive 5/5; coreLoop 5/5).
+- Evidence: `docs/evidence/2026-12-08-ci-automotive-boot-banner.md`.
+- v1.20.3 remains a valid product tree (build + RLS matrix passed); its red
+  real-stack job was this banner transient plus the earlier onboarding race.
+
 ## [1.20.3] — 2026-12-08
 
 Patch release fixing a real-stack e2e fixture race exposed by CI run
