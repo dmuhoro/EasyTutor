@@ -1,3 +1,15 @@
+## [Unreleased — B3+B5 SWE credential-free] — 2026-12-08
+
+B3 skill-graph edges + diagnostic bank into the shared `runSubjectJourney`
+(new `src/domain/swe/`: 8 skills / 7 acyclic edges, 8 provisional probes,
+thin journey entry; no new engine) with 5 graph/journey tests. B5
+picker/roadmap/quiz wiring for SWE: `topics.tsx` lists automotive + SWE
+modules with stable-UUID ids, `school-details.tsx` routes SWE courses to the
+picker, `sweDraftBadge` in en/fr/sw; 3 flow/screen tests prove the derived
+`topicId` reaches `QuizEngine` and persists on the `quiz_sessions` row, and
+that unresolved topics fail closed. Local proof only — no hosted write, no
+portal/facade change. Evidence: `docs/evidence/2026-12-08-swe-b3-b5.md`.
+
 ## [Unreleased — B2 SWE taxonomy + seed] — 2026-12-08
 
 Layer-1 structure-only SWE taxonomy + idempotent seed (B2), mirroring the

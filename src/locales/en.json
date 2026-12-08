@@ -701,5 +701,6 @@
   "notesPartiallyImported": "Stored {{stored}} of {{total}} note chunks; {{failed}} failed.",
   "someNoteChunksFailed": "Some note chunks were not saved. Re-importing is safe.",
   "automotiveDraftBadge": "DRAFT · NOT OFFICIAL — NEEDS REVIEW",
+  "sweDraftBadge": "DRAFT · NOT OFFICIAL — NEEDS REVIEW",
   "yd": "Use YYYY-MM-DD format (e.g. 2026-12-31)."
 }

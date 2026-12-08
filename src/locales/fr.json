@@ -701,5 +701,6 @@
   "notesPartiallyImported": "{{stored}} extraits sur {{total}} enregistrés ; {{failed}} échec(s).",
   "someNoteChunksFailed": "Certains extraits n’ont pas été enregistrés. Vous pouvez importer à nouveau sans créer de doublons.",
   "automotiveDraftBadge": "BROUILLON · NON OFFICIEL — À RÉVISER",
+  "sweDraftBadge": "BROUILLON · NON OFFICIEL — À RÉVISER",
   "yd": "Utilisez le format YYYY-MM-DD (ex. 2026-12-31)."
 }

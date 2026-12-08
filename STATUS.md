@@ -108,8 +108,27 @@ exists in-repo) and are locked by the seed-drift test. Gate on the touched
 area: SWE + automotive suites **22/22**, typecheck 0 errors, lint 0 errors
 (152 warnings pre-existing, zero from B2 files), boundaries 0. No portal,
 facade, or picker/roadmap/quiz change (B3/B5 out of scope). Evidence:
-`docs/evidence/2026-12-08-swe-b2.md`. **Still open:** B3–B5 (edges, packs,
-wiring), hosted quiz-write (B10, owner-gated), on-device verification.
+`docs/evidence/2026-12-08-swe-b2.md`. **Still open at B2 time:** B3–B5
+(edges, packs, wiring), hosted quiz-write (B10, owner-gated), on-device
+verification.
+
+**Verification update (2026-12-08, B3+B5 SWE credential-free):** SWE
+skill-graph edges + diagnostic bank follow the math/physics bank pattern
+into the shared `runSubjectJourney` (`src/domain/swe/skillGraph.ts`,
+`diagnosticBank.ts`, `learningJourney.ts`; no new engine) — 8 skills, 7
+acyclic edges, 8 provisional internally-authored probes, 0.7 scoring rule.
+Picker/roadmap/quiz chain carries a real canonical `topicId` for SWE:
+`topics.tsx` lists automotive + SWE modules (disjoint prefixes, no
+dropping branch), `school-details.tsx` routes SWE courses to the picker,
+roadmap/quiz screens forward `routeTopicId` unchanged, and a new
+`sweDraftBadge` ships in en/fr/sw. Gate on the touched area: new suites
+4/4 files, 8/8 tests; neighbors (automotive flow+screen, locale parity,
+math graph+journey, B2 lockstep) 27/27; typecheck 0 errors, lint 0 errors
+(152 warnings pre-existing, zero from new/touched files), boundaries 0.
+Local proof only — no hosted write, no secrets. Evidence:
+`docs/evidence/2026-12-08-swe-b3-b5.md`. **Still open:** B4 packs, hosted
+quiz-write (B10, owner-gated), on-device verification, push of `8631b6b`
++ this commit (remote denies anonymous write; owner must push).
 
 **Verification update (2026-12-07, owner-host observed):** six-command gate
 pasted by owner — typecheck 0, lint 0 errors / 152 warn-only, 151 files /
