@@ -55,7 +55,7 @@
 
 **Earlier production-confirmed (quoted, superseded where contradicted):** `20261205` applied 2026-12-05 with post-apply `200`s; `20261206` + `20261207` remote timestamps observed 2026-12-07 (nothing pushed); canonical tables empty + FK on `legacy_*` as of 2026-12-05 (now resolved). Local fresh-db 16/47 with canonical FKs.
 
-**Still blocked:** hosted quiz-write proof (no production test user); staging state (no token — correctly untouched); on-device checks (no device); Groq hosted functional proof (no allowed origin/key in the real env).
+**Still blocked:** hosted quiz-write proof (no production test user); staging state (no token — correctly untouched); on-device checks (no device); Groq *functional* proof (secret name `GROQ_API_KEY` and `ALLOWED_ORIGINS` incl. `https://easytutor-ten.vercel.app` are confirmed present 2026-12-08 — only an authenticated production JWT is missing, so this is the same test-user blocker, not a missing key/origin).
 
 ## Product decisions
 
@@ -63,4 +63,4 @@
 
 ## Recommended order
 
-**B1 is DONE (verified).** Next: **B7** (integrity P0 — kill fabricated fallbacks; independent) → **B2 → B3 → B4 → B5 → B6** (SWE under `UNI-SWE-*`) → **B8/B9** (either order) → **B10** (owner-gated: hosted quiz-write, Vercel live URL, device). B7 before SWE expansion because fabricated content would poison every evidence row the new domain writes.
+**B1 and B7 are DONE (verified).** Next: **B2 → B3 → B4 → B5 → B6** (SWE under `UNI-SWE-*`) → **B8/B9** (either order) → **B10** (owner-gated: hosted quiz-write, Vercel live URL, device).
