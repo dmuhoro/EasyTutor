@@ -25,6 +25,13 @@ export default function ExploreLibrary() {
     <TouchableOpacity
       onPress={() => {
         Haptics.impactAsync('light');
+        // Sprint 123: SWE cross-link — SWE stays university-canonical
+        // (UNI-SWE-*, see SWE_SUBJECT_PREFIX in src/domain/swe/runtime.ts);
+        // the explorer rail only routes to the governed drill, no new portal.
+        if (item.id.startsWith('UNI-SWE-')) {
+          router.push({ pathname: '/swe/drill', params: { subjectId: item.id } });
+          return;
+        }
         router.push({ pathname: '/study', params: { subjectId: item.id } });
       }}
       className="bg-legacy-night-surface rounded-[28px] p-6 mb-4 border border-legacy-night-border flex-row items-center"

@@ -216,9 +216,26 @@ only red a 5 s `boundary-roots` subprocess timeout under full-suite load,
 green on isolated re-run (14/14). Local proof only — no hosted write, no
 secrets, no device. Evidence: `docs/evidence/2026-12-08-swe-b9.md`.
 **Still open:** hosted quiz-write (B10, owner-gated), on-device verification,
-SWE `UNI-SWE-*` free-form cross-link (non-B9), push of this commit (owner
-pushes). Observed (not fixed, out of scope): zustand-persist rehydrate
-landing mid queue-replay can refire the replay effect (no in-flight guard).
+push of this commit (owner pushes). Observed (not fixed, out of scope):
+zustand-persist rehydrate landing mid queue-replay can refire the replay
+effect (no in-flight guard).
+
+**Verification update (2026-12-08, SWE explorer cross-link):** implemented
+spec `sprints/sprint_122_swe_explorer_crosslink.md` (impl
+`sprints/sprint_123_swe_explorer_impl.md`). Single conditional in
+`screens/explore.tsx` `renderSubject.onPress`: `UNI-SWE-*` cards route to the
+governed drill (`/swe/drill` + canonical `subjectId`, recorded choice per
+spec §2.1); all other cards keep `/study` + `subjectId`. No taxonomy/registry
+edit, no new portal, no self-directed change, no new imports in the render
+layer (`lib/sweReview.ts` still pins `SWE_PORTAL = 'university'`). New
+`tests/screens/explore-swe-crosslink.test.tsx` (3 tests: SWE drill routing
+with canonical id, non-SWE unchanged, no-direct-DB / portal-pin negative).
+Gate: typecheck 0 errors, lint 0 errors (152 warnings pre-existing, touched
+files warning-clean), touched + neighbours 7/7
+(`explore-swe-crosslink` 3/3, `swe-drill` 3/3, `universitySweQuiz` 1/1),
+boundaries 0. Local proof only — no hosted write, no secrets, no device;
+NOT pushed (owner pushes). Evidence:
+`docs/evidence/2026-12-08-swe-explorer.md`.
 
 **Verification update (2026-12-07, owner-host observed):** six-command gate
 pasted by owner — typecheck 0, lint 0 errors / 152 warn-only, 151 files /

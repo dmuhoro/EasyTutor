@@ -1,3 +1,16 @@
+## [Unreleased — SWE explorer cross-link] — 2026-12-08
+
+Implemented spec `sprints/sprint_122_swe_explorer_crosslink.md` (impl
+`sprints/sprint_123_swe_explorer_impl.md`, backlog D1): single conditional in
+`screens/explore.tsx` `renderSubject.onPress` routes `UNI-SWE-*` cards to the
+governed drill (`/swe/drill` with canonical `subjectId`; recorded choice, never
+bare free-form `topic`); non-SWE cards unchanged (`/study` + `subjectId`). No
+new portal, no taxonomy/registry edit, no self-directed change, no render-layer
+DB imports (university remains canonical, `SWE_PORTAL = 'university'`). New
+`tests/screens/explore-swe-crosslink.test.tsx` (3 tests incl. no-direct-DB
+negative). Gates: typecheck 0, lint 0 errors, touched + neighbours 7/7,
+boundaries 0. Evidence: `docs/evidence/2026-12-08-swe-explorer.md`. Not pushed.
+
 ## [Unreleased — B9 offline-cache dispositions + screen proof] — 2026-12-08
 
 Implemented SWE B9 per `sprints/sprint_120_swe_b9_cache_trace.md` (impl
