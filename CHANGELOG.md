@@ -1,3 +1,43 @@
+## [1.20.2] — 2026-12-08
+
+Patch release closing **B7** (integrity P0): the governed pipeline executor can
+no longer return fabricated questions or lesson prose when the provider returns
+empty or unparseable text.
+
+### Fixed
+
+- **Synthetic quiz/lesson fallbacks removed.**
+  `src/intelligence/pipelines/pipelineExecutor.ts` had three surviving
+  fallbacks (`fallbackOutput`, `fallbackQuestion`, `fallbackSingleQuestion`)
+  that the earlier G-27 cleanup missed. With retrieved notes present but broken
+  provider output, the executor could hand the quiz screens a scoreable question
+  with a predetermined answer (`correct: 0`) — false confidence that violated
+  Constitution Article I. Empty provider text now stays `''`;
+  `quiz_generation` returns `questions: []` flagged `notCovered`; a failed
+  single-question parse returns an honest uncovered result
+  (`options: []`, `correct: -1`, `notCovered: true`). All three fallbacks are
+  deleted and grep-clean under `src/`.
+- **Quiz prefetch fails closed.** `screens/tabs/quiz.tsx` promoted any payload
+  with a question and an options array to the next question. It now uses the new
+  `readAnswerableQuizQuestionOutput` gate (`lib/pipelineOutputs.ts`), which
+  rejects `notCovered: true` and fewer than two options, so an honest uncovered
+  payload can never be shown as a real question.
+
+### Verification
+
+New `tests/flows/pipelineExecutor.failClosed.test.ts` (5 tests). The three
+fabrication controls were observed **RED** before the fix (synthetic
+`primary concept related to…` question, synthetic one-item quiz array, and
+`Offline … prepared for` prose) and **GREEN** after; the two prefetch-promotion
+controls pass. Related flow suites stay green (6 files / 27 tests). Gate:
+typecheck 0, lint 0 errors / 152 warnings, **155 files / 830 tests**, boundaries
+0, ai-boundary PASS, i18n PASS, cycles 0 errors / 6 documented orphans, QA all
+systems, export PASS, entry 441,256 / 450,000 B gzip, secret guards PASS.
+Evidence: `docs/evidence/2026-12-08-b7-synthetic-fallback-removal.md`.
+
+Source + test proven locally; no DB or deployment change. Hosted quiz-write
+(B10) and on-device verification remain owner-gated.
+
 ## [1.20.1] — 2026-12-08
 
 Patch release from real-browser verification of v1.20.0, plus the completion of

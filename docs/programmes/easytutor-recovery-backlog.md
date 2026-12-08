@@ -16,7 +16,7 @@
 | B4 | SWE packs, lessons, drills | Not started, precedent exists | B2, B3 |
 | B5 | SWE picker→roadmap→quiz wiring | Not started, precedent exists | B2–B4 |
 | B6 | `project_submissions` + RLS + UI | Missing, new slice | B1 |
-| B7 | Remove executor fallbacks | Spec written, code confirmed | None (P0 first) |
+| B7 | Remove executor fallbacks | **DONE (v1.20.2)** — fallbacks deleted, prefetch gated; red→green + full gate | — |
 | B8 | Legacy `.from()` → facade | Not started, 3 call sites | None |
 | B9 | Offline-cache caller wiring | Unconfirmed, needs trace | None |
 | B10 | Hosted proof + live URL + device | Canonical data done; quiz-write + device still blocked, owner-gated | B1, B7 |

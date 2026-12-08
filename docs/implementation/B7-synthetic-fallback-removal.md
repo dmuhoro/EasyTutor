@@ -1,6 +1,7 @@
 # B7 — Synthetic Fallback Removal in `pipelineExecutor.ts` (spec, no execution)
 
-**Status:** SPEC ONLY — no source modified. Awaits approval.
+**Status:** IMPLEMENTED — shipped in v1.20.2 (2026-12-08). Red→green controls,
+full gate and evidence: [`docs/evidence/2026-12-08-b7-synthetic-fallback-removal.md`](../evidence/2026-12-08-b7-synthetic-fallback-removal.md).
 **Scope:** `src/intelligence/pipelines/pipelineExecutor.ts` (`:14-22` kinds, `:117-243` execute, `:245-270` fallbacks).
 
 ## 1. Problem statement
