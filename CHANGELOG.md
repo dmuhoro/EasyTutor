@@ -1,3 +1,62 @@
+## [1.20.1] — 2026-12-08
+
+Patch release from real-browser verification of v1.20.0, plus the completion of
+the B1 hosted canonical-data verification. Two web-only defects were found and
+fixed; the automotive path, persisted quiz and local ingestion are now proven in
+a browser against a real database, and the hosted canonical data is
+production-confirmed.
+
+### Fixed
+
+- **Web file picker did not open.** `screens/tabs/library.tsx` created a
+  detached `<input type="file">` and clicked it; a detached input does not
+  surface the chooser, so "Upload a local file" was a silent no-op on web.
+  The input is now attached hidden and disposed on change/cancel. This makes
+  the README's on-device web import claim true.
+- **Sheet controls were unclickable.** `components/Sheet.tsx`'s panel had no
+  `z-index`, so the `z-40` backdrop painted above it and swallowed taps. The
+  panel now carries `zIndex: 50`. Regression test:
+  `tests/components/sheetStacking.test.tsx` (observed failing with the fix
+  removed).
+
+### Verification (real browser + real database)
+
+New dev-only Playwright spec `tests/e2e/automotiveFlow.demo.spec.ts`
+(`npm run e2e:full`) drives the exported web build at 390 px against the local
+Supabase stack: real sign-up/RLS, real automotive navigation to a canonical
+`topicId`, a completed 15-question quiz read back from `quiz_sessions`
+(15/15, correct `subject_id`/`topic_id`) and `user_progress`, and a real PDF
+extracted in-browser into `USER_PRIVATE` `document_chunks` with no Storage
+upload. The `ai-proxy` HTTP boundary is stubbed (no local provider key); this is
+not a claim that a hosted model was called. Evidence:
+`docs/evidence/2026-12-07-web-verification-automotive.md`.
+
+Gate on the fixed tree: typecheck 0, lint 0 errors / 153 warnings, 154 files /
+825 tests, boundaries 0, ai-boundary PASS, i18n PASS, cycles 0, QA all systems,
+export PASS, entry 441,262 / 450,000 B gzip, secret guards PASS.
+
+### Corrected
+
+- The 1.20.0 note said the `20261206`/`20261207` migrations were not yet applied
+  to hosted. `supabase migration list --remote` shows `20261205/20261206/20261207`
+  applied on the production project. No migration was pushed by this release;
+  only the stale claim was corrected.
+
+### B1 hosted canonical data — production-confirmed (2026-12-08)
+
+Read-only verification against production `easytutor`
+(`iypolnvuwgdxzxviyxqr`): `subjects` **16** / `topics` **47** (all `UNI-AUTO-*`,
+level `university`; 0 `sd-*`), `legacy_subjects` 8 / `legacy_topics` 13; all five
+domain FKs reference canonical `subjects`/`topics`, not `legacy_*`. Counts read
+via the public-read REST policy with the publishable anon key shipped in the
+deployed bundle (no secret touched); FK definitions via owner read-only SQL.
+**No repair write was needed.** Hosted quiz-write proof still requires a
+production test user (owner-gated). Evidence:
+`docs/evidence/2026-12-07-b1-hosted-verification.md`.
+Product decision (D1): Software Engineering is canonically `UNI-SWE-*` in the
+`university` portal, cross-linked to the `knowledge_explorer` free-form rail; its
+seed is a separate future migration, not guessed here.
+
 ## [1.20.0] — 2026-12-07
 
 Automotive Engineering curriculum path, local document ingestion and
@@ -15,7 +74,8 @@ imports local `.txt/.md/.csv/.pdf/.docx` on-device into `USER_PRIVATE`; quiz
 generation grounds in the learner's own chunks with `Sources:` citations under
 a provenance gate (`private` content can never select the hosted rail).
 Structure-only seed (`20261206`) + legacy→canonical FK repoint (`20261207`)
-are committed but **not yet applied to hosted** (needs explicit consent).
+were committed with this release; both were later observed applied on hosted
+(see the 1.20.1 correction).
 Evidence: `docs/evidence/2026-12-06-automotive-layers-1-to-5.md`; spec:
 `sprints/sprint_106_automotive_curriculum.md`; build record:
 `sprints/sprint_107_automotive_layers_1_to_5.md`.

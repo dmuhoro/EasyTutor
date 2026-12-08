@@ -11,7 +11,7 @@ Claims are verified against the code and gates this session, not trusted from hi
 > **Readiness:** computed completeness, milestone scores and the next unblocked rows live in
 > [`docs/READINESS.md`](docs/READINESS.md), generated from `docs/readiness/register.json`. Percentages are deliberately not duplicated here.
 
-**Version:** 1.20.0 (release prep 2026-12-07 — tag and CI bound after push, see the release-binding note below. Previous: `v1.19.1` annotated tag object `179e0d1` peeled to product SHA `5b161c8`, non-draft release published, green CI run `47521571851` on that SHA; `v1.19.0` remains `88500c9` → `e074a8c`, `v1.18.0` and `v1.17.0` untouched) · **Expo SDK:** 57 · **React Native:** 0.86.3 · **React:** 19.2.3 ·
+**Version:** 1.20.1 (patch 2026-12-07 from web verification; tag and CI bound after push, see the release-binding notes below. Previous: `v1.20.0` → `92d853f`; `v1.19.1` annotated tag object `179e0d1` peeled to product SHA `5b161c8`; `v1.19.0` remains `88500c9` → `e074a8c`, `v1.18.0` and `v1.17.0` untouched) · **Expo SDK:** 57 · **React Native:** 0.86.3 · **React:** 19.2.3 ·
 **TypeScript:** 6.0.3 · **Last verified:** 2026-12-03 (remote: green `main` CI run `47057627482` on `e074a8c` — build, RLS matrix, real-stack e2e; local full gate on the same commit: typecheck 0, lint 0 errors / 0 warnings, 141 files / 768 tests, boundaries 0, cycles 0 errors / 6 documented orphans, both secret guards, QA all systems, web export, entry 447,930 / 450,000 B, login 675,656 / 733,000 B; previous remote verification 2026-11-30, green `main` CI run `46448632147` on final docs SHA `e4e548a`, preceded by `46445438455` on `03a44ca`, `v1.18.0` tag object `a6d3565` peeled to product SHA `7f21700` and non-draft release published, hosted migration constraint, production Vercel `dpl_4yPp4uxCMYvSBWZrABYC7rqu8Fc8` READY on `e4e548a`; historical full gate, 118 files / 622 tests, login 675,543 / 733,000 B; Sprint 85 C30/GT-15/E13-T1/E13-T2 `VERIFIED-IN-CI` on runs `45893123264` / `45894081399`, tag `v1.16.7` pushed and verified (annotated `22ffd0c69fb512da074a890213d905726a65b5fd`, peeled `85bb4b7389babe8504ef462564f7bd4437d38616`, docs merge main run `45895802210` success); Sprint 84 C36/GT-19/E14-T1/E14-T2 `VERIFIED-IN-CI` on runs `45881056821` / `45882269703`, tag `v1.16.6` pushed and verified; Sprint 83 C31/GT-16 `VERIFIED-IN-CI` on runs `45875822495` / `45876273379`, tag `v1.16.5` pushed and verified; Sprint 82 GT-06/E11-T1/E11-T2 `VERIFIED-IN-CI` on runs `45869512081` / `45870030054`, tag `v1.16.4` pushed and verified; Sprint 81 C22/E10-T2 `VERIFIED-IN-CI` on runs `45852268904` / `45852837904`, tag `v1.16.3` pushed and verified; earlier C03/C04 `VERIFIED-IN-CI` on pushed green run `45780554213` with red/green proof in `docs/evidence/C03-C04-real-screen.md` and `docs/evidence/sprint78-ci-proof.md`; E11 adapter spike locally green but rejected by three failed real-stack CI attempts on run `45775046681`, reverted with evidence in `docs/evidence/sprint77-e11-ci-rejected.md`; curriculum source-status real-screen proof in `docs/evidence/sprint76-curriculum-status-badge.md`; earlier E11 rejections in `docs/evidence/sprint59-mastery-unification-rejected.md` and `docs/evidence/sprint62-mastery-headroom-rejected.md` remain historical); earlier 2026-11-25 full gate run, due-review + actionable recommendation real-screen proofs in `docs/evidence/sprint60-spaced-repetition-surface.md` and `docs/evidence/sprint63-recommendation-surface.md`; earlier 2026-11-24 full gate run, secret-boundary verification
 and attached Android device in `docs/evidence/2026-11-24-verification-and-secret-boundaries.md`;
 release `v1.16.0`; Sprint 33 gate proof in `docs/evidence/2026-11-23-lighthouse-80.md`; Vercel
@@ -159,8 +159,10 @@ lint 0/0, 151 files / 818 tests, boundaries 0, QA all systems, export, entry
 [`sprints/sprint_107_automotive_layers_1_to_5.md`](sprints/sprint_107_automotive_layers_1_to_5.md);
 evidence:
 [`docs/evidence/2026-12-06-automotive-layers-1-to-5.md`](docs/evidence/2026-12-06-automotive-layers-1-to-5.md).
-Still open: hosted migration push (needs consent), hosted quiz-write proof
-(creds missing), on-device verification (device offline), Groq origin.
+Still open: hosted quiz-write proof (needs a production test user), on-device
+verification (device offline), Groq hosted origin. Hosted canonical data is now
+**production-confirmed** (2026-12-08): 16 subjects / 47 topics, canonical FKs,
+migrations `20261205/06/07` applied. See the B1 note below.
 
 **Sprint 110 aliveness — Steps 5–7 (2026-12-06, shipped in v1.20.0):** Settings shows a generated
 `Build {version} · {sha} · {date}` stamp (`scripts/build-info.mjs` →
@@ -174,10 +176,24 @@ gate green (typecheck 0, lint 0 errors, 153 files / 821 tests, boundaries 0,
 i18n PASS, secret guards PASS, QA all systems, export). Evidence:
 [`docs/evidence/2026-12-06-sprint110-aliveness.md`](docs/evidence/2026-12-06-sprint110-aliveness.md);
 spec: [`sprints/sprint_110_product_aliveness.md`](sprints/sprint_110_product_aliveness.md).
-Blocked at release: hosted seed/FK migration push needs explicit consent
-(Supabase CLI 3.4.0 is available on this host); on-device verification needs a
+Blocked at release: on-device verification needs a
 connected Android device (none attached); live-URL proof of the footer/chip
 needs the Vercel rebuild after push; login-route transfer figure re-runs in CI.
+The hosted seed/FK migrations were later observed applied on production
+(2026-12-07, `supabase migration list --remote`; not pushed by this session).
+
+**B1 hosted canonical data — production-confirmed (2026-12-08):** read-only
+verification against production `easytutor` (`iypolnvuwgdxzxviyxqr`):
+`supabase migration list --remote` shows `20261205/20261206/20261207` applied;
+public-read PostgREST counts return **`subjects` 16 / `topics` 47** (all
+`UNI-AUTO-*`, level `university`; 0 `sd-*`), `legacy_subjects` 8 /
+`legacy_topics` 13; owner SQL confirms all five domain FKs reference canonical
+`subjects`/`topics` (not `legacy_*`). **No repair write needed.** Hosted
+quiz-write proof still needs a production test user (owner-gated). Evidence:
+[`docs/evidence/2026-12-07-b1-hosted-verification.md`](docs/evidence/2026-12-07-b1-hosted-verification.md).
+Product decision (D1): Software Engineering is canonically `UNI-SWE-*` in the
+`university` portal, cross-linked to the `knowledge_explorer` free-form rail;
+its seed is a future migration, not guessed here.
 
 **Release binding — v1.20.0 (2026-12-07):** cut from `92d853f` (annotated tag
 object `e724752`, peeled `92d853f`) after a full local green gate (typecheck 0,
@@ -190,7 +206,8 @@ both were fixed (`1c170bb`, `3b2daa9`), and the tag was re-cut at `92d853f`
 before any consumer. A fresh-db reset now applies all migrations (16 subjects /
 47 topics, quiz/progress FKs on canonical tables). Contents: Automotive Layers
 1–5, the private-content provenance leak fix, Sprint 108 governance and Sprint
-110 aliveness. The hosted migrations remain unapplied pending explicit consent.
+110 aliveness. Hosted canonical data was later verified applied and populated
+(2026-12-08, see the B1 note above); this release pushed no migration.
 
 **Sprint 103 local verification (2026-12-02):** commit hooks passed typecheck,
 lint (0 errors / 114 warnings), and Vitest (135 files / 749 tests). The exported
