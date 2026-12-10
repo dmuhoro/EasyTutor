@@ -61,7 +61,16 @@ Targeted automotive spec alone: 4 passed (14.7 s).
 ## Honest classification
 
 - **Proven:** the fixture race and its source path; the fixed suite passes
-  locally against the real local stack (9/9).
-- **Not claimed:** a hosted/production e2e run. The v1.20.3 tag's CI run is the
+  locally against the real local stack (9/9 at the time).
+- **Rerun evidence:** rerunning the failed job on the *unchanged* `e54e7a0`
+  tree (`gh run rerun 48057326809 --failed`) **passed**, which confirms the red
+  job was non-deterministic (a race), not a product regression. The v1.20.3
+  fixture fix removes the race rather than relying on luck.
+- **v1.20.3 CI outcome:** run `48058637995` on `2342a42` was green on build and
+  the RLS matrix, and this onboarding fixture itself passed; it failed later on
+  a *different* transient — the boot-sync banner intercepting the quiz header
+  control. That second issue is fixed and proven in v1.20.4; see
+  `docs/evidence/2026-12-08-ci-automotive-boot-banner.md`.
+- **Not claimed:** a hosted/production e2e run. The latest tag's CI run is the
   remote gate and is recorded in `STATUS.md` once complete.
 - No product behaviour, database, migration, or secret was changed.

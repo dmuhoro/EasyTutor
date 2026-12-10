@@ -125,6 +125,27 @@ async function restWaitForProfile(id: string, timeoutMs = 15000): Promise<void> 
   throw new Error(`profile row for ${id} was not created within ${timeoutMs}ms`);
 }
 
+/**
+ * Clear the transient boot-sync banner if it is present.
+ *
+ * On a slow runner the app's bounded boot deadline fires before profile sync
+ * settles and paints a `z-50` region (`app/_layout.tsx:86-95`, `:356-370`) that
+ * can overlay top-of-screen controls (observed in CI run 48058637995). This
+ * uses the banner's own Retry affordance — the real recovery path — and then
+ * waits for it to disappear. It does not force-click through a blocking layer,
+ * so a genuinely stuck banner still fails the test.
+ */
+async function clearTransientSyncBanner(page: Page): Promise<void> {
+  const banner = page.getByRole('region', { name: /Using offline defaults/i }).first();
+  if ((await banner.count()) === 0) return;
+  if (!(await banner.isVisible().catch(() => false))) return;
+  // Click the banner's own Retry affordance (`t('retry')` -> "Retry"), which is
+  // the real recovery path; a failed retry re-labels the banner and fails the
+  // `toBeHidden` wait rather than being forced through.
+  await banner.getByText('Retry', { exact: true }).click();
+  await expect(banner).toBeHidden({ timeout: 20000 });
+}
+
 const counters = { bundleRewrites: 0, apiCalls: 0, routeFailures: 0, proxyCalls: 0, quizBatches: 0 };
 
 /** Stub ONLY the app -> ai-proxy boundary with deterministic, valid payloads. */
@@ -275,6 +296,9 @@ test.describe.serial('v1.20.0 web verification — automotive + persistence', ()
     expect(patched[0].onboarding_complete).toBe(true);
     await page.reload();
     await expect(page).not.toHaveURL(/\/onboarding/);
+    // A slow first boot can paint the bounded-sync banner over the header; use
+    // its Retry recovery before navigating so no later click is intercepted.
+    await clearTransientSyncBanner(page);
 
     await page.goto(`${APP_ORIGIN}/university`);
     await expect(page.getByText('School of Automotive Engineering', { exact: true })).toBeVisible();
@@ -298,7 +322,9 @@ test.describe.serial('v1.20.0 web verification — automotive + persistence', ()
 
   test('quiz completes and persists against the canonical topic', async () => {
     // The roadmap was generated through the proxy stub; the quiz entry point is
-    // the real screen button.
+    // the real screen button. Clear a transient boot banner first so the header
+    // control is reachable (CI run 48058637995 was blocked by it).
+    await clearTransientSyncBanner(page);
     await expect(page.getByText('Exams (Quiz)', { exact: true })).toBeVisible({ timeout: 30000 });
     await page.getByText('Exams (Quiz)', { exact: true }).click();
     await expect(page).toHaveURL(/\/university\/UNI-AUTO-ENGINE\/quiz/);
@@ -382,5 +408,30 @@ test.describe.serial('v1.20.0 web verification — automotive + persistence', ()
     expect(joined).toMatch(/thermostat regulates coolant flow/i);
     expect(chunks.every((c) => c.curriculum_scope === 'USER_PRIVATE')).toBe(true);
     expect(chunks.every((c) => c.taxonomy_scope === 'hs-physics')).toBe(true);
+  });
+
+  test('a boot-sync banner clears through its own Retry recovery', async () => {
+    // Regression control for CI run 48058637995: on a slow boot the app paints a
+    // `z-50` region (`app/_layout.tsx:356-370`) whose label ends in "Using
+    // offline defaults." and which can cover the roadmap header. Force the exact
+    // failure, assert the banner is really there, then recover through the same
+    // Retry affordance `clearTransientSyncBanner` uses and assert it disappears.
+    const profilePattern = `${SUPABASE_HTTPS}/rest/v1/profiles*`;
+    await page.route(profilePattern, async (route) => {
+      await route.fulfill({
+        status: 500,
+        contentType: 'application/json',
+        body: '{"message":"forced profile failure"}',
+      });
+    });
+    try {
+      await page.reload();
+      await expect(
+        page.getByRole('region', { name: /Using offline defaults/i }).first(),
+      ).toBeVisible({ timeout: 30000 });
+    } finally {
+      await page.unroute(profilePattern);
+    }
+    await clearTransientSyncBanner(page);
   });
 });

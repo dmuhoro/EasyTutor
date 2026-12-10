@@ -94,6 +94,16 @@ was observed **RED** without the Retry step and **GREEN** with it; local real
 stack is **10/10** e2e. Test tooling only — no product/DB change. Evidence:
 `docs/evidence/2026-12-08-ci-automotive-boot-banner.md`.
 
+**Release binding — v1.20.4 (2026-12-10, local, owner-push pending):** source
+version bumped to `1.20.4` on this tree (test-tooling patch only). Local gate
+on this patch: typecheck 0, lint 0 errors / 152 pre-existing warnings,
+**168 files / 900 tests**, boundaries 0, cycles 0 errors / 6 documented
+orphans, ai-boundary PASS, secret guards PASS. **Not released:** no tag pushed
+and no CI/Vercel run bound from this session (remote write is owner-gated;
+earlier session confirmed anonymous push denied). Owner must push `main` and
+the `v1.20.4` tag, then record the green CI run and production deployment here.
+Do not claim v1.20.4 is released until that remote proof exists.
+
 **Verification update (2026-12-08, B2 SWE taxonomy + seed):** the learner's
 Software Engineering corpus is a Layer-1 structure-only taxonomy + idempotent
 seed, mirroring the automotive Layer-1 pattern. `src/knowledge/taxonomies/swe.ts`
