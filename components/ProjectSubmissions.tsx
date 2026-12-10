@@ -174,7 +174,7 @@ export function ProjectSubmissions({ userId }: ProjectSubmissionsProps) {
                 className="bg-primary rounded-xl px-4 py-3 items-center"
               >
                 {isSaving ? (
-                  <ActivityIndicator color="#FFFFFF" />
+                  <ActivityIndicator color={COLORS.text.inverse} />
                 ) : (
                   <Text className="text-white font-dmsans-bold">{t('submitProject')}</Text>
                 )}
