@@ -11,6 +11,33 @@ Claims are verified against the code and gates this session, not trusted from hi
 > **Readiness:** computed completeness, milestone scores and the next unblocked rows live in
 > [`docs/READINESS.md`](docs/READINESS.md), generated from `docs/readiness/register.json`. Percentages are deliberately not duplicated here.
 
+**Latest published GitHub release (2026-12-08):** `v1.21.0`, tag commit
+`c21f3278915f26614ed6a4a869edcc8b57c908b6`. Its source `package.json` and
+`app.json` report `1.20.3`; CI run `48131714521` failed the raw-hex gate and a
+real-stack automotive test timeout. It is published, but not a green CI
+release.
+
+**Current release candidate:** `v1.21.1` (package/Expo `1.21.1`, Android
+version code `12101`). It is not released yet; candidate verification and the
+tagged APK workflow must pass before release claims are made.
+
+**Candidate verification update (2026-12-11, local):** `npm run typecheck`
+passed; focused document-extraction and boundary-root tests passed (3 files /
+16 tests); Android `:app:createBundleReleaseJsAndAssets` passed after the
+PDF.js web module was isolated from the native Hermes bundle. After an initial
+run under concurrent native build load recorded 6 test timeouts, the complete
+suite passed (175 files / 945 tests), and the QA runner passed. Lint passed
+with 0 errors / 152 existing warnings; web export and performance budget
+passed (gzip 444,493 / 450,000 B); architecture, AI, raw-hex, i18n, secrets,
+and dependency-cycle gates passed (0 cycle errors / 6 existing orphan
+warnings). Android `assembleRelease` passed and produced a 107 MB APK; it is
+an intermediate build whose generated in-app stamp names the base commit.
+Rebuild after the candidate commits to bind the stamp to the committed source.
+No push, tag, or `v1.21.1` GitHub release has been made.
+
+> The long Version/Branch summary immediately below is a historical snapshot
+> (last verified 2026-12-03); the release facts above supersede it.
+
 **Version:** 1.20.4 (patch 2026-12-08: deterministic e2e boot-banner recovery; previous 1.20.3 CI fixture patch 2026-12-08; previous 1.20.2 B7 patch 2026-12-08; previous 1.20.1 patch 2026-12-07 from web verification; tag and CI bound after push, see the release-binding notes below. Previous: `v1.20.0` → `92d853f`; `v1.19.1` annotated tag object `179e0d1` peeled to product SHA `5b161c8`; `v1.19.0` remains `88500c9` → `e074a8c`, `v1.18.0` and `v1.17.0` untouched) · **Expo SDK:** 57 · **React Native:** 0.86.3 · **React:** 19.2.3 ·
 **TypeScript:** 6.0.3 · **Last verified:** 2026-12-03 (remote: green `main` CI run `47057627482` on `e074a8c` — build, RLS matrix, real-stack e2e; local full gate on the same commit: typecheck 0, lint 0 errors / 0 warnings, 141 files / 768 tests, boundaries 0, cycles 0 errors / 6 documented orphans, both secret guards, QA all systems, web export, entry 447,930 / 450,000 B, login 675,656 / 733,000 B; previous remote verification 2026-11-30, green `main` CI run `46448632147` on final docs SHA `e4e548a`, preceded by `46445438455` on `03a44ca`, `v1.18.0` tag object `a6d3565` peeled to product SHA `7f21700` and non-draft release published, hosted migration constraint, production Vercel `dpl_4yPp4uxCMYvSBWZrABYC7rqu8Fc8` READY on `e4e548a`; historical full gate, 118 files / 622 tests, login 675,543 / 733,000 B; Sprint 85 C30/GT-15/E13-T1/E13-T2 `VERIFIED-IN-CI` on runs `45893123264` / `45894081399`, tag `v1.16.7` pushed and verified (annotated `22ffd0c69fb512da074a890213d905726a65b5fd`, peeled `85bb4b7389babe8504ef462564f7bd4437d38616`, docs merge main run `45895802210` success); Sprint 84 C36/GT-19/E14-T1/E14-T2 `VERIFIED-IN-CI` on runs `45881056821` / `45882269703`, tag `v1.16.6` pushed and verified; Sprint 83 C31/GT-16 `VERIFIED-IN-CI` on runs `45875822495` / `45876273379`, tag `v1.16.5` pushed and verified; Sprint 82 GT-06/E11-T1/E11-T2 `VERIFIED-IN-CI` on runs `45869512081` / `45870030054`, tag `v1.16.4` pushed and verified; Sprint 81 C22/E10-T2 `VERIFIED-IN-CI` on runs `45852268904` / `45852837904`, tag `v1.16.3` pushed and verified; earlier C03/C04 `VERIFIED-IN-CI` on pushed green run `45780554213` with red/green proof in `docs/evidence/C03-C04-real-screen.md` and `docs/evidence/sprint78-ci-proof.md`; E11 adapter spike locally green but rejected by three failed real-stack CI attempts on run `45775046681`, reverted with evidence in `docs/evidence/sprint77-e11-ci-rejected.md`; curriculum source-status real-screen proof in `docs/evidence/sprint76-curriculum-status-badge.md`; earlier E11 rejections in `docs/evidence/sprint59-mastery-unification-rejected.md` and `docs/evidence/sprint62-mastery-headroom-rejected.md` remain historical); earlier 2026-11-25 full gate run, due-review + actionable recommendation real-screen proofs in `docs/evidence/sprint60-spaced-repetition-surface.md` and `docs/evidence/sprint63-recommendation-surface.md`; earlier 2026-11-24 full gate run, secret-boundary verification
 and attached Android device in `docs/evidence/2026-11-24-verification-and-secret-boundaries.md`;
@@ -94,15 +121,64 @@ was observed **RED** without the Retry step and **GREEN** with it; local real
 stack is **10/10** e2e. Test tooling only — no product/DB change. Evidence:
 `docs/evidence/2026-12-08-ci-automotive-boot-banner.md`.
 
-**Release binding — v1.20.4 (2026-12-10, local, owner-push pending):** source
-version bumped to `1.20.4` on this tree (test-tooling patch only). Local gate
-on this patch: typecheck 0, lint 0 errors / 152 pre-existing warnings,
-**168 files / 900 tests**, boundaries 0, cycles 0 errors / 6 documented
-orphans, ai-boundary PASS, secret guards PASS. **Not released:** no tag pushed
-and no CI/Vercel run bound from this session (remote write is owner-gated;
-earlier session confirmed anonymous push denied). Owner must push `main` and
-the `v1.20.4` tag, then record the green CI run and production deployment here.
-Do not claim v1.20.4 is released until that remote proof exists.
+**v1.20.4 follow-up (2026-12-10):** the `v1.20.4` tag now points at
+`b597264243f7cf07d19539b78a55a7142ccc5eab`; CI run `48589279115` passed.
+No GitHub Release or Vercel deployment proof is recorded for this tag. The
+later-published GitHub release `v1.21.0` points at `c21f3278915f26614ed6a4a869edcc8b57c908b6`,
+whose package/app version is `1.20.3`; its CI run `48131714521` failed the
+raw-hex gate and a real-stack automotive test timeout. The `v1.21.1` candidate
+is tracked separately below and must not be described as released before its
+own tag, CI, and release are verified.
+
+**SWE solidification (2026-12-10):** (a) the hosted SWE seed is **verified
+read-only**: production counts show 12 `UNI-SWE-*` subjects and 36 topics.
+This confirms canonical seed rows only, not a hosted learner drill or quiz
+write. Evidence:
+`docs/evidence/2026-12-10-swe-hosted-seed-verification.md`. (b) One
+real-stack browser e2e for the SWE drill journey is written and registered
+(`tests/e2e/sweDrill.demo.spec.ts`, in `playwright.demo.config.js`
+`testMatch`): sign-up → `/swe/drill` → first recall challenge answered →
+`Correct` + concept note → second challenge → retention row read back.
+Typecheck 0, spec lint 0/0, hermetic suite unaffected (still 168/169 files,
+913/915; only the 2 environmental `boundary-roots` gates red). **Not executed**: local Supabase stack was unavailable (no Docker daemon)
+and a hosted learner-flow run is owner-gated (B10). Evidence:
+`docs/evidence/2026-12-10-swe-drill-e2e.md`. Uncommitted mechatronics
+Sprints A/B work is also in the tree, undocumented here pending its own
+binding.
+
+**Mechatronics Sprints C–F (2026-12-10, local, unpushed):** C wires
+`UNI-IMT-*` through the picker/roadmap/quiz chain (concat resolvers, real
+topicId, `imtDraftBadge` en/fr/sw, lazy route reuse, no engine change). D
+threads tier/domain metadata end-to-end (library selectors defaulting from
+the taxonomy unit, `lib/library.ts` + `governedImporter.ts` validation,
+JSONB-only, license/privacy unchanged, absent keys omitted). E adds pure
+tier-aware retrieval weighting (`weightChunksByTierAndDomain`, wired into
+both retrieval paths) plus the ADR-009 matrix proving tier-tagged private
+chunks never reach hosted. F carries the 4-node DAG in
+`learning_goals.data` (both save sites, re-validated on load), renders the
+path breadcrumb in the self-directed roadmap, and routes `KE-IND-*`
+explore cards to `/self-directed/roadmap` (SWE/other routes unchanged).
+Initial C–F binding gate after red cleanup (2026-12-10, before the later
+boundary-gate regression additions):
+`npm test` **174/174 files / 943/943 tests** (the 2 environmental
+boundary-roots reds in that run were subsequently made deterministic), typecheck 0, full lint 0 errors / 152
+warnings (baseline exact, zero new), boundaries PASS, ai-boundary PASS,
+no-raw-hex PASS (366 files), cycles 0 errors / 6 documented orphans,
+i18n PASS (86 screens), secrets PASS, QA all systems, build exit 0,
+perf:budget PASS (gzip 444,494 / 450,000 B, 45 route chunks; IMT taxonomy
+rides entry via constants exactly like SWE/automotive). Red cleanup: the
+one first-party hex hit uses the existing `COLORS.text.inverse` token;
+the vendored Mozilla PDF.js worker is explicitly excluded from the hex
+gate with its upstream named; `.cursor` is classified as editor config
+(parallels `.vscode`) — both gates still fail closed on fixtures plus a
+live hex probe. The e2e cache-assertion softening matches the real
+best-effort contract (`lib/quizProvider.ts` warn-and-continue). No
+DB/device proof on this host. Evidence:
+`docs/evidence/2026-12-10-mechatronics-cdef.md` (C–F verification) +
+`docs/evidence/2026-12-10-cde-binding-red-cleanup.md` (binding + red
+cleanup); build record `sprints/sprint_13x_mechatronics_bcdef.md`.
+No hosted mechatronics seed/write, physical-device, or production learner-flow
+proof is claimed; the candidate release binding is pending.
 
 **Verification update (2026-12-08, B2 SWE taxonomy + seed):** the learner's
 Software Engineering corpus is a Layer-1 structure-only taxonomy + idempotent

@@ -1,3 +1,76 @@
+## [Unreleased — v1.21.1 release candidate] — 2026-12-11
+
+The GitHub release `v1.21.0` remains the latest published release as of this
+candidate, but its source package/app metadata is `1.20.3` and its CI run
+`48131714521` failed the raw-hex gate and a real-stack automotive test timeout.
+The fixes and pending features below are being verified for `v1.21.1`; this
+candidate is **not published yet**.
+
+Android package metadata is aligned to `1.21.1` (version code `12101`). The
+new local helper and GitHub workflow build a debug-signed QA/sideload APK;
+this is not a Play Store signing or submission path. Release binding awaits
+the release gates, tag build, and published release.
+
+Candidate verification update: TypeScript validation passed; focused document
+extraction and boundary-root regressions passed (3 files / 16 tests). The
+Android Hermes bundle initially failed because pdf.js's web-only dynamic
+import reached Hermes; PDF.js is now isolated behind a platform-specific
+module, preserving web extraction and typed native refusal. The Android
+Hermes bundle then passed. After an initial concurrent run timed out, the
+complete suite passed (175 files / 945 tests) and the QA runner passed. Lint
+passed with 0 errors / 152 existing warnings; web export, performance budget,
+architecture, AI/design/i18n/security checks, and dependency-cycle audit
+passed (0 errors / 6 existing orphan warnings). `assembleRelease` succeeded
+and produced a 107 MB QA APK, but that intermediate build embeds the base
+commit in its generated build stamp. Rebuild after the candidate commits to
+bind the app stamp to the release-candidate source. No push, tag, or GitHub
+release is verified yet.
+
+## [Unreleased — Mechatronics Sprints C–F] — 2026-12-10
+
+C: `UNI-IMT-*` picker/roadmap/quiz wiring (disjoint concat resolvers, real
+`topicId` forwarded, `imtDraftBadge` en/fr/sw, lazy route reuse, no engine
+change). D: tier/domain metadata end-to-end — library Tier + Domain Node
+selectors (taxonomy-unit defaults, overrides reset per subject),
+`importPrivateNotes` and `governedImporter` validate both keys and stamp
+them JSONB-only; absent keys omitted, `--license-confirmed`/`USER_PRIVATE`
+unchanged. E: pure `weightChunksByTierAndDomain` (+0.1 default, clamped,
+stacked) wired into both retrieval paths; ADR-009 matrix proves tier-tagged
+private chunks resolve local_ollama/offline across all 16 conditions, never
+hosted. F: `industrialistDomainPath` (reuses `prerequisites.ts`) carried in
+`learning_goals.data` from both save sites and re-validated on load,
+breadcrumb rendered in the self-directed roadmap, `KE-IND-*` explore cards
+routed to `/self-directed/roadmap`. Gate: build exit 0, perf:budget PASS
+(gzip 444,494 / 450,000 B), typecheck 0, full lint 0/152 (baseline exact).
+Binding (same tree): `npm test` **174/174 / 943/943** — all pre-existing
+reds cleaned (first-party hex now uses `COLORS.text.inverse`; vendored
+Mozilla PDF.js worker explicitly excluded with upstream named; `.cursor`
+classified as editor config; both gates still fail closed on live
+probes). Evidence: `docs/evidence/2026-12-10-mechatronics-cdef.md` +
+`docs/evidence/2026-12-10-cde-binding-red-cleanup.md`; build record
+`sprints/sprint_13x_mechatronics_bcdef.md`.
+
+## [Unreleased — SWE drill e2e + hosted seed verification] — 2026-12-10
+
+New dev-only spec `tests/e2e/sweDrill.demo.spec.ts` (registered in
+`playwright.demo.config.js`): sign-up → `/swe/drill` → first recall
+challenge answered → `Correct` + concept note → second challenge →
+`learning_retention_profiles` row read back. Same harness contract as the
+automotive spec (bundle scheme rewrite only, ai-proxy stubbed, no secrets).
+Typecheck 0, spec lint clean, hermetic suite unaffected. **Not executed**:
+local stack down (no docker daemon) and hosted run owner-gated. The hosted
+SWE seed itself **is verified read-only**: 12 subjects and 36 topics were
+observed in production; this does not prove a learner drill or hosted quiz
+write. Evidence: `docs/evidence/2026-12-10-swe-hosted-seed-verification.md`,
+`docs/evidence/2026-12-10-swe-drill-e2e.md`.
+
+## [Unreleased — local Ollama generation proof] — 2026-12-10
+
+A real local `gemma2:2b` generation completed on the development machine.
+This proves only the local Ollama rail; it is not an in-app, hosted-provider,
+or Android-device verification. Evidence:
+`docs/evidence/2026-12-10-local-ollama-proof.md`.
+
 ## [Unreleased — SWE web verification] — 2026-12-08
 
 Local web verification (`docs/evidence/2026-12-08-swe-web-verification.md`):
@@ -7,7 +80,7 @@ bundle (`entry-d362d354…`, no SWE routes live yet). Live-URL SWE proof and
 the on-device walk remain open (owner push + Vercel rebuild; host-side `adb`
 visibility).
 
-## [1.20.4] — 2026-12-10
+## [1.20.4] — 2026-12-10 (tagged; no GitHub release)
 
 Patch release fixing the real-stack e2e transient exposed by CI run
 `48058637995` on `v1.20.3`. **Test tooling only** — no product code, guard,
@@ -40,10 +113,12 @@ database or migration changed.
   pre-existing warnings, **168 files / 900 tests**, boundaries 0, cycles 0
   errors / 6 documented orphans, ai-boundary PASS, secret guards PASS.
 - Evidence: `docs/evidence/2026-12-08-ci-automotive-boot-banner.md`.
-- **Release binding pending (owner action):** no tag pushed and no CI/Vercel
-  run bound from this session. Owner must push `main` + `v1.20.4` tag and
-  record green CI/Vercel proof. v1.20.3 remains the last remotely-bound
-  product release state until then.
+- **Release binding:** tag `v1.20.4` now points at `b597264`; CI run
+  `48589279115` passed. No GitHub Release was published for this tag, and
+  this does not establish a Vercel or device proof. The later-published
+  `v1.21.0` tag is the latest GitHub Release but its source package/app
+  metadata is `1.20.3`; its CI run `48131714521` failed. See the candidate
+  section above for the forthcoming `v1.21.1` binding.
 
 ## [Unreleased — SWE explorer cross-link] — 2026-12-08
 
