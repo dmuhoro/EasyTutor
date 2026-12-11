@@ -1,0 +1,1 @@
+fixture for editor-only root classification

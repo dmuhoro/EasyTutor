@@ -22,6 +22,9 @@ const ALLOWED_TOKEN_FILES = new Set([
   ...REQUIRED_TOKEN_FILES,
   'src/design/legacyPalette.ts',
 ]);
+const VENDORED_FILES = new Set([
+  'public/pdf.worker.min.mjs', // Mozilla PDF.js worker bundle; not authored source.
+]);
 const HEX = /#[0-9a-fA-F]{3,8}\b/g;
 
 function sourceFiles() {
@@ -58,6 +61,7 @@ const violations = [];
 for (const file of files) {
   const rel = path.relative(ROOT, file).split(path.sep).join('/');
   if (ALLOWED_TOKEN_FILES.has(rel)) continue;
+  if (VENDORED_FILES.has(rel)) continue;
   const lines = fs.readFileSync(file, 'utf8').split('\n');
   lines.forEach((line, index) => {
     for (const match of line.matchAll(HEX)) {

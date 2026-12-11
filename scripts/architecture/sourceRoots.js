@@ -29,6 +29,7 @@ const SCANNED_DIRS = Object.freeze([
 const EXCLUDED_DIRS = Object.freeze({
   '.agents': 'agent configuration, not shipped source',
   '.aws': 'execution-environment credentials/configuration, not shipped source; never scanned or read',
+  '.cursor': 'editor configuration, not shipped source',
   '.eden': 'environment/runtime metadata, not shipped source',
   '.expo': 'generated Expo output',
   '.git': 'version-control metadata',
