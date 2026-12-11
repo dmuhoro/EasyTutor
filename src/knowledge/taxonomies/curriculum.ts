@@ -5,6 +5,7 @@
  */
 import { AUTOMOTIVE_SCHOOL } from './automotive';
 import { SWE_SCHOOL } from './swe';
+import { IMT_SCHOOL, IND_DOMAIN } from './mechatronics';
 
 export const CANONICAL_CURRICULUM = {
   HIGH_SCHOOL: {
@@ -56,7 +57,10 @@ export const CANONICAL_CURRICULUM = {
       // Sprint 113: the learner's Software Engineering corpus, modelled as a
       // school in the existing University portal. Structure only (see
       // `swe.ts`); no copyrighted text lives here.
-      SWE_SCHOOL
+      SWE_SCHOOL,
+      // Sprint A (mechatronics track): diploma + degree units as a school in
+      // the University portal. Structure only (see `mechatronics.ts`).
+      IMT_SCHOOL
     ]
   },
 
@@ -68,7 +72,10 @@ export const CANONICAL_CURRICULUM = {
         paths: [
           { id: 'KE-PATH-ML', title: 'Machine Learning Masterclass' }
         ]
-      }
+      },
+      // Sprint A (mechatronics track): postgrad units as a domain.
+      // Structure only (see `mechatronics.ts`).
+      IND_DOMAIN
     ]
   }
 };

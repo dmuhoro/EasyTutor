@@ -10,6 +10,7 @@ import { useRoadmapStore } from '../../../store/roadmapStore';
 import * as Haptics from '../../../lib/haptics';
 import { automotiveTopics, automotiveUnitFor } from '../../../src/knowledge/taxonomies/automotive';
 import { sweTopics, sweUnitFor } from '../../../src/knowledge/taxonomies/swe';
+import { mechatronicsTopics, mechatronicsUnitFor } from '../../../src/knowledge/taxonomies/mechatronics';
 
 /**
  * University module (topic) picker.
@@ -31,14 +32,17 @@ export default function UniversityCourseTopics() {
   const courseTitle =
     typeof params.courseTitle === 'string'
       ? params.courseTitle
-      : (automotiveUnitFor(course)?.title ?? sweUnitFor(course)?.title ?? '');
+      : (automotiveUnitFor(course)?.title ?? sweUnitFor(course)?.title ?? mechatronicsUnitFor(course)?.title ?? '');
 
   // Sprint 114 (B5): automotive and SWE resolvers are disjoint by subject-id
   // prefix (`UNI-AUTO-*` vs `UNI-SWE-*`), so concatenation serves both
-  // schools without a branch that could silently drop one.
+  // schools without a branch that could silently drop one. Sprint C extends
+  // the same rule to mechatronics (`UNI-IMT-*`): three disjoint resolvers,
+  // concatenated, still no branch. Only taxonomy + UI imports here — no
+  // engine, no DB — so this picker stays lazy-loadable.
   const topics = useMemo<TopicData[]>(
     () =>
-      [...automotiveTopics(course), ...sweTopics(course)].map((topic) => ({
+      [...automotiveTopics(course), ...sweTopics(course), ...mechatronicsTopics(course)].map((topic) => ({
         id: topic.id,
         subject_id: topic.subject_id,
         title: topic.title,
@@ -78,6 +82,11 @@ export default function UniversityCourseTopics() {
             {sweUnitFor(course) && (
               <Text className="text-warning text-[9px] font-syne uppercase tracking-widest mt-1">
                 {t('sweDraftBadge')}
+              </Text>
+            )}
+            {mechatronicsUnitFor(course) && (
+              <Text className="text-warning text-[9px] font-syne uppercase tracking-widest mt-1">
+                {t('imtDraftBadge')}
               </Text>
             )}
           </View>

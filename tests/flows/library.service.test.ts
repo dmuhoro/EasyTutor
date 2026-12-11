@@ -98,4 +98,45 @@ describe('private library service', () => {
       text: 'Friction resists motion.',
     })).resolves.toEqual(partial);
   });
+
+  it('stamps tier and domain node into chunk metadata when provided (Sprint D)', async () => {
+    await importPrivateNotes({
+      userId: 'user-1',
+      portalType: 'university',
+      subjectId: 'UNI-IMT-DIP-PLC',
+      title: 'PLC notes',
+      text: 'Ladder logic seals in.',
+      tier: 'diploma',
+      domainNode: 'factory_ops',
+    });
+
+    expect(mocks.storeChunks).toHaveBeenCalledWith(expect.objectContaining({
+      chunks: [expect.objectContaining({
+        content: 'Ladder logic seals in.',
+        metadata: { source: 'PLC notes', tier: 'diploma', domainNode: 'factory_ops' },
+      })],
+    }));
+  });
+
+  it('fails closed on unknown tier or domain node keys (Sprint D)', async () => {
+    await expect(importPrivateNotes({
+      userId: 'user-1',
+      portalType: 'university',
+      subjectId: 'UNI-IMT-DIP-PLC',
+      title: 'PLC notes',
+      text: 'Ladder logic seals in.',
+      tier: 'masters' as 'diploma',
+    })).rejects.toThrow(/Unknown mechatronics tier/);
+
+    await expect(importPrivateNotes({
+      userId: 'user-1',
+      portalType: 'university',
+      subjectId: 'UNI-IMT-DIP-PLC',
+      title: 'PLC notes',
+      text: 'Ladder logic seals in.',
+      domainNode: 'engine_room' as 'factory_ops',
+    })).rejects.toThrow(/Unknown industrial domain node/);
+
+    expect(mocks.storeChunks).not.toHaveBeenCalled();
+  });
 });

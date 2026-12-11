@@ -1,6 +1,7 @@
 import { PortalType } from "../../types/canonical";
 import { AUTOMOTIVE_SCHOOL } from './automotive';
 import { SWE_SCHOOL } from './swe';
+import { IMT_SCHOOL } from './mechatronics';
 
 /**
  * KNOWLEDGE TAXONOMY REGISTRY
@@ -248,15 +249,19 @@ export const TAXONOMIES: TaxonomyRegistry = {
       // Sprint 106: shared automotive structure (same source as the UI registry).
       AUTOMOTIVE_SCHOOL,
       // Sprint 113: shared SWE structure (same source as the UI registry).
-      SWE_SCHOOL
+      SWE_SCHOOL,
+      // Sprint A (mechatronics track): shared IMT structure (same source).
+      IMT_SCHOOL
     ]
   },
-  
+
   knowledge_explorer: {
     domains: [
       { id: 'KE-TECH', title: 'Technology' },
       { id: 'KE-BUSINESS', title: 'Business' },
-      { id: 'KE-CREATIVE', title: 'Creative Arts' }
+      { id: 'KE-CREATIVE', title: 'Creative Arts' },
+      // Sprint A (mechatronics track): postgrad industrial domain.
+      { id: 'KE-IND', title: 'Industrial Mechatronics' }
     ]
   }
 };

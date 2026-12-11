@@ -32,6 +32,14 @@ export default function ExploreLibrary() {
           router.push({ pathname: '/swe/drill', params: { subjectId: item.id } });
           return;
         }
+        // Sprint F: postgrad industrial units (KE-IND-*) enter the existing
+        // self-directed mission flow. The card carries the unit title, so the
+        // roadmap topic resolves the unit and its 4-node DAG path round-trips
+        // through the goal row's data. No new portal, table, or engine.
+        if (item.id.startsWith('KE-IND-')) {
+          router.push({ pathname: '/self-directed/roadmap', params: { topic: item.name } });
+          return;
+        }
         router.push({ pathname: '/study', params: { subjectId: item.id } });
       }}
       className="bg-legacy-night-surface rounded-[28px] p-6 mb-4 border border-legacy-night-border flex-row items-center"

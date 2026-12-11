@@ -1,5 +1,10 @@
 import { generateEmbedding } from './embeddings';
-import { rankAndFilterChunks, RetrievalChunk } from './retrieval/ranking';
+import {
+  rankAndFilterChunks,
+  weightChunksByTierAndDomain,
+  type RetrievalChunk,
+  type TierDomainBoost,
+} from './retrieval/ranking';
 import {
   Database,
   assertRetrievalContext,
@@ -72,7 +77,7 @@ export const getAvailableChapters = async (
 export const retrieveRelevantChunks = async (
   query: string,
   context: GovernedRetrievalContext,
-  options: { minSimilarity?: number; maxChunks?: number } = {}
+  options: { minSimilarity?: number; maxChunks?: number; boost?: TierDomainBoost } = {}
 ): Promise<RetrievalChunk[]> => {
   const retrievalContext = assertRetrievalContext(context);
   const policy = buildRetrievalPolicy(retrievalContext, options);
@@ -108,7 +113,11 @@ export const retrieveRelevantChunks = async (
         metadata: row.metadata
       }));
 
-      const results = rankAndFilterChunks(rawChunks, options.minSimilarity, options.maxChunks);
+      const results = rankAndFilterChunks(
+        weightChunksByTierAndDomain(rawChunks, options.boost),
+        options.minSimilarity,
+        options.maxChunks,
+      );
       return results;
     }
 
@@ -142,7 +151,11 @@ export const retrieveRelevantChunks = async (
       metadata: row.metadata
     }));
 
-    const results = rankAndFilterChunks(rawChunks, options.minSimilarity, options.maxChunks);
+    const results = rankAndFilterChunks(
+      weightChunksByTierAndDomain(rawChunks, options.boost),
+      options.minSimilarity,
+      options.maxChunks,
+    );
     return results;
 
   } catch (err) {

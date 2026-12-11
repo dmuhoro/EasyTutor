@@ -8,6 +8,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { CANONICAL_CURRICULUM } from '../../src/knowledge/taxonomies/curriculum';
 import { AUTOMOTIVE_SCHOOL_ID, automotiveUnitFor } from '../../src/knowledge/taxonomies/automotive';
 import { SWE_SCHOOL_ID, sweUnitFor } from '../../src/knowledge/taxonomies/swe';
+import { IMT_SCHOOL_ID, mechatronicsUnitFor } from '../../src/knowledge/taxonomies/mechatronics';
 import { PortalHeader } from '../../components/PortalHeader';
 import { BlurView } from 'expo-blur';
 import { ensureStyleInterop } from '../../lib/nativewindInterop';
@@ -54,6 +55,13 @@ export default function SchoolDetailsScreen() {
               </Text>
             </View>
           )}
+          {school.id === IMT_SCHOOL_ID && (
+            <View className="mt-3 self-start rounded-full border border-warning/30 bg-warning/10 px-3 py-1">
+              <Text className="text-warning text-[10px] font-syne uppercase tracking-widest">
+                {t('imtDraftBadge')}
+              </Text>
+            </View>
+          )}
         </View>
 
         {school.departments.map((dept) => (
@@ -69,7 +77,7 @@ export default function SchoolDetailsScreen() {
                     <TouchableOpacity
                       key={course.id}
                       onPress={() => router.push(
-                        automotiveUnitFor(course.id) || sweUnitFor(course.id)
+                        automotiveUnitFor(course.id) || sweUnitFor(course.id) || mechatronicsUnitFor(course.id)
                           ? {
                               pathname: '/university/[course]/topics',
                               params: { course: course.id, courseTitle: course.title }

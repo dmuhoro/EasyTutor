@@ -10,6 +10,31 @@ import { resolveTopicIdOrThrow } from '../lib/resolveTopicId';
 import { portalFromMode, type LearningMode } from '../src/domain/learning/portal';
 import { stableHashId } from '../lib/stableId';
 import { getLearningPort } from './learningGateway';
+import {
+  industrialistDomainPath,
+  isDomainNodeId,
+  type DomainNodeId,
+} from '../src/domain/industrialist/graph';
+import {
+  isMechatronicsTier,
+  mechatronicsUnitForTitle,
+  type MechatronicsTier,
+} from '../src/knowledge/taxonomies/mechatronics';
+
+/**
+ * Sprint F: domain tags for an exact mechatronics unit title, else `{}`.
+ * Both learning-goal save sites spread this so progress syncs never strip
+ * the tags. Values are display-only; the load path re-validates them.
+ */
+const mechatronicsGoalTags = (topic: string): Record<string, unknown> => {
+  const unit = mechatronicsUnitForTitle(topic);
+  if (!unit) return {};
+  return {
+    tier: unit.tier,
+    domainNode: unit.domainNode,
+    domainPath: industrialistDomainPath(unit.domainNode),
+  };
+};
 
 export { portalFromMode };
 export type { LearningMode };
@@ -31,6 +56,15 @@ export interface CustomRoadmap {
   lastOpenedAt?: string;
   completionStatus?: 'not_started' | 'in_progress' | 'completed';
   profileId?: string | null;
+  /**
+   * Industrial domain tags (Sprint F). Present only when the goal topic is
+   * an exact mechatronics unit title; round-tripped through
+   * `learning_goals.data` so the existing self-directed screens can render
+   * the 4-node DAG path. Never access control — display only.
+   */
+  tier?: MechatronicsTier;
+  domainNode?: DomainNodeId;
+  domainPath?: DomainNodeId[];
 }
 
 interface RoadmapState {
@@ -275,6 +309,9 @@ export const useRoadmapStore = create<RoadmapState>()(
           // Polymath: free-form topics persist as a learning-goal identity row
           // (idempotent on user_id + topic). Never silently dropped; DB errors
           // surface to the caller (fail-closed), and the roadmap stays local.
+          // Sprint F: an exact mechatronics unit title additionally carries
+          // the tier/domain tags and the ordered 4-node DAG path in data
+          // (JSONB-only, display only — never access control).
           try {
             await port.saveLearningGoal({
               user_id: userId,
@@ -289,6 +326,7 @@ export const useRoadmapStore = create<RoadmapState>()(
                 lastOpenedAt: roadmap.lastOpenedAt,
                 completionStatus: roadmap.completionStatus,
                 checked_tasks: get().checkedTasks[roadmap.id] || {},
+                ...mechatronicsGoalTags(roadmap.topic),
               },
             });
           } catch (err) {
@@ -456,6 +494,12 @@ export const useRoadmapStore = create<RoadmapState>()(
             for (const goal of goals) {
               const data = goal.data as Record<string, unknown>;
               const id = stableHashId(goal.topic);
+              // Sprint F: re-validate stored domain tags (data is JSON from
+              // the DB — display only, never trusted for access control).
+              const loadedPath = Array.isArray(data.domainPath) &&
+                (data.domainPath as unknown[]).every(isDomainNodeId)
+                ? ([...(data.domainPath as DomainNodeId[])])
+                : undefined;
               goalRoadmaps.push({
                 id,
                 topic: goal.topic,
@@ -465,6 +509,9 @@ export const useRoadmapStore = create<RoadmapState>()(
                 createdAt: goal.created_at ?? new Date().toISOString(),
                 lastOpenedAt: data.last_opened_at as string | undefined,
                 completionStatus: (data.completion_status as CustomRoadmap['completionStatus']) ?? undefined,
+                tier: isMechatronicsTier(data.tier) ? data.tier : undefined,
+                domainNode: isDomainNodeId(data.domainNode) ? data.domainNode : undefined,
+                domainPath: loadedPath,
               });
               const rawChecked = data.checked_tasks as Record<string, string[]> | undefined;
               if (rawChecked) {
@@ -534,6 +581,7 @@ export const useRoadmapStore = create<RoadmapState>()(
                 lastOpenedAt: roadmap.lastOpenedAt,
                 completionStatus: roadmap.completionStatus,
                 checked_tasks: tasks,
+                ...mechatronicsGoalTags(roadmap.topic),
               },
             });
           } catch (err) {

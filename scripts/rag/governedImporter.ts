@@ -16,15 +16,25 @@
  * licence/rights basis and a named human reviewer.
  */
 import { storeChunks } from '../../lib/knowledge';
+import type { ChunkMetadata } from '../../lib/knowledge';
 import { stableHashId } from '../../lib/stableId';
 import { Database } from '../../src/infrastructure/database';
 import type { PortalType } from '../../src/types/canonical';
+import { isDomainNodeId, type DomainNodeId } from '../../src/domain/industrialist/graph';
+import { isMechatronicsTier, type MechatronicsTier } from '../../src/knowledge/taxonomies/mechatronics';
 
 export interface ImportedDocument {
   document: string;
   size_bytes: number;
   source_status: 'USER_PRIVATE';
   provenance: 'user_imported';
+  /**
+   * Optional mechatronics tier / domain-node tags (Sprint D). Validated
+   * against the shared unions and stamped into every chunk's metadata
+   * (JSONB-only). Absent keys are omitted, so pre-D plans are unchanged.
+   */
+  tier?: MechatronicsTier;
+  domainNode?: DomainNodeId;
   chunks: Array<{
     id: string;
     content: string;
@@ -64,12 +74,14 @@ function documentIdFor(plan: ImportPlan, doc: ImportedDocument): string {
 }
 
 /** Map plan chunks to the governed `storeChunks` input. Shared by both entry
- *  points so replacement writes exactly what a plain import would write. */
+ *  points so replacement writes exactly what a plain import would write.
+ *  Metadata is the shared `ChunkMetadata`: the industrial `domainNode`
+ *  accepted here is the one `DomainNodeId`, threaded from the plan when a
+ *  caller provides it (Sprint D threads the selector; until then it is
+ *  simply absent). */
 function buildChunks(plan: ImportPlan, doc: ImportedDocument, documentId: string) {
-  return doc.chunks.map((chunk) => ({
-    id: stableHashId(`${documentId}|${chunk.id}`),
-    content: chunk.content,
-    metadata: {
+  return doc.chunks.map((chunk) => {
+    const metadata: ChunkMetadata = {
       chunkIndex: chunk.index,
       sizeChars: chunk.size_chars,
       sourceDocument: doc.document,
@@ -78,8 +90,17 @@ function buildChunks(plan: ImportPlan, doc: ImportedDocument, documentId: string
       generatedAt: plan.generated_at,
       sourceStatus: doc.source_status,
       provenance: doc.provenance,
-    },
-  }));
+    };
+    // Sprint D: optional tier / domain-node tags, validated before writing.
+    // Absent keys stay absent — pre-D plans are byte-identical.
+    if (doc.tier !== undefined) metadata.tier = doc.tier;
+    if (doc.domainNode !== undefined) metadata.domainNode = doc.domainNode;
+    return {
+      id: stableHashId(`${documentId}|${chunk.id}`),
+      content: chunk.content,
+      metadata,
+    };
+  });
 }
 
 function assertPlanWritable(plan: ImportPlan): void {
@@ -88,6 +109,20 @@ function assertPlanWritable(plan: ImportPlan): void {
   }
   if (plan.default_source_status !== 'USER_PRIVATE') {
     throw new Error('[GOVERNANCE ERROR] Import plan default source_status is not USER_PRIVATE; refusing to write.');
+  }
+}
+
+/**
+ * Fail closed on unknown tier / domain-node keys. Plans are JSON, so the
+ * shared TS unions alone cannot reject a bad key — an unvalidated tag
+ * would silently fork the taxonomy the retrieval weighting reads.
+ */
+function assertDocumentMetadata(doc: ImportedDocument): void {
+  if (doc.tier !== undefined && !isMechatronicsTier(doc.tier)) {
+    throw new Error(`[GOVERNANCE ERROR] Document "${doc.document}" has unknown mechatronics tier: ${String(doc.tier)}.`);
+  }
+  if (doc.domainNode !== undefined && !isDomainNodeId(doc.domainNode)) {
+    throw new Error(`[GOVERNANCE ERROR] Document "${doc.document}" has unknown industrial domain node: ${String(doc.domainNode)}.`);
   }
 }
 
@@ -107,6 +142,7 @@ export async function importDocumentPlan(
   userId: string,
 ): Promise<ImportResult> {
   assertPlanWritable(plan);
+  for (const doc of plan.documents) assertDocumentMetadata(doc);
 
   const errors: Array<{ document: string; error: string }> = [];
   let totalChunks = 0;
@@ -176,6 +212,7 @@ export async function replaceDocumentPlan(
   userId: string,
 ): Promise<ReplaceResult> {
   assertPlanWritable(plan);
+  for (const doc of plan.documents) assertDocumentMetadata(doc);
 
   if (plan.documents.length === 0) {
     throw new Error('[GOVERNANCE ERROR] Replacement plan has no documents; refusing to run.');

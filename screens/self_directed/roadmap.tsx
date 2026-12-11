@@ -148,6 +148,11 @@ export default function SelfDirectedRoadmap() {
           <View className="flex-1">
              <Text className="text-legacy-green500 font-bold font-syne text-[10px] uppercase tracking-widest mb-1">{t('be')}</Text>
              <Text className="text-white text-xl font-bold font-syne" numberOfLines={1}>{topic || 'Goal'}</Text>
+             {existingRoadmap?.domainPath && existingRoadmap.domainPath.length > 0 && (
+               <Text className="text-legacy-night-text-muted text-xs font-dmsans mt-1" numberOfLines={1}>
+                 {existingRoadmap.domainPath.join(' › ')}
+               </Text>
+             )}
           </View>
         </View>
         <View className="flex-row">

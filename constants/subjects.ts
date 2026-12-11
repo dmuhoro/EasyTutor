@@ -72,6 +72,27 @@ export const SUBJECTS: SubjectDef[] = [
   { id: 'UNI-SWE-CLOUD-GIT', name: 'Cloud and Git Workflows', level: 'university', icon: '☁️', description: 'SWE unit (DRAFT): Cloud and Git Workflows' },
   { id: 'UNI-SWE-SECURITY', name: 'Security', level: 'university', icon: '🔒', description: 'SWE unit (DRAFT): Security' },
   { id: 'UNI-SWE-PROJECTS-INTERVIEW', name: 'Projects and Interview Preparation', level: 'university', icon: '🎯', description: 'SWE unit (DRAFT): Projects and Interview Preparation' },
+  // Mechatronics track, Sprint A — School of Mechatronics (diploma + degree).
+  // Ids and names mirror src/knowledge/taxonomies/mechatronics.ts. Titles are
+  // factual index terms, never textbook prose.
+  { id: 'UNI-IMT-DIP-FOUNDATIONS', name: 'Mechatronics Foundations', level: 'university', icon: '🤖', description: 'IMT diploma unit (DRAFT): Mechatronics Foundations' },
+  { id: 'UNI-IMT-DIP-ELECTRICAL', name: 'Electrical Systems', level: 'university', icon: '⚡', description: 'IMT diploma unit (DRAFT): Electrical Systems' },
+  { id: 'UNI-IMT-DIP-ELECTRONICS', name: 'Electronics and Sensors', level: 'university', icon: '📟', description: 'IMT diploma unit (DRAFT): Electronics and Sensors' },
+  { id: 'UNI-IMT-DIP-MECHANICAL', name: 'Mechanical Fitting and Assembly', level: 'university', icon: '🔧', description: 'IMT diploma unit (DRAFT): Mechanical Fitting and Assembly' },
+  { id: 'UNI-IMT-DIP-PLC', name: 'PLC Control Systems', level: 'university', icon: '🕹️', description: 'IMT diploma unit (DRAFT): PLC Control Systems' },
+  { id: 'UNI-IMT-DIP-MAINTENANCE', name: 'Plant Maintenance Practice', level: 'university', icon: '🛠️', description: 'IMT diploma unit (DRAFT): Plant Maintenance Practice' },
+  { id: 'UNI-IMT-DIP-WORKSHOP', name: 'Workshop Technology and Safety', level: 'university', icon: '🏭', description: 'IMT diploma unit (DRAFT): Workshop Technology and Safety' },
+  { id: 'UNI-IMT-DEG-CONTROL', name: 'Control Engineering', level: 'university', icon: '🎛️', description: 'IMT degree unit (DRAFT): Control Engineering' },
+  { id: 'UNI-IMT-DEG-ROBOTICS', name: 'Robotics', level: 'university', icon: '🦾', description: 'IMT degree unit (DRAFT): Robotics' },
+  { id: 'UNI-IMT-DEG-EMBEDDED', name: 'Embedded Systems', level: 'university', icon: '💾', description: 'IMT degree unit (DRAFT): Embedded Systems' },
+  { id: 'UNI-IMT-DEG-AUTOMATION', name: 'Industrial Automation', level: 'university', icon: '🏗️', description: 'IMT degree unit (DRAFT): Industrial Automation' },
+  // Mechatronics postgrad units live in the knowledge-explorer portal, so
+  // their level is self_directed (portalFromMode: self_directed →
+  // knowledge_explorer), matching the KE-IND-* prefix classification.
+  { id: 'KE-IND-SMART-MFG', name: 'Smart Manufacturing', level: 'self_directed', icon: '🏭', description: 'IND postgrad unit (DRAFT): Smart Manufacturing' },
+  { id: 'KE-IND-IIOT', name: 'Industrial IoT Systems', level: 'self_directed', icon: '📡', description: 'IND postgrad unit (DRAFT): Industrial IoT Systems' },
+  { id: 'KE-IND-ADV-ROBOTICS', name: 'Advanced Robotics', level: 'self_directed', icon: '🦾', description: 'IND postgrad unit (DRAFT): Advanced Robotics' },
+  { id: 'KE-IND-ENTERPRISE', name: 'Enterprise Systems Integration', level: 'self_directed', icon: '🏢', description: 'IND postgrad unit (DRAFT): Enterprise Systems Integration' },
   // Self-Directed
   { id: 'sd-automotive',       name: 'Automotive Engineering', level: 'self_directed', icon: '🚗', description: 'Automotive systems and engineering' },
   { id: 'sd-german',           name: 'German (Deutsch)',       level: 'self_directed', icon: '🇩🇪', description: 'Self-directed German A1–B1, including automotive workshop vocabulary' },

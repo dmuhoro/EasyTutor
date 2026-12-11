@@ -14,6 +14,12 @@ import { useAuthStore } from '../../store/authStore';
 import { useRoadmapStore, portalFromMode } from '../../store/roadmapStore';
 import { useStudyStore } from '../../store/studyStore';
 import { SUBJECTS } from '../../lib/subjects';
+import { DOMAIN_NODES, type DomainNodeId } from '../../src/domain/industrialist/graph';
+import {
+  MECHATRONICS_TIERS,
+  mechatronicsUnitFor,
+  type MechatronicsTier,
+} from '../../src/knowledge/taxonomies/mechatronics';
 import { importPrivateNotes, listPrivateDocuments, type LibraryDocument } from '../../lib/library';
 import {
   DOCUMENT_PICKER_ACCEPT,
@@ -47,6 +53,21 @@ export default function LibraryTab() {
   const [title, setTitle] = useState('');
   const [sourceText, setSourceText] = useState('');
   const [subjectId, setSubjectId] = useState(selectedSubjectId ?? DEFAULT_SUBJECT_ID);
+  // Sprint D: tier / domain-node tags for mechatronics subjects. The
+  // deterministic default comes from the taxonomy unit itself; the learner
+  // may override either selector. Non-IMT subjects carry neither key, so
+  // their imports are byte-identical to pre-D behavior.
+  const imtUnit = mechatronicsUnitFor(subjectId);
+  const [tierOverride, setTierOverride] = useState<MechatronicsTier | undefined>(undefined);
+  const [domainOverride, setDomainOverride] = useState<DomainNodeId | undefined>(undefined);
+  const tier = tierOverride ?? imtUnit?.tier;
+  const domainNode = domainOverride ?? imtUnit?.domainNode;
+
+  const handleSelectSubject = useCallback((id: string) => {
+    setSubjectId(id);
+    setTierOverride(undefined);
+    setDomainOverride(undefined);
+  }, []);
   const [importing, setImporting] = useState(false);
   const [extracting, setExtracting] = useState(false);
   const [progress, setProgress] = useState<ImportProgress>({ processed: 0, total: 0 });
@@ -102,6 +123,8 @@ export default function LibraryTab() {
         subjectId,
         title,
         text: sourceText,
+        tier,
+        domainNode,
         onChunkProcessed: (processed, total) => setProgress({ processed, total }),
       });
 
@@ -321,7 +344,7 @@ export default function LibraryTab() {
                 {SUBJECTS.filter((subject) => subject.topics.length > 0).map((subject) => (
                   <TouchableOpacity
                     key={subject.id}
-                    onPress={() => setSubjectId(subject.id)}
+                    onPress={() => handleSelectSubject(subject.id)}
                     accessibilityRole="button"
                     accessibilityState={{ selected: subjectId === subject.id }}
                     className={`mr-2 min-h-[48px] justify-center rounded-full border px-4 ${
@@ -338,6 +361,60 @@ export default function LibraryTab() {
                   </TouchableOpacity>
                 ))}
               </ScrollView>
+
+              {imtUnit && (
+                <>
+                  <Text className="mb-2 text-sm font-dmsans-semibold text-text-primary">
+                    {t('libraryTier')}
+                  </Text>
+                  <ScrollView horizontal showsHorizontalScrollIndicator={false} className="mb-4">
+                    {MECHATRONICS_TIERS.map((tierOption) => (
+                      <TouchableOpacity
+                        key={tierOption}
+                        onPress={() => setTierOverride(tierOption)}
+                        accessibilityRole="button"
+                        accessibilityState={{ selected: tier === tierOption }}
+                        className={`mr-2 min-h-[48px] justify-center rounded-full border px-4 ${
+                          tier === tierOption
+                            ? 'border-primary bg-primary'
+                            : 'border-surface-border bg-surface-card'
+                        }`}
+                      >
+                        <Text className={`text-sm font-dmsans-medium ${
+                          tier === tierOption ? 'text-text-inverse' : 'text-text-primary'
+                        }`}>
+                          {tierOption}
+                        </Text>
+                      </TouchableOpacity>
+                    ))}
+                  </ScrollView>
+
+                  <Text className="mb-2 text-sm font-dmsans-semibold text-text-primary">
+                    {t('libraryDomainNode')}
+                  </Text>
+                  <ScrollView horizontal showsHorizontalScrollIndicator={false} className="mb-4">
+                    {DOMAIN_NODES.map((node) => (
+                      <TouchableOpacity
+                        key={node}
+                        onPress={() => setDomainOverride(node)}
+                        accessibilityRole="button"
+                        accessibilityState={{ selected: domainNode === node }}
+                        className={`mr-2 min-h-[48px] justify-center rounded-full border px-4 ${
+                          domainNode === node
+                            ? 'border-primary bg-primary'
+                            : 'border-surface-border bg-surface-card'
+                        }`}
+                      >
+                        <Text className={`text-sm font-dmsans-medium ${
+                          domainNode === node ? 'text-text-inverse' : 'text-text-primary'
+                        }`}>
+                          {node}
+                        </Text>
+                      </TouchableOpacity>
+                    ))}
+                  </ScrollView>
+                </>
+              )}
 
               <TextInput
                 value={title}

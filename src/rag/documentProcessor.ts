@@ -7,6 +7,7 @@
  * a written licence/rights basis and a named human reviewer.
  */
 import { createHash } from 'node:crypto';
+import type { ChunkMetadata } from '../../lib/knowledge';
 
 export interface ValidationIssue {
   code: string;
@@ -18,6 +19,11 @@ export interface DocumentChunk {
   content: string;
   index: number;
   size_chars: number;
+  /**
+   * Optional chunk metadata. Typed as the shared `ChunkMetadata` so the
+   * industrial `domainNode` is the one `DomainNodeId` — never a copy.
+   */
+  metadata?: ChunkMetadata;
 }
 
 export const MAX_DOCUMENT_BYTES = 1_048_576; // 1 MiB

@@ -297,4 +297,68 @@ describe('governed importer', () => {
       expect(mockSupabase.db.documents[0].portal_type).toBe(portal);
     }
   });
+
+  it('threads tier and domain node keys into every chunk metadata (Sprint D)', async () => {
+    const plan = makePlan({
+      documents: [
+        {
+          ...makePlan().documents[0],
+          tier: 'diploma',
+          domainNode: 'factory_ops',
+        },
+      ],
+    });
+    const result = await importDocumentPlan(plan, 'university', TEST_USER_ID);
+
+    expect(result.total_chunks).toBe(2);
+    expect(mockSupabase.db.document_chunks).toHaveLength(2);
+    for (const row of mockSupabase.db.document_chunks) {
+      expect(row.metadata.tier).toBe('diploma');
+      expect(row.metadata.domainNode).toBe('factory_ops');
+      // The license and privacy contract is unchanged by the new keys.
+      expect(row.metadata.sourceStatus).toBe('USER_PRIVATE');
+      expect(row.curriculum_scope).toBe('USER_PRIVATE');
+    }
+  });
+
+  it('omits tier and domain node keys when the plan carries none (Sprint D defaults)', async () => {
+    await importDocumentPlan(makePlan(), 'university', TEST_USER_ID);
+
+    for (const row of mockSupabase.db.document_chunks) {
+      expect('tier' in row.metadata).toBe(false);
+      expect('domainNode' in row.metadata).toBe(false);
+    }
+  });
+
+  it('refuses unknown tier or domain node keys before any write (Sprint D red)', async () => {
+    const badTier = makePlan({
+      documents: [{ ...makePlan().documents[0], tier: 'masters' as 'diploma' }],
+    });
+    await expect(importDocumentPlan(badTier, 'university', TEST_USER_ID)).rejects.toThrow(
+      /unknown mechatronics tier/,
+    );
+
+    mockSupabase.reset();
+    const badNode = makePlan({
+      documents: [{ ...makePlan().documents[0], domainNode: 'engine_room' as 'factory_ops' }],
+    });
+    await expect(importDocumentPlan(badNode, 'university', TEST_USER_ID)).rejects.toThrow(
+      /unknown industrial domain node/,
+    );
+
+    expect(mockSupabase.db.documents).toHaveLength(0);
+    expect(mockSupabase.db.document_chunks).toHaveLength(0);
+  });
+
+  it('still refuses an unlicensed plan that carries tier keys (license first, Sprint D)', async () => {
+    const plan = makePlan({
+      license_confirmed: false,
+      documents: [{ ...makePlan().documents[0], tier: 'diploma', domainNode: 'factory_ops' }],
+    });
+    await expect(importDocumentPlan(plan, 'university', TEST_USER_ID)).rejects.toThrow(
+      /not license-confirmed/,
+    );
+    expect(mockSupabase.db.documents).toHaveLength(0);
+    expect(mockSupabase.db.document_chunks).toHaveLength(0);
+  });
 });

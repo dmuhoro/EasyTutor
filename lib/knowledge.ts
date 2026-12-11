@@ -3,11 +3,23 @@ import { generateEmbedding } from './embeddings';
 import { stableHashId } from './stableId';
 import { PortalType } from '../src/types/canonical';
 import { portalNamespaceFor } from '../src/infrastructure/database/portalFilters';
+import type { DomainNodeId } from '../src/domain/industrialist/graph';
 
 export interface StoreChunksResult {
   stored: number;
   failed: number;
   total: number;
+}
+
+/**
+ * Per-chunk JSONB metadata. Open by construction (arbitrary import keys ride
+ * along via the index signature), but the industrial domain node is the ONE
+ * shared `DomainNodeId` from `src/domain/industrialist/graph.ts` — referenced
+ * here, never re-declared or translated — so a node rename fails the build
+ * instead of silently forking the taxonomy.
+ */
+export interface ChunkMetadata extends Record<string, unknown> {
+  domainNode?: DomainNodeId;
 }
 
 /** A single chunk to store. `id` is the deterministic chunk id (used for
@@ -16,7 +28,7 @@ export interface StoreChunksResult {
 export interface ChunkInput {
   id?: string;
   content: string;
-  metadata?: Record<string, unknown>;
+  metadata?: ChunkMetadata;
 }
 
 export interface StoreChunksOptions {

@@ -1,7 +1,9 @@
 import { Database } from '../src/infrastructure/database';
 import type { PortalType } from '../src/types/canonical';
-import type { StoreChunksResult } from './knowledge';
+import type { ChunkMetadata, StoreChunksResult } from './knowledge';
 import { stableHashId } from './stableId';
+import { isDomainNodeId, type DomainNodeId } from '../src/domain/industrialist/graph';
+import { isMechatronicsTier, type MechatronicsTier } from '../src/knowledge/taxonomies/mechatronics';
 
 export interface LibraryDocument {
   id: string;
@@ -64,6 +66,13 @@ export async function importPrivateNotes(input: {
   subjectId: string;
   title: string;
   text: string;
+  /**
+   * Optional mechatronics tier / domain-node tags (Sprint D). Validated
+   * against the shared unions and stamped into chunk metadata (JSONB-only).
+   * Absent keys are omitted, so pre-D imports are byte-identical.
+   */
+  tier?: MechatronicsTier;
+  domainNode?: DomainNodeId;
   onChunkProcessed?: (processed: number, total: number) => void;
 }): Promise<StoreChunksResult> {
   const title = input.title.trim();
@@ -72,6 +81,12 @@ export async function importPrivateNotes(input: {
   if (!title) throw new Error('Add a title for these notes.');
   if (!input.subjectId) throw new Error('Choose a subject for these notes.');
   if (!text) throw new Error('Paste some note text before importing.');
+  if (input.tier !== undefined && !isMechatronicsTier(input.tier)) {
+    throw new Error(`[GOVERNANCE ERROR] Unknown mechatronics tier: ${String(input.tier)}.`);
+  }
+  if (input.domainNode !== undefined && !isDomainNodeId(input.domainNode)) {
+    throw new Error(`[GOVERNANCE ERROR] Unknown industrial domain node: ${String(input.domainNode)}.`);
+  }
 
   // Importing notes is the only path that needs the chunker and the store.
   // Load them on demand so browsing the library does not pull the ingestion
@@ -81,9 +96,12 @@ export async function importPrivateNotes(input: {
     import('./knowledge'),
   ]);
 
+  const metadata: ChunkMetadata = { source: title };
+  if (input.tier !== undefined) metadata.tier = input.tier;
+  if (input.domainNode !== undefined) metadata.domainNode = input.domainNode;
   const chunks = chunkText(text).map((content) => ({
     content,
-    metadata: { source: title },
+    metadata,
   }));
   if (chunks.length === 0) throw new Error('No readable text was found to import.');
 
