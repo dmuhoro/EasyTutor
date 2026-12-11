@@ -157,6 +157,7 @@ async function installHarness(page: Page): Promise<void> {
 test.describe.serial('SWE drill journey — governed drill + persistence', () => {
   let context: BrowserContext;
   let page: Page;
+  let profileSyncCompleted = false;
   const email = `v120-swe-${Date.now()}@example.test`;
   const password = 'V120SwePassw0rd!2026';
   let userId = '';
@@ -169,6 +170,9 @@ test.describe.serial('SWE drill journey — governed drill + persistence', () =>
       serviceWorkers: 'block',
     });
     page = await context.newPage();
+    page.on('console', (message) => {
+      if (message.text() === '[PROFILE] Sync success') profileSyncCompleted = true;
+    });
     const cdp = await context.newCDPSession(page);
     await cdp.send('Network.setCacheDisabled', { cacheDisabled: true });
     await installHarness(page);
@@ -205,6 +209,7 @@ test.describe.serial('SWE drill journey — governed drill + persistence', () =>
     userId = signupBody.user?.id ?? '';
     expect(userId).toBeTruthy();
     await expect(page).toHaveURL(/\/onboarding/);
+    await expect.poll(() => profileSyncCompleted, { timeout: 15000 }).toBe(true);
   });
 
   test('drill answers the first recall challenge and advances', async () => {

@@ -221,6 +221,7 @@ async function installHarness(page: Page): Promise<void> {
 test.describe.serial('v1.20.0 web verification — automotive + persistence', () => {
   let context: BrowserContext;
   let page: Page;
+  let profileSyncCompleted = false;
   const email = `v120-auto-${Date.now()}@example.test`;
   const password = 'V120AutoPassw0rd!2026';
   let userId = '';
@@ -235,6 +236,9 @@ test.describe.serial('v1.20.0 web verification — automotive + persistence', ()
       serviceWorkers: 'block',
     });
     page = await context.newPage();
+    page.on('console', (message) => {
+      if (message.text() === '[PROFILE] Sync success') profileSyncCompleted = true;
+    });
     const cdp = await context.newCDPSession(page);
     await cdp.send('Network.setCacheDisabled', { cacheDisabled: true });
     await installHarness(page);
@@ -277,14 +281,15 @@ test.describe.serial('v1.20.0 web verification — automotive + persistence', ()
     expect(body.user?.id).toBeTruthy();
     userId = body.user.id;
     await expect(page).toHaveURL(/\/onboarding/);
+    await expect.poll(() => profileSyncCompleted, { timeout: 15000 }).toBe(true);
     expect(counters.bundleRewrites).toBeGreaterThan(0);
   });
 
   test('automotive school → unit → module picker carries a real topicId', async () => {
     // Onboarding is covered by the coreLoop demo. Here it is a fixture so this
     // spec stays focused on the automotive path and the write it produces.
-    // Wait for the app's async default-profile write before overriding it, so
-    // the late `onboarding_complete: false` cannot clobber this fixture.
+    // The sign-up test waits for profile bootstrap to finish before this
+    // fixture update; row visibility alone does not guarantee that.
     await restWaitForProfile(userId);
     const patched = await restUpsertProfile({
       id: userId,
