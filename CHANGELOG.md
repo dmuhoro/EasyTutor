@@ -21,9 +21,10 @@ complete suite passed (175 files / 945 tests) and the QA runner passed. Lint
 passed with 0 errors / 152 existing warnings; web export, performance budget,
 architecture, AI/design/i18n/security checks, and dependency-cycle audit
 passed (0 errors / 6 existing orphan warnings). `assembleRelease` succeeded
-and produced a 107 MB QA APK, but that intermediate build embeds the base
-commit in its generated build stamp. Rebuild after the candidate commits to
-bind the app stamp to the release-candidate source. No push, tag, or GitHub
+for committed source `ff53a42` and produced a 107 MB QA APK (version code
+`12101`); its SHA-256 is
+`14aeb9e540e50805123b1552fecefb7c2a868beaea5731153e8c7a4973a40a5b`. It is
+debug-signed for QA/sideloading only. No push, tag, remote CI, or GitHub
 release is verified yet.
 
 ## [Unreleased — Mechatronics Sprints C–F] — 2026-12-10

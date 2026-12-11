@@ -30,10 +30,12 @@ suite passed (175 files / 945 tests), and the QA runner passed. Lint passed
 with 0 errors / 152 existing warnings; web export and performance budget
 passed (gzip 444,493 / 450,000 B); architecture, AI, raw-hex, i18n, secrets,
 and dependency-cycle gates passed (0 cycle errors / 6 existing orphan
-warnings). Android `assembleRelease` passed and produced a 107 MB APK; it is
-an intermediate build whose generated in-app stamp names the base commit.
-Rebuild after the candidate commits to bind the stamp to the committed source.
-No push, tag, or `v1.21.1` GitHub release has been made.
+warnings). Android `assembleRelease` passed on source commit `ff53a42`.
+The 107 MB APK reports version `1.21.1`, Android code `12101`, and a debug
+signing certificate; SHA-256:
+`14aeb9e540e50805123b1552fecefb7c2a868beaea5731153e8c7a4973a40a5b`.
+This is a local QA/sideload build only. No push, tag, remote CI, or
+`v1.21.1` GitHub release has been made.
 
 > The long Version/Branch summary immediately below is a historical snapshot
 > (last verified 2026-12-03); the release facts above supersede it.
