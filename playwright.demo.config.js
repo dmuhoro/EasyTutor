@@ -10,12 +10,14 @@ const { defineConfig, devices } = require('@playwright/test');
  * - coreLoop.demo.spec.ts — sign-up → onboarding → setup wizard → a11y.
  * - automotiveFlow.demo.spec.ts — v1.20.0 verification: automotive path,
  *   persisted quiz against the canonical topic, and local PDF ingestion.
+ * - sweDrill.demo.spec.ts — SWE solidification: governed drill journey,
+ *   first recall challenge answered, retention row read back.
  *
  * Run after `npm run build`: npm run e2e:full
  */
 module.exports = defineConfig({
   testDir: './tests/e2e',
-  testMatch: ['coreLoop.demo.spec.ts', 'automotiveFlow.demo.spec.ts'],
+  testMatch: ['coreLoop.demo.spec.ts', 'automotiveFlow.demo.spec.ts', 'sweDrill.demo.spec.ts'],
   // A full sign-up -> onboard -> answer -> offline/online walkthrough is slower
   // than a unit test. This is a NEW suite; no existing test timeout is raised.
   timeout: 120000,
