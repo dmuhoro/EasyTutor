@@ -14,7 +14,8 @@ leave the in-memory onboarding state false.
 
 ## Acceptance criteria
 
-- Both sign-up walkthroughs wait for the app's successful profile-sync signal
-  before their fixture updates the profile.
-- The tests continue to verify the real persisted profile and post-reload route.
+- The automotive fixture waits for the app's successful profile-sync signal
+  before its service-role profile update.
+- The SWE walkthrough completes onboarding through the real UI and verifies
+  the persisted profile and post-reload route.
 - No production onboarding or database-governance behavior is changed.

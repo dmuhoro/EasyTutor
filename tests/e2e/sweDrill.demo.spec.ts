@@ -81,38 +81,12 @@ async function restGet(pathname: string): Promise<Json[]> {
   return res.json() as Promise<Json[]>;
 }
 
-async function restUpsertProfile(body: Json): Promise<Json[]> {
-  const res = await fetch(`${SUPABASE_HTTP}/rest/v1/profiles`, {
-    method: 'POST',
-    headers: {
-      apikey: SERVICE,
-      Authorization: `Bearer ${SERVICE}`,
-      'Content-Type': 'application/json',
-      Prefer: 'resolution=merge-duplicates,return=representation',
-    },
-    body: JSON.stringify([body]),
-  });
-  if (!res.ok) throw new Error(`UPSERT profiles -> ${res.status}: ${await res.text()}`);
-  return res.json() as Promise<Json[]>;
-}
-
 async function restDelete(pathname: string): Promise<void> {
   const res = await fetch(`${SUPABASE_HTTP}${pathname}`, {
     method: 'DELETE',
     headers: { apikey: SERVICE, Authorization: `Bearer ${SERVICE}` },
   });
   if (!res.ok) throw new Error(`DELETE ${pathname} -> ${res.status}`);
-}
-
-/** Wait until the app's own profile bootstrap has created the row. */
-async function restWaitForProfile(id: string, timeoutMs = 15000): Promise<void> {
-  const deadline = Date.now() + timeoutMs;
-  while (Date.now() < deadline) {
-    const rows = await restGet(`/rest/v1/profiles?id=eq.${id}&select=id`);
-    if (rows.length > 0) return;
-    await new Promise((resolve) => setTimeout(resolve, 150));
-  }
-  throw new Error(`profile row for ${id} was not created within ${timeoutMs}ms`);
 }
 
 /** Clear the transient boot-sync banner through its own Retry recovery. */
@@ -157,7 +131,6 @@ async function installHarness(page: Page): Promise<void> {
 test.describe.serial('SWE drill journey — governed drill + persistence', () => {
   let context: BrowserContext;
   let page: Page;
-  let profileSyncCompleted = false;
   const email = `v120-swe-${Date.now()}@example.test`;
   const password = 'V120SwePassw0rd!2026';
   let userId = '';
@@ -170,9 +143,6 @@ test.describe.serial('SWE drill journey — governed drill + persistence', () =>
       serviceWorkers: 'block',
     });
     page = await context.newPage();
-    page.on('console', (message) => {
-      if (message.text() === '[PROFILE] Sync success') profileSyncCompleted = true;
-    });
     const cdp = await context.newCDPSession(page);
     await cdp.send('Network.setCacheDisabled', { cacheDisabled: true });
     await installHarness(page);
@@ -209,23 +179,48 @@ test.describe.serial('SWE drill journey — governed drill + persistence', () =>
     userId = signupBody.user?.id ?? '';
     expect(userId).toBeTruthy();
     await expect(page).toHaveURL(/\/onboarding/);
-    await expect.poll(() => profileSyncCompleted, { timeout: 15000 }).toBe(true);
   });
 
   test('drill answers the first recall challenge and advances', async () => {
-    // Onboarding is covered by the coreLoop demo. Here it is a fixture so this
-    // spec stays focused on the drill and the write it produces.
-    await restWaitForProfile(userId);
-    const patched = await restUpsertProfile({
-      id: userId,
+    await expect(page.getByText('Choose your learning path')).toBeVisible();
+    await page.getByText('University / College', { exact: true }).click();
+    await page.getByText('Get Started', { exact: true }).click();
+    await expect(page).toHaveURL(/\/setup-wizard/);
+
+    await page.getByText('Kenya', { exact: true }).click();
+    await page.getByText('Continue', { exact: true }).last().click();
+    await expect(page.getByText('2 · Your level')).toBeVisible();
+    await page.getByText('Continue', { exact: true }).last().click();
+    await expect(page.getByText('3 · Curriculum track')).toBeVisible();
+    await page.getByText('Custom / Self-Directed', { exact: true }).click();
+    await page.getByText('Continue', { exact: true }).last().click();
+    await expect(page.getByText('4 · Goal & exam date')).toBeVisible();
+    await page.locator('textarea').first().fill('Practice software engineering fundamentals');
+    await page.locator('input[placeholder="Select a date"]').fill('2026-12-31');
+    await page.getByText('Continue', { exact: true }).last().click();
+    await expect(page.getByText('5 · Daily study time')).toBeVisible();
+    await page.getByText('Continue', { exact: true }).last().click();
+    await expect(page.getByText('6 · Language & data')).toBeVisible();
+    await page.getByText('Continue', { exact: true }).last().click();
+    await expect(page.getByText('7 · Review')).toBeVisible();
+    await page.getByText('Continue', { exact: true }).last().click();
+    await expect(page.getByText('Setup complete!')).toBeVisible();
+    await page.getByText('Start Learning', { exact: true }).click();
+    await expect(page).not.toHaveURL(/\/setup-wizard|\/onboarding/);
+
+    await expect.poll(async () => {
+      const rows = await restGet(
+        `/rest/v1/profiles?email=eq.${encodeURIComponent(email)}&select=email,learning_mode,onboarding_complete`,
+      );
+      return rows[0] ?? null;
+    }, { timeout: 15000 }).toMatchObject({
       email,
-      onboarding_complete: true,
       learning_mode: 'university',
+      onboarding_complete: true,
     });
-    expect(patched.length).toBe(1);
-    expect(patched[0].onboarding_complete).toBe(true);
+
     await page.reload();
-    await expect(page).not.toHaveURL(/\/onboarding/);
+    await expect(page).not.toHaveURL(/\/setup-wizard|\/onboarding/);
     await clearTransientSyncBanner(page);
 
     await page.goto(`${APP_ORIGIN}/swe/drill`);
