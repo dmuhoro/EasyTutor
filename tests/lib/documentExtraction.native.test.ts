@@ -8,6 +8,7 @@ import {
   DocumentExtractionError,
   extractDocumentText,
 } from '../../lib/documentExtraction';
+import { extractPdfText } from '../../lib/documentExtractionPdf.native';
 
 const pdfBytes = new TextEncoder().encode('%PDF-1.4\n%%EOF');
 
@@ -22,6 +23,10 @@ describe('document extraction on native — fail closed', () => {
     await expect(
       extractDocumentText({ name: 'notes.docx', bytes: new Uint8Array([1, 2, 3]) }),
     ).rejects.toBeInstanceOf(DocumentExtractionError);
+    await expect(extractPdfText(pdfBytes)).rejects.toMatchObject({
+      name: 'DocumentExtractionError',
+      code: 'native_unavailable',
+    });
   });
 
   it('still accepts plain text on native', async () => {

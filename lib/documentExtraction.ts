@@ -1,5 +1,11 @@
 import { Platform } from 'react-native';
 import { unzipSync } from 'fflate';
+import { DocumentExtractionError } from './documentExtractionErrors';
+import { extractPdfText } from './documentExtractionPdf';
+
+export { DocumentExtractionError } from './documentExtractionErrors';
+export { extractPdfText };
+export type { DocumentExtractionErrorCode } from './documentExtractionErrors';
 
 /**
  * Local document text extraction (Sprint 106 · Layer 4).
@@ -17,29 +23,12 @@ import { unzipSync } from 'fflate';
  *     never returns an empty string that would import an empty document.
  */
 
-export type DocumentExtractionErrorCode =
-  | 'unsupported_type'
-  | 'native_unavailable'
-  | 'empty_text'
-  | 'read_failed';
-
-export class DocumentExtractionError extends Error {
-  readonly code: DocumentExtractionErrorCode;
-
-  constructor(code: DocumentExtractionErrorCode, message: string) {
-    super(message);
-    this.name = 'DocumentExtractionError';
-    this.code = code;
-  }
-}
-
 /** Accept attribute for the web file picker. Native cannot read these files
  *  without a platform picker module (deferred; fail closed with paste). */
 export const DOCUMENT_PICKER_ACCEPT =
   '.txt,.md,.csv,.pdf,.docx,text/plain,text/markdown,text/csv,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 
 const TEXT_EXTENSIONS = new Set(['txt', 'md', 'csv']);
-const PDF_WORKER_PATH = '/pdf.worker.min.mjs';
 
 export const fileExtension = (name: string): string => {
   const dot = name.lastIndexOf('.');
@@ -98,58 +87,6 @@ export const extractDocxText = (bytes: Uint8Array): string => {
   }
 
   return runs.join('').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
-};
-
-type TextContentItem = { str?: string };
-
-/**
- * Extract text from a PDF with pdf.js. The library is loaded lazily so it never
- * enters the initial bundle. In the browser the worker is served from
- * `public/pdf.worker.min.mjs`; in Node (tests) pdf.js runs with its built-in
- * fake worker.
- */
-export const extractPdfText = async (bytes: Uint8Array): Promise<string> => {
-  let pdfjs: typeof import('pdfjs-dist/legacy/build/pdf.mjs');
-  try {
-    pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs');
-  } catch {
-    throw new DocumentExtractionError(
-      'read_failed',
-      'PDF extraction is unavailable in this build.',
-    );
-  }
-
-  if (Platform.OS === 'web' && typeof Worker !== 'undefined') {
-    pdfjs.GlobalWorkerOptions.workerSrc = PDF_WORKER_PATH;
-  }
-
-  const loadingTask = pdfjs.getDocument({
-    data: bytes,
-    useWorkerFetch: false,
-  });
-
-  try {
-    const doc = await loadingTask.promise;
-    const pages: string[] = [];
-    for (let pageNumber = 1; pageNumber <= doc.numPages; pageNumber += 1) {
-      const page = await doc.getPage(pageNumber);
-      const content = await page.getTextContent();
-      const text = content.items
-        .map((item) => (typeof (item as TextContentItem).str === 'string' ? (item as TextContentItem).str : ''))
-        .join(' ')
-        .replace(/\s+/g, ' ')
-        .trim();
-      if (text) pages.push(text);
-      page.cleanup();
-    }
-    await loadingTask.destroy();
-    return pages.join('\n\n');
-  } catch (error) {
-    if (__DEV__) {
-      console.error('[DOCUMENT EXTRACTION] pdf.js failed', error);
-    }
-    throw new DocumentExtractionError('read_failed', 'The PDF file could not be read.');
-  }
 };
 
 export interface ExtractDocumentInput {
