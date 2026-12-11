@@ -2,20 +2,17 @@
 
 ## Goal
 
-Make the automotive and SWE real-stack browser walkthroughs deterministic when
-they set `profiles.onboarding_complete` through the test harness.
+Make the automotive and SWE real-stack browser walkthroughs complete onboarding
+through the real UI and wait for the persisted profile before continuing.
 
 ## Finding
 
-The test waited until the default profile row existed, but row visibility does
-not prove that the app's asynchronous profile bootstrap has finished. The app
-can still complete its initial sync after the test's service-role update and
-leave the in-memory onboarding state false.
+The profile fixture shortcut could race asynchronous profile sync. CI also
+showed that checking only the URL after reload can pass before the home screen
+has finished booting, leaving later navigation on the startup progress state.
 
 ## Acceptance criteria
 
-- The automotive fixture waits for the app's successful profile-sync signal
-  before its service-role profile update.
-- The SWE walkthrough completes onboarding through the real UI and verifies
-  the persisted profile and post-reload route.
+- Both walkthroughs complete the seven-step wizard via the shared browser
+  helper, verify the governed profile write, and wait for Home after reload.
 - No production onboarding or database-governance behavior is changed.

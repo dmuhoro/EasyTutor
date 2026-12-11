@@ -26,6 +26,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
+import { completeOnboarding } from './completeOnboarding';
 
 const ROOT = path.resolve(__dirname, '../..');
 const APP_ORIGIN = process.env.E2E_APP_ORIGIN || 'http://127.0.0.1:3002';
@@ -82,47 +83,12 @@ async function restGet(pathname: string): Promise<Json[]> {
   return res.json() as Promise<Json[]>;
 }
 
-async function restUpsertProfile(body: Json): Promise<Json[]> {
-  const res = await fetch(`${SUPABASE_HTTP}/rest/v1/profiles`, {
-    method: 'POST',
-    headers: {
-      apikey: SERVICE,
-      Authorization: `Bearer ${SERVICE}`,
-      'Content-Type': 'application/json',
-      Prefer: 'resolution=merge-duplicates,return=representation',
-    },
-    body: JSON.stringify([body]),
-  });
-  if (!res.ok) throw new Error(`UPSERT profiles -> ${res.status}: ${await res.text()}`);
-  return res.json() as Promise<Json[]>;
-}
-
 async function restDelete(pathname: string): Promise<void> {
   const res = await fetch(`${SUPABASE_HTTP}${pathname}`, {
     method: 'DELETE',
     headers: { apikey: SERVICE, Authorization: `Bearer ${SERVICE}` },
   });
   if (!res.ok) throw new Error(`DELETE ${pathname} -> ${res.status}`);
-}
-
-/**
- * Wait until the app's own profile bootstrap has created the row.
- *
- * Test 1 leaves the onboarding screen mounted right after sign-up; the root
- * layout creates a default profile (`onboarding_complete: false`) asynchronously.
- * If this fixture upserts `true` first, that late default write can clobber it
- * and the reload lands back on /onboarding (observed in CI run 48057326809).
- * Waiting for the row first makes the fixture deterministic without changing
- * the assertion under test.
- */
-async function restWaitForProfile(id: string, timeoutMs = 15000): Promise<void> {
-  const deadline = Date.now() + timeoutMs;
-  while (Date.now() < deadline) {
-    const rows = await restGet(`/rest/v1/profiles?id=eq.${id}&select=id`);
-    if (rows.length > 0) return;
-    await new Promise((resolve) => setTimeout(resolve, 150));
-  }
-  throw new Error(`profile row for ${id} was not created within ${timeoutMs}ms`);
 }
 
 /**
@@ -221,7 +187,6 @@ async function installHarness(page: Page): Promise<void> {
 test.describe.serial('v1.20.0 web verification — automotive + persistence', () => {
   let context: BrowserContext;
   let page: Page;
-  let profileSyncCompleted = false;
   const email = `v120-auto-${Date.now()}@example.test`;
   const password = 'V120AutoPassw0rd!2026';
   let userId = '';
@@ -236,9 +201,6 @@ test.describe.serial('v1.20.0 web verification — automotive + persistence', ()
       serviceWorkers: 'block',
     });
     page = await context.newPage();
-    page.on('console', (message) => {
-      if (message.text() === '[PROFILE] Sync success') profileSyncCompleted = true;
-    });
     const cdp = await context.newCDPSession(page);
     await cdp.send('Network.setCacheDisabled', { cacheDisabled: true });
     await installHarness(page);
@@ -281,26 +243,30 @@ test.describe.serial('v1.20.0 web verification — automotive + persistence', ()
     expect(body.user?.id).toBeTruthy();
     userId = body.user.id;
     await expect(page).toHaveURL(/\/onboarding/);
-    await expect.poll(() => profileSyncCompleted, { timeout: 15000 }).toBe(true);
+    await expect(page.getByText('Choose your learning path')).toBeVisible();
     expect(counters.bundleRewrites).toBeGreaterThan(0);
   });
 
   test('automotive school → unit → module picker carries a real topicId', async () => {
-    // Onboarding is covered by the coreLoop demo. Here it is a fixture so this
-    // spec stays focused on the automotive path and the write it produces.
-    // The sign-up test waits for profile bootstrap to finish before this
-    // fixture update; row visibility alone does not guarantee that.
-    await restWaitForProfile(userId);
-    const patched = await restUpsertProfile({
-      id: userId,
-      email,
-      onboarding_complete: true,
-      learning_mode: 'university',
+    await completeOnboarding(page, {
+      learningPath: 'University / College',
+      learningLevel: 'University',
+      goal: 'Study automotive engineering systems',
     });
-    expect(patched.length).toBe(1);
-    expect(patched[0].onboarding_complete).toBe(true);
+
+    await expect.poll(async () => {
+      const rows = await restGet(
+        `/rest/v1/profiles?email=eq.${encodeURIComponent(email)}&select=email,learning_mode,onboarding_complete`,
+      );
+      return rows[0] ?? null;
+    }, { timeout: 15000 }).toMatchObject({
+      email,
+      learning_mode: 'university',
+      onboarding_complete: true,
+    });
+
     await page.reload();
-    await expect(page).not.toHaveURL(/\/onboarding/);
+    await expect(page.getByText('Flagship learning', { exact: true })).toBeVisible();
     // A slow first boot can paint the bounded-sync banner over the header; use
     // its Retry recovery before navigating so no later click is intercepted.
     await clearTransientSyncBanner(page);
