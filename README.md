@@ -15,7 +15,7 @@
 
 **Latest published GitHub release:** [`v1.21.0`](https://github.com/dmuhoro/EasyTutor/releases/tag/v1.21.0), published 2026-12-08 from commit `c21f3278915f26614ed6a4a869edcc8b57c908b6`. Its tag's `package.json` and `app.json` report `1.20.3`, and CI run `48131714521` failed the raw-hex gate and a real-stack automotive test timeout; it is published, but not a green CI release. The later `v1.20.4` tag points to `b597264` and its CI run `48589279115` passed, but no GitHub Release was published for it.
 
-**Next release candidate:** `v1.21.1` (package/Expo version `1.21.1`, Android version code `12101`). The local QA APK assembly passed; a final version-stamped rebuild, remote CI, tagged Android build, and GitHub release are still pending. This is not a published release. See [`STATUS.md`](STATUS.md) for live, partial, and blocked evidence.
+**Next release candidate:** `v1.21.1` (package/Expo version `1.21.1`, Android version code `12101`). A local, debug-signed QA APK was verified for source commit `ff53a42`; remote CI, the tagged Android build, and GitHub release remain pending. This is not a published release or Play Store package. See [`STATUS.md`](STATUS.md) for live, partial, and blocked evidence.
 
 **Previous Android preview:** [Download APK](https://expo.dev/artifacts/eas/pfetjd88ev51rvkroZBBvzlM5nhprZxHkI61DXn2_Hs.apk) · [build page](https://expo.dev/accounts/dmuhoro/projects/easytutor/builds/2bc96cd4-60fb-4f7b-ab50-7881785d29af). This signed preview predates v1.21.0 and is not the current build, a Play Store release, or physical-device proof. The v1.21.1 candidate's Android workflow produces a debug-signed QA/sideload APK, not a Play Store-signed package.
 
