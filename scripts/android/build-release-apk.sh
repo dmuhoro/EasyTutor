@@ -4,6 +4,9 @@ set -euo pipefail
 # Builds a sideloadable QA/release APK for the currently checked-out revision.
 # Prefers a local JDK 17 (Gradle/AGP toolchain requirement) without requiring
 # sudo. Does NOT print or embed secrets.
+#
+# Default ABI is arm64-v8a (the attached QA device). Set
+# ANDROID_ABIS=arm64-v8a,armeabi-v7a,x86,x86_64 for a universal build.
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$ROOT"
@@ -41,10 +44,14 @@ export PATH="$JAVA_HOME/bin:$PATH"
 echo "Using JDK: $JAVA_HOME"
 java -version 2>&1 | tail -2 || true
 
+# Stamp the Settings build line with this exact revision (gitignored output).
+node scripts/build-info.mjs
+
 CI=1 npx expo prebuild --platform android
 
 cd android
-./gradlew assembleRelease "$@"
+ANDROID_ABIS="${ANDROID_ABIS:-arm64-v8a}"
+./gradlew assembleRelease -PreactNativeArchitectures="$ANDROID_ABIS" "$@"
 
 APK="app/build/outputs/apk/release/app-release.apk"
 if [ -f "$APK" ]; then
