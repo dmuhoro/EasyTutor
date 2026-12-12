@@ -235,9 +235,10 @@ export default function RootLayout() {
     const appStateSubscription = AppState.addEventListener('change', handleAppStateChange);
 
     let authUnsubscribe: (() => void) | undefined;
+    let isActive = true;
     try {
       const client = getSupabaseClient();
-      const { data: { subscription } } = client.auth.onAuthStateChange(async (event, session) => {
+      const { data: { subscription } } = client.auth.onAuthStateChange((event, session) => {
         // Token refreshes are routine and must not re-arm the first-paint gate:
         // doing so unmounted the router on every refresh (see hasBootstrapped).
         if (event !== 'TOKEN_REFRESHED' && event !== 'SIGNED_OUT') {
@@ -246,11 +247,15 @@ export default function RootLayout() {
 
         if (session?.user?.id) {
           setSession(session);
-          setProgressUserId(session.user.id);
-          setRoadmapUserId(session.user.id);
-          await syncProfile();
-          
-          await awardLoginXP();
+          const userId = session.user.id;
+          setTimeout(() => {
+            if (!isActive || useAuthStore.getState().session?.user?.id !== userId) return;
+            setProgressUserId(userId);
+            setRoadmapUserId(userId);
+            void syncProfile()
+              .then(() => awardLoginXP())
+              .catch((err: unknown) => console.error('[AUTH] Post-login task failed', err));
+          }, 0);
         } else {
           setSession(null);
           setProgressUserId(null);
@@ -265,6 +270,7 @@ export default function RootLayout() {
     }
 
     return () => {
+      isActive = false;
       cancelIdleTask();
       appStateSubscription.remove();
       authUnsubscribe?.();
