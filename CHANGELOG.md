@@ -3,13 +3,14 @@
 The GitHub release `v1.21.0` remains the latest published release as of this
 candidate, but its source package/app metadata is `1.20.3` and its CI run
 `48131714521` failed the raw-hex gate and a real-stack automotive test timeout.
-The fixes and pending features below are being verified for `v1.21.1`; this
-candidate is **not published yet**.
+The `v1.21.1` source candidate has passed main CI run `48942304008` on commit
+`72956d7`; the tag-triggered Android APK build and GitHub release are still
+pending, so this candidate is **not published yet**.
 
 Android package metadata is aligned to `1.21.1` (version code `12101`). The
 new local helper and GitHub workflow build a debug-signed QA/sideload APK;
 this is not a Play Store signing or submission path. Release binding awaits
-the release gates, tag build, and published release.
+the tag-triggered APK build and published release.
 
 Candidate verification update: TypeScript validation passed; focused document
 extraction and boundary-root regressions passed (3 files / 16 tests). The
@@ -24,8 +25,36 @@ passed (0 errors / 6 existing orphan warnings). `assembleRelease` succeeded
 for committed source `ff53a42` and produced a 107 MB QA APK (version code
 `12101`); its SHA-256 is
 `14aeb9e540e50805123b1552fecefb7c2a868beaea5731153e8c7a4973a40a5b`. It is
-debug-signed for QA/sideloading only. No push, tag, remote CI, or GitHub
-release is verified yet.
+debug-signed for QA/sideloading only. At the time of this 2026-12-11
+local-only verification, no push, tag, remote CI, or GitHub release had been
+verified.
+
+### Profile bootstrap and candidate CI (2026-12-12)
+
+The real-stack failures were traced to auth callback work awaiting profile
+sync (`auth.getUser`) while the progress-store setter also initiated cloud
+sync. The auth-state callback now publishes session state synchronously and
+defers progress/profile sync and login XP until after it returns, with stale
+session and unmount guards. No database schema/governance or onboarding
+semantics changed.
+
+Local gate: typecheck, lint (0 errors / 152 existing warnings), **175 files /
+945 tests**, QA runner, architecture boundary audit, and web export passed.
+Remote CI run [`48942304008`](https://github.com/dmuhoro/EasyTutor/actions/runs/48942304008)
+passed on `72956d7`: build, all 251 RLS assertions, **13/13** real-stack e2e
+tests (including automotive and SWE persisted journeys), and authenticated
+WCAG audit. The candidate is still unreleased; its tag-triggered Android APK
+build remains to be verified.
+
+The first tagged Android workflow run (`48943103394`) failed at SDK setup
+because it requested the removed Android SDK package `tools`. The workflow
+now explicitly requests `platform-tools` (commit `5e96d7d`); CI run
+`48943819579` passed. Corrected tag-source build
+[`48943836783`](https://github.com/dmuhoro/EasyTutor/actions/runs/48943836783)
+passed SDK setup, dependency installation, build-info generation, and Expo
+prebuild. Its Gradle `assembleRelease` step is still in progress at the latest
+check, and GitHub log retrieval timed out. No APK artifact or GitHub release
+has been verified.
 
 ## [Unreleased — Mechatronics Sprints C–F] — 2026-12-10
 

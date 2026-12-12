@@ -18,8 +18,10 @@ real-stack automotive test timeout. It is published, but not a green CI
 release.
 
 **Current release candidate:** `v1.21.1` (package/Expo `1.21.1`, Android
-version code `12101`). It is not released yet; candidate verification and the
-tagged APK workflow must pass before release claims are made.
+version code `12101`). Source commit `72956d7` passed CI run `48942304008`
+(build, 251 RLS assertions, real-stack e2e, and authenticated accessibility
+checks). It is not released yet; the tag-triggered Android APK workflow and
+GitHub release remain pending.
 
 **Candidate verification update (2026-12-11, local):** `npm run typecheck`
 passed; focused document-extraction and boundary-root tests passed (3 files /
@@ -34,8 +36,37 @@ warnings). Android `assembleRelease` passed on source commit `ff53a42`.
 The 107 MB APK reports version `1.21.1`, Android code `12101`, and a debug
 signing certificate; SHA-256:
 `14aeb9e540e50805123b1552fecefb7c2a868beaea5731153e8c7a4973a40a5b`.
-This is a local QA/sideload build only. No push, tag, remote CI, or
-`v1.21.1` GitHub release has been made.
+This is a local QA/sideload build only. At the time of this 2026-12-11
+local-only verification, no push, tag, remote CI, or `v1.21.1` GitHub release
+had been verified.
+
+**Candidate verification update (2026-12-12, profile bootstrap + remote CI):**
+CI run `48942304008` passed on source commit `72956d7`: build job, the 251-case
+RLS matrix, all **13/13** real-stack e2e tests, and the authenticated WCAG
+audit. The automotive and SWE journeys now complete against the ephemeral
+Supabase stack, including persisted learner progress and drill retention; the
+boot-sync banner recovery check also passed. Diagnosis was auth-state callback
+work awaiting profile sync (`auth.getUser`) while the progress-store setter
+started cloud sync. The callback now publishes session state synchronously and
+defers progress/profile sync and login XP until after it returns, guarded
+against stale sessions and unmounts. No database schema/governance or
+onboarding semantics changed.
+
+Local verification on the same source: `npm run typecheck` passed, `npm run
+lint` passed with 0 errors / 152 existing warnings, `npm test` passed (175
+files / 945 tests), QA runner passed, architecture boundary audit passed, and
+`npm run build` completed the web export. The tag-triggered Android APK
+workflow, GitHub release, and Play Store signing/submission remain pending.
+
+**Android release workflow update (2026-12-12):** The first tagged workflow
+run `48943103394` failed at Android SDK setup because it requested the removed
+SDK package `tools`. Workflow commit `5e96d7d` now requests `platform-tools`;
+CI run `48943819579` passed. Corrected build run
+[`48943836783`](https://github.com/dmuhoro/EasyTutor/actions/runs/48943836783)
+completed SDK setup, dependency installation, build-info generation, and
+Expo prebuild, but its Gradle `assembleRelease` step remains in progress at
+the latest check. GitHub log retrieval timed out, so there is no verified APK
+artifact or `v1.21.1` GitHub release yet.
 
 > The long Version/Branch summary immediately below is a historical snapshot
 > (last verified 2026-12-03); the release facts above supersede it.
