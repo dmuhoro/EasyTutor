@@ -1,0 +1,112 @@
+name: Desktop release (Electron, unsigned QA)
+
+# Builds the web export (`dist/`) and wraps it in Electron installers for
+# Linux (AppImage, deb) and Windows (NSIS exe). All artifacts are UNSIGNED
+# QA builds — no certificate, no signing step.
+#
+# Each platform packages on its own native runner. Windows NSIS is built on
+# `windows-latest` because cross-building it from Linux requires wine (the
+# local attempt failed with `wine process failed ENOENT`); a native runner
+# has no such dependency and is the supported path.
+#
+# The `v*` tag trigger intentionally matches `android-release.yml`: one
+# release tag produces both the Android APK and the desktop installers as
+# separate artifacts. Desktop packaging never touches `android/`.
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Git ref to build (default: main)'
+        required: false
+        default: 'main'
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  build-desktop:
+    name: Build ${{ matrix.label }} installers (unsigned)
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            label: Linux
+            script: desktop:dist:linux
+            artifact: easytutor-desktop-linux
+            files: |
+              release/*.AppImage
+              release/*.deb
+          - os: windows-latest
+            label: Windows
+            script: desktop:dist:win
+            artifact: easytutor-desktop-windows
+            files: |
+              release/*.exe
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.ref }}
+      - name: Use Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.13'
+          cache: 'npm'
+      - name: Install dependencies
+        run: npm ci
+      - name: Export build-time Supabase config
+        # Expo inlines EXPO_PUBLIC_* into the bundle. Without these the
+        # packaged app has no Supabase endpoint and ships offline-only
+        # (sign-in and server persistence unavailable) — the same failure
+        # mode `ci.yml` documents for e2e. Warn loudly instead of shipping a
+        # silently degraded installer; see `sprints/sprint_125_desktop_shell.md`
+        # (W3) for the owner-side redirect configuration still required
+        # before Google sign-in can complete inside the `app://` origin.
+        shell: bash
+        env:
+          SUPABASE_URL: ${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}
+        run: |
+          if [ -n "$SUPABASE_URL" ] && [ -n "$SUPABASE_ANON_KEY" ]; then
+            echo "EXPO_PUBLIC_SUPABASE_URL=$SUPABASE_URL" >> "$GITHUB_ENV"
+            echo "EXPO_PUBLIC_SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY" >> "$GITHUB_ENV"
+            echo "Supabase config present (values never logged)."
+          else
+            echo "::warning title=Offline-only desktop build::EXPO_PUBLIC_SUPABASE_URL / EXPO_PUBLIC_SUPABASE_ANON_KEY secrets are not set. This installer has no Supabase endpoint: sign-in and server-side quiz_sessions/user_progress persistence will be unavailable. See sprint_125 W3."
+          fi
+      - name: Build web export
+        run: npm run build
+      - name: Audit PWA installability assets
+        run: node scripts/pwa/audit-installability.mjs
+      - name: Package ${{ matrix.label }} installers (unsigned)
+        # Unsigned QA builds: no cert is configured, so electron-builder
+        # skips signing. Do NOT add signing without owner approval.
+        # `--publish never` is explicit: artifacts are uploaded by this
+        # workflow, never auto-published to a GitHub release from a tag build.
+        # The script also runs `verify-packaged-asar.mjs`, which fails closed
+        # if the asar is missing any file from `dist/` (this caught an earlier
+        # `files` pattern that dropped every exported font).
+        run: npm run ${{ matrix.script }}
+      - name: Install a virtual display for the launch proof
+        if: matrix.os == 'ubuntu-latest'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb
+      - name: Launch proof on the packaged app (custom scheme, fail-closed)
+        # Runs against the unpacked build (same asar and same main.js the
+        # installers carry) under a virtual X display: boots the SPA, fetches
+        # the packaged webfonts, denies traversal/malformed paths, and fails on
+        # any 404, console error, or uncaught page error.
+        if: matrix.os == 'ubuntu-latest'
+        run: xvfb-run -a npm run desktop:check -- release/linux-unpacked
+
+      - name: Upload ${{ matrix.label }} artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}-${{ github.sha }}
+          path: ${{ matrix.files }}
+          if-no-files-found: error
