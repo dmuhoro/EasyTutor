@@ -67,6 +67,19 @@ jobs:
         run: node scripts/build-info.mjs
       - name: Generate native Android project (expo prebuild)
         run: CI=1 npx expo prebuild --platform android
+      - name: Configure Gradle JVM memory
+        working-directory: android
+        # Expo prebuild regenerates gradle.properties with a 2GiB heap / 512MiB
+        # metaspace default; release lintVital analysis OOMs on GitHub runners
+        # (Metaspace) on this project. Raise metaspace (the observed OOM) while
+        # keeping heap at 2GiB to stay within runner RAM. Does not weaken lint.
+        run: |
+          if grep -q '^org.gradle.jvmargs=' gradle.properties; then
+            sed -i 's#^org.gradle.jvmargs=.*#org.gradle.jvmargs=-Xmx2048m -XX:MaxMetaspaceSize=1024m -XX:+HeapDumpOnOutOfMemoryError#' gradle.properties
+          else
+            printf '\norg.gradle.jvmargs=-Xmx2048m -XX:MaxMetaspaceSize=1024m -XX:+HeapDumpOnOutOfMemoryError\n' >> gradle.properties
+          fi
+          grep '^org.gradle.jvmargs=' gradle.properties
       - name: Build release APK
         working-directory: android
         # arm64-v8a is the QA device ABI and keeps a cold CI build well inside

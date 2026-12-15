@@ -49,6 +49,16 @@ node scripts/build-info.mjs
 
 CI=1 npx expo prebuild --platform android
 
+# Expo prebuild regenerates android/gradle.properties with 2GiB heap / 512MiB
+# metaspace; release lintVital analysis can OOM on that (Metaspace). Raise
+# metaspace (the observed OOM) while keeping heap at 2GiB. Does not weaken lint.
+if grep -q '^org.gradle.jvmargs=' android/gradle.properties; then
+  sed -i 's#^org.gradle.jvmargs=.*#org.gradle.jvmargs=-Xmx2048m -XX:MaxMetaspaceSize=1024m -XX:+HeapDumpOnOutOfMemoryError#' android/gradle.properties
+else
+  printf '\norg.gradle.jvmargs=-Xmx2048m -XX:MaxMetaspaceSize=1024m -XX:+HeapDumpOnOutOfMemoryError\n' >> android/gradle.properties
+fi
+echo "Gradle JVM args: $(grep '^org.gradle.jvmargs=' android/gradle.properties)"
+
 cd android
 ANDROID_ABIS="${ANDROID_ABIS:-arm64-v8a}"
 ./gradlew assembleRelease -PreactNativeArchitectures="$ANDROID_ABIS" "$@"
