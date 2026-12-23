@@ -1,3 +1,24 @@
+## [Unreleased — Sprint 126: canonical Mathematics seed + fail-closed writes] — 2026-12-22
+
+- **Fixed (real write boundary):** `lib/resolveTopicId.ts` maps local curriculum
+  IDs (`hs-math:algebra`) to canonical titles before the DB lookup so
+  `resolveTopicIdOrThrow` resolves them to FK-valid UUIDs; `lib/quizProvider.ts`
+  and `lib/progress.ts` call it before every `quiz_sessions` / `user_progress`
+  write, cache only after durable persistence, and throw explicit
+  `[DB WRITE FAILURE]` errors instead of swallowing them. `QuizEngine` shows the
+  failure and awards XP only after the progress row is saved.
+- **Added (data slice D13/D1):** additive, idempotent
+  `supabase/migrations/20261222_hs_math_curriculum_seed.sql` for `hs-math` +
+  6 KCSE topics with deterministic UUIDs, lockstep-checked against
+  `constants/topics.ts` and `canonicalTopicId()`.
+- **Verified on this branch (`d614de6` + Sprint 126):** red/green controls
+  (`7 failed/1 passed` → `30/30`, `2 failed/2 passed` → `4/4`), full `npm test`
+  177 files / 957 tests, typecheck/lint/boundaries/secrets/i18n/no-raw-hex/AI
+  boundary/readiness PASS.
+- **Blocked (owner: Daniel):** remote migration application (`28P01` on linked
+  production `supabase_admin`), hosted reachability (`npm run smoke:live` fetch
+  failed), hosted B10 learner proof. No version/tag or hosted claim for this slice.
+
 ## [Unreleased — v1.21.1 release candidate] — 2026-12-11
 
 The GitHub release `v1.21.0` remains the latest published release as of this

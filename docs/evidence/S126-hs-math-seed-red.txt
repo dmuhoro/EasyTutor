@@ -1,0 +1,39 @@
+
+ RUN  v4.1.12 /home/daniel-muhoro/workspace/projects/easytutor
+
+ ❯ tests/knowledge/hsMathCurriculum.test.ts (4 tests | 2 failed) 76ms
+     × seed migration matches every local topic title and derived canonical UUID (no drift) 23ms
+     × seed migration is transactional and idempotent by construction 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/knowledge/hsMathCurriculum.test.ts > canonical hs-math curriculum seed (D13/D1) > seed migration matches every local topic title and derived canonical UUID (no drift)
+Error: ENOENT: no such file or directory, open '/home/daniel-muhoro/workspace/projects/easytutor/supabase/migrations/20261222_hs_math_curriculum_seed.sql'
+ ❯ tests/knowledge/hsMathCurriculum.test.ts:38:17
+     36|
+     37|   it('seed migration matches every local topic title and derived canon…
+     38|     const sql = readFileSync(SEED_MIGRATION, 'utf8');
+       |                 ^
+     39|     expect(sql).toContain(`'hs-math'`);
+     40|     expect(sql).toContain(`'KICD/MAT/001'`);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/knowledge/hsMathCurriculum.test.ts > canonical hs-math curriculum seed (D13/D1) > seed migration is transactional and idempotent by construction
+Error: ENOENT: no such file or directory, open '/home/daniel-muhoro/workspace/projects/easytutor/supabase/migrations/20261222_hs_math_curriculum_seed.sql'
+ ❯ tests/knowledge/hsMathCurriculum.test.ts:50:17
+     48|
+     49|   it('seed migration is transactional and idempotent by construction',…
+     50|     const sql = readFileSync(SEED_MIGRATION, 'utf8');
+       |                 ^
+     51|     expect(sql).toContain('BEGIN;');
+     52|     expect(sql).toContain('COMMIT;');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Start at  19:13:47
+   Duration  1.50s (transform 645ms, setup 380ms, import 502ms, tests 76ms, environment 0ms)
+

@@ -1,3 +1,5 @@
+import { TOPICS } from '../constants/topics';
+import { stableHashId } from './stableId';
 import { getSupabaseClient, logSupabaseError } from './supabaseOps';
 
 /**
@@ -7,15 +9,38 @@ export const isUUID = (value: string): boolean =>
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
 
 /**
+ * Local curriculum reference IDs (`hs-math:algebra`) are NOT valid FK values.
+ * Map them back to their canonical curriculum title before the DB lookup; the
+ * DB remains the sole source of the canonical topic UUID. Unknown or UUID
+ * values return null so the caller keeps its existing behaviour.
+ */
+const canonicalTitleForLocalId = (
+  topicIdOrName: string | null | undefined,
+  subjectId: string | null | undefined,
+): string | null => {
+  if (!topicIdOrName || isUUID(topicIdOrName)) return null;
+  const def = TOPICS.find(
+    (topic) => topic.id === topicIdOrName && (!subjectId || topic.subject_id === subjectId),
+  );
+  return def?.title ?? null;
+};
+
+/** Canonical topic UUID derived from the same seed as the curriculum migrations. */
+export const canonicalTopicId = (subjectId: string, title: string): string =>
+  stableHashId(`${subjectId}|${title}`);
+
+/**
  * Resolves a topic reference to its DB UUID.
  *
  * Priority:
  *   1. If topicIdOrName is already a valid UUID → return it immediately (no DB call)
- *   2. If topicIdOrName is a string title → query topics WHERE title = ? AND subject_id = ?
- *   3. If nothing resolves → return null (caller decides how to handle)
+ *   2. If topicIdOrName is a local stable ID (`hs-math:algebra`) → map to its
+ *      canonical curriculum title via constants/topics.ts, then query the DB
+ *   3. If topicIdOrName is a title → query topics WHERE title = ? AND subject_id = ?
+ *   4. If nothing resolves → return null (caller decides how to handle)
  *
  * NEVER throws. Returns null on failure so callers can handle gracefully or
- * use assertRequiredWriteFields to block the write path.
+ * use resolveTopicIdOrThrow to block the write path.
  *
  * @param topicIdOrName  A DB UUID, a local stable ID (non-UUID), or a topic title string
  * @param subjectId      The subjects.id this topic belongs to
@@ -30,8 +55,9 @@ export const resolveTopicId = async (
     return topicIdOrName;
   }
 
-  // 2. Need both a title and a subjectId to do a DB lookup
-  const sanitizedTitle = topicIdOrName?.trim();
+  // 2. Local stable IDs carry the FK-rejecting `subject:slug` shape. Resolve
+  //    the canonical title first, then require the real DB row to exist.
+  const sanitizedTitle = canonicalTitleForLocalId(topicIdOrName, subjectId) ?? topicIdOrName?.trim();
   if (!sanitizedTitle || !subjectId) {
     console.error('[ERROR] resolveTopicId: missing title or subjectId', { topicIdOrName, subjectId });
     return null;
