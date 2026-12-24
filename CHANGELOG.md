@@ -15,6 +15,15 @@
   probing. Full to-do, milestones, Muse verdict and honest handover in
   `sprints/sprint_127_ci_verified_and_gate_evidence.md` and
   `docs/evidence/2026-12-24-ci-verified-and-gate6-network.md`.
+- **Gate 6 origin liveness PASS / DNS routing FAIL:** pinning the real
+  `npm run smoke:live` to reachable edge IP `76.76.21.98` exits 0 (all four
+  URLs 200); default DNS edge IPs `64.29.17.x` / `216.198.79.x` still time out
+  from every tested environment. Deployed entry still built from `d614de6`.
+- **`D05` FAIL CLOSED (503):** production `ai-proxy/health` confirms the rotated
+  `GROQ_API_KEY` is live (`availableModelCount: 11`) but none of the allowlisted
+  models (`llama-3.1-8b-instant`, `llama-3.3-70b-versatile`) is available. Owner
+  decision required on Groq key/plan vs allowlist before hosted tutor replies.
+  Evidence: `docs/evidence/2026-12-24-origin-liveness-and-d05.md`.
 
 ## [Unreleased — Sprint 126: canonical Mathematics seed + fail-closed writes] — 2026-12-24
 

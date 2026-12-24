@@ -13,9 +13,9 @@ layers, no new features or UI polish while the singular hosted learner journey
 | 2 | 1 | Merge PR #123 (`65270f8`) | PR #123 `MERGED`, `main` contains `65270f8` | **BLOCKED** — Daniel chose second-reviewer approval; `dmuhoro` authored the PR so GitHub refuses self-approval under `enforce_admins: true`. Protection untouched. |
 | 3 | 1 | `git pull --ff-only origin main` in `~/workspace/projects/easytutor` | local `main` == `origin/main`, Sprint 125 desktop work preserved | **BLOCKED** on #2 (no pull performed into dirty tree) |
 | 4 | 2 | Gate 5: one non-Daniel production test learner | exactly one `profiles` row, `learner`, no admin | **OWNER-BLOCKED** — requires a real non-Daniel email address (Daniel owns learner recruitment) and a reachable hosted origin |
-| 5 | 3 | Gate 6: hosted reachability from a different network | `smoke:live` exit 0 + 3 curls `200` | **FAIL** — tested from four execution environments; see evidence below |
-| 6 | 4 | Hosted B10 learner journey | real command/output evidence + `quiz_sessions`/`user_progress` rows | **BLOCKED** on #2, #4, #5; production deployment is still built from `d614de6` |
-| 7 | 4 | `D05` live hosted AI | real hosted `ai-proxy` reply, rail labelled | **BLOCKED** on #2, #4, #5 |
+| 5 | 3 | Gate 6: hosted reachability from a different network | `smoke:live` exit 0 + 3 curls `200` | **ORIGIN PASS / DNS FAIL** — `smoke:live` exit 0 (all 4 URLs 200) when pinned to reachable Vercel edge IP `76.76.21.98`; default DNS edge IPs blocked from all four environments. Daniel still to confirm normal DNS from a different ISP. |
+| 6 | 4 | Hosted B10 learner journey | real command/output evidence + `quiz_sessions`/`user_progress` rows | **BLOCKED** on #2, #4, #7; production deployment still built from `d614de6` |
+| 7 | 4 | `D05` live hosted AI | real hosted `ai-proxy` reply, rail labelled | **FAIL CLOSED (503)** — `ai-proxy/health` proves rotated Groq key is live (11 models) but none of the allowlisted models is available; owner decision on key/plan vs allowlist |
 | 8 | 4 | Muse `mockSupabase` FK-equivalence `UNVERIFIED` | hosted B10 proof + FK comparison | **BLOCKED** on #6 |
 | 9 | 5 | Tag / release / Linear labels | only after named checks ran + Daniel decision | **OWNER-DECISION** — `CI-verified` observation on run `51537905159` is real; no tag/release/Linear tool action taken |
 | 10 | 6 | Desktop slice canonical base decision | written recommendation, no new desktop code | **PARKED** — owner decision, core journey first |
@@ -87,21 +87,39 @@ test from a different ISP / mobile data and check Vercel edge/domain status.
 
 ## Layer 2 — Gate 5 status (OWNER-BLOCKED)
 
-No credentials were searched for, read, pasted, or written. Supabase CLI 3.8
-has no remote auth-user creation command; public GoTrue signup requires a real
-non-Daniel email address the owner controls and a reachable hosted origin.
-No fixture or fabricated user was created.
+Production Auth settings (read-only, public anon config from the deployed bundle):
+`email: true`, `google: true`, `anonymous_users: false`, `disable_signup: false`,
+`mailer_autoconfirm: false`. Email confirmation is therefore mandatory: a real
+non-Daniel learner needs an email address Daniel controls (or an authorized Google
+account). No credentials were searched for, read, pasted, or written; no fixture or
+fabricated user was created.
+
+## Layer 4 — Origin liveness PASS and `D05` FAIL CLOSED (503)
+
+Pinning SNI/Host to reachable Vercel edge IP `76.76.21.98` makes the real
+`npm run smoke:live` exit 0 (all 4 URLs 200, entry 1,689,771 B), so the deployed
+origin is healthy — the remaining Gate 6 gap is DNS/edge routing from the current
+networks plus the post-merge redeploy.
+
+`GET /functions/v1/ai-proxy/health` against production returns
+`{"ok":false,"error":"No allowlisted AI model is currently available for the configured key.","availableModelCount":11}` (HTTP 503):
+the rotated Groq key is live, but `llama-3.1-8b-instant` / `llama-3.3-70b-versatile`
+are not on it. This is a genuine production blocker for hosted tutor replies.
 
 ## Honest handover
 
 - **Now safe:** PR #123 CI green on `65270f8`; multi-row PostgREST write
   boundary, entry budget, focus-scoped feedback modal, canonical `hs-math`
-  migration applied and verified read-only; Gate 6 failure characterized with
-  command/output evidence.
+  migration applied and verified read-only; origin liveness proven; Gate 6 DNS
+  failure and `D05` 503 characterized with command/output evidence.
 - **Still open:** second reviewer approval + merge + local fast-forward,
-  Gate 5 real non-Daniel learner, Gate 6 reachable origin + post-merge deploy,
-  hosted B10, `D05`, Muse FK equivalence, tag/release/Linear labels, one SF
-  `v4.25.1` job, desktop canonical base, on-device proof.
-- **Zero claims** of hosted learner journey, paying users, revenue, or release.
+  Gate 5 real non-Daniel learner email, normal-DNS Gate 6 from a different ISP
+  + post-merge deploy, `D05` Groq key/allowlist decision, hosted B10, Muse FK
+  equivalence, tag/release/Linear labels, one SF `v4.25.1` job, desktop canonical
+  base, on-device proof.
+- **Zero claims** of hosted learner journey, working hosted AI replies, paying
+  users, revenue, or release.
 
-Evidence: [`docs/evidence/2026-12-24-ci-verified-and-gate6-network.md`](../docs/evidence/2026-12-24-ci-verified-and-gate6-network.md).
+Evidence:
+[`docs/evidence/2026-12-24-ci-verified-and-gate6-network.md`](../docs/evidence/2026-12-24-ci-verified-and-gate6-network.md),
+[`docs/evidence/2026-12-24-origin-liveness-and-d05.md`](../docs/evidence/2026-12-24-origin-liveness-and-d05.md).
