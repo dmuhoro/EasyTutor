@@ -16,6 +16,11 @@ vi.mock('expo-router', () => ({
   useSearchParams: vi.fn(() => new URLSearchParams()),
   useLocalSearchParams: vi.fn(() => ({})),
   useSegments: vi.fn(() => []),
+  // Matches expo-router's real hook: runs the effect while the screen is
+  // focused and invokes its cleanup on unmount/blur.
+  useFocusEffect: vi.fn((callback: () => void | (() => void)) => {
+    React.useEffect(() => callback(), [callback]);
+  }),
   Router: vi.fn(({ children }: { children: React.ReactNode }) => children),
   Link: vi.fn(({ children }: { children: React.ReactNode }) => children),
   Redirect: vi.fn(() => null),

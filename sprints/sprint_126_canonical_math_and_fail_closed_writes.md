@@ -76,27 +76,56 @@ from `canonicalTopicId('hs-math', title)` (`stableHashId`), plus the unique
 **4/4** (`docs/evidence/S126-hs-math-seed-green.txt`) proves constants, resolver
 and migration agree, including every subtopic title and derived UUID.
 
-**Application to hosted production is BLOCKED on owner credentials (owner: Daniel).**
-`supabase migration list --remote` against the linked production project
-`iypolnvuwgdxzxviyxqr` failed with
+**Application to hosted production (owner gates 3 & 4 PASS, 2026-12-23).**
+`supabase migration list --remote` initially failed with
 `DbConfigLoginRoleStatusError ... 28P01: password authentication failed for user "supabase_admin"`.
-No credentials were read, guessed, or pasted; no remote migration or seed was
-applied. After rotating the exposed Supabase password, Daniel applies:
+No credentials were read, guessed, or pasted. After Daniel rotated the exposed
+Supabase DB password and ran `supabase migration up --remote --yes`, the
+migration applied cleanly (`Applying migration 20261222_hs_math_curriculum_seed.sql...
+Remote database is up to date.`). Read-only verification on production
+`iypolnvuwgdxzxviyxqr` confirmed `subjects(id='hs-math') = 1`,
+`topics(subject_id='hs-math') = 6`, and all six UUIDs byte-matching
+`canonicalTopicId('hs-math', title)` in `sort_order` 1–6 with
+`form_level = 'KCSE Syllabus'`; three DRAFT `UNI-AUTO-ENGINEERING-MATHEMATICS`
+topics remain intact.
 
-```bash
-cd /home/daniel-muhoro/workspace/projects/easytutor
-supabase link --project-ref iypolnvuwgdxzxviyxqr
-supabase migration up --remote
-```
+## Layer 3 — PR #123 CI failures fixed at the real boundary
 
-Then verify read-only canonical counts (`subjects` where `id='hs-math'` = 1;
-`topics` where `subject_id='hs-math'` = 6) and run the hosted B10 learner smoke.
+PR #123 (`ab93857`) exposed two latent defects that the pre-Sprint-126 fallback
+had hidden, plus one timing-dependent navigation defect:
+
+1. **Multi-row PostgREST write (`executeGovernedWrite`):** `.insert(rows).select().single()`
+   returned `406 Cannot coerce the result to a single JSON object` on the 5-row
+   `quiz_sessions` insert in `getQuizBatch`. Fixed by using `.select()` for array
+   payloads and keeping `.single()` only for single-row mutations.
+   Red control `tests/infrastructure/governedWrites.multiRow.test.ts` (PostgREST-
+   faithful builder): **2 failed / 2 passed** → **16/16** with neighbouring
+   boundary and seed tests (`docs/evidence/S126-ci-fix-red.txt`).
+2. **Entry budget (`lib/resolveTopicId.ts`):** static import of the 39 KB
+   `constants/topics.ts` pushed the web entry chunk over the frozen
+   450,000 B gzip budget (`453,429 B` in CI). Fixed with a dynamic
+   `await import('../constants/topics')` inside the local-ID title mapper;
+   `npm run build && node scripts/perf/check-entry-budget.js` PASS
+   (**444,839 B** gzip / 450,000 B, 1,691,855 B raw / 1,750,000 B, 45 route
+   chunks). No budget, timeout, or threshold was raised.
+3. **Roadmap feedback modal over the quiz (`screens/university/[course]/roadmap.tsx`):**
+   the roadmap schedules `setShowFeedback(true)` 4 s after generation and stays
+   mounted when the learner opens the quiz tab; on web its `Modal` renders a
+   global dialog that intercepts `Next Question`. Scoped `isVisible` to
+   `showFeedback && isFocused` via `useFocusEffect` and cleared the pending
+   timer on blur/unmount. Also strengthened the e2e cache assertion in
+   `tests/e2e/automotiveFlow.demo.spec.ts` to require durable `ai_generated`
+   rows (fail-closed contract). `tests/smoke/routes.smoke.test.tsx` gained the
+   faithful `useFocusEffect` expo-router mock (RED 48/49 → GREEN 49/49) so the
+   real roadmap screen still mounts in hermetic smoke.
 
 ## Still open (honest handover)
 
-- Hosted reachability from this host: `npm run smoke:live` FAIL (`fetch failed`
-  on `/`, `/login`, `/manifest.json`; Vercel origin timeouts) — owner/network.
-- Hosted B10 learner journey with a production test user cannot run until the
-  migration is applied and the origin is reachable; `D05` live hosted AI
-  remains unverified.
+- PR #123 CI checks + merge (owner: Daniel); no tag, release, or Linear
+  `CI-verified`/`Hosted-verified` label for this slice.
+- Gate 5: one clearly non-Daniel production test learner (owner: Daniel).
+- Gate 6 hosted reachability from both hosts: `*.vercel.app` edge TCP 443
+  times out (`npm run smoke:live` FAIL) — test from a different network/ISP.
+- Hosted B10 learner journey and `D05` live hosted AI remain unverified;
+  `mockSupabase` FK equivalence to hosted Postgres is still UNVERIFIED.
 - No claim of release, tag, hosted verification, or paying users for this slice.

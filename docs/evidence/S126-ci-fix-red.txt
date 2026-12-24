@@ -1,0 +1,75 @@
+# Red control — PR #123 CI failures on ab93857 (before fix)
+
+## 1. `build` / `perf:budget`
+
+```
+[PERF BUDGET] entry entry-ce1804ebc53d5321eec1771f20e6e646.js
+[PERF BUDGET] gzip 452125 B (budget 450000 B)
+[PERF BUDGET] raw  1722319 B (budget 1750000 B)
+[PERF BUDGET] route chunks 45 (minimum 30)
+[PERF BUDGET] FAIL: gzip 452125 B > 450000 B
+```
+
+CI (`build` job 158769743974): `gzip 453429 B > 450000 B`.
+Cause: `lib/resolveTopicId.ts` statically imported the 39 KB `constants/topics.ts`
+into the web entry chunk on this branch.
+
+## 2. `Real stack (Supabase CLI + full e2e)`
+
+CI job 158769743283: `tests/e2e/automotiveFlow.demo.spec.ts:294` timed out at
+`Question 1 of 15` showing `Failed to start quiz. Please try again.`; Playwright
+error context waiting for `getByText('Alpha', { exact: true })`.
+
+Local reproduction on the isolated branch worktree (`/tmp/opencode/easytutor-sprint126`,
+real local Supabase stack + real exported web build, deterministic ai-proxy stub):
+
+```
+[DIAG-CONSOLE] [SUPABASE ERROR] {table: quiz_sessions, action: insert_or_rpc, status: 406, message: Cannot coerce the result to a single JSON object, hint: null}
+  1 failed
+  2 passed (2.5m)
+```
+
+Cause: `executeGovernedWrite` called `.select().single()` on a 5-row
+`quiz_sessions` insert from `getQuizBatch`. PostgREST returns 406 / PGRST116.
+The pre-Sprint-126 `catch` in `getQuizBatch` swallowed this error as
+`[FALLBACK] Could not persist generated questions`; Sprint 126 removed the
+swallow so the error aborted quiz start.
+
+## 3. PostgREST-faithful unit control (new test)
+
+`npx vitest run tests/infrastructure/governedWrites.multiRow.test.ts`:
+
+```
+ × persists a multi-row quiz_sessions insert without calling .single()
+   → [DB WRITE FAILURE] [quiz_sessions] Cannot coerce the result to a single JSON object (PGRST116)
+ ✓ surfaces a multi-row FK failure instead of swallowing it
+ ✓ keeps .single() for single-row inserts
+ × persists a multi-row upsert without calling .single()
+   → [DB WRITE FAILURE] [quiz_sessions] Cannot coerce the result to a single JSON object (PGRST116)
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+```
+
+No threshold was raised, no test was skipped or loosened.
+
+## Green (after fix, same branch worktree)
+
+- `tests/infrastructure/governedWrites.multiRow.test.ts` +
+  `tests/flows/quizProgressWriteBoundary.test.ts` +
+  `tests/knowledge/hsMathCurriculum.test.ts`: **16/16** (`2 failed/2 passed` → `16/16`).
+- `npm run build && node scripts/perf/check-entry-budget.js`:
+  `[PERF BUDGET] entry entry-abb2de85352bde8dbc767b1509b3c699.js`,
+  `gzip 444839 B (budget 450000 B)`, `raw 1691855 B (budget 1750000 B)`,
+  `route chunks 45 (minimum 30)`, **PASS**. Budget unchanged.
+- `npm run e2e:full` (real exported web build + real local Supabase stack +
+  deterministic ai-proxy stub): **13 passed (1.5m)**, including
+  `quiz completes and persists against the canonical topic` (11.8s) with
+  durable `ai_generated` rows, completion row, and `user_progress` row.
+  The Question 11 feedback-modal interception was fixed at the real boundary
+  in `screens/university/[course]/roadmap.tsx` (focus-scoped modal + timer
+  cleanup), not bypassed in the test.
+- `tests/smoke/routes.smoke.test.tsx`: RED `1 failed | 48 passed (49)` because
+  the `expo-router` test mock lacked `useFocusEffect`; GREEN `49/49` after
+  adding the faithful hook to the mock (effects execute and clean up on
+  unmount). No route was skipped or assertion loosened.

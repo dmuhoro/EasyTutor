@@ -1,4 +1,3 @@
-import { TOPICS } from '../constants/topics';
 import { stableHashId } from './stableId';
 import { getSupabaseClient, logSupabaseError } from './supabaseOps';
 
@@ -14,11 +13,16 @@ export const isUUID = (value: string): boolean =>
  * DB remains the sole source of the canonical topic UUID. Unknown or UUID
  * values return null so the caller keeps its existing behaviour.
  */
-const canonicalTitleForLocalId = (
+const canonicalTitleForLocalId = async (
   topicIdOrName: string | null | undefined,
   subjectId: string | null | undefined,
-): string | null => {
+): Promise<string | null> => {
   if (!topicIdOrName || isUUID(topicIdOrName)) return null;
+  // Loaded on demand: constants/topics.ts is 39 KB of curriculum data and
+  // must not be pulled into the web entry chunk (perf:budget gate). The DB
+  // remains the sole source of the canonical UUID; this only maps the local
+  // reference id to its canonical curriculum title for the lookup.
+  const { TOPICS } = await import('../constants/topics');
   const def = TOPICS.find(
     (topic) => topic.id === topicIdOrName && (!subjectId || topic.subject_id === subjectId),
   );
@@ -57,7 +61,8 @@ export const resolveTopicId = async (
 
   // 2. Local stable IDs carry the FK-rejecting `subject:slug` shape. Resolve
   //    the canonical title first, then require the real DB row to exist.
-  const sanitizedTitle = canonicalTitleForLocalId(topicIdOrName, subjectId) ?? topicIdOrName?.trim();
+  const sanitizedTitle = (await canonicalTitleForLocalId(topicIdOrName, subjectId))
+    ?? topicIdOrName?.trim();
   if (!sanitizedTitle || !subjectId) {
     console.error('[ERROR] resolveTopicId: missing title or subjectId', { topicIdOrName, subjectId });
     return null;
