@@ -3,6 +3,7 @@ import { generateAIQuizBatch } from './aiQuiz';
 import { getCacheKey, getCachedQuiz, setCachedQuiz } from './quizCache';
 import { logSupabaseError, getAuthenticatedUser } from './supabaseOps';
 import { governedQuery, governedWrite } from './governedIntelligence';
+import { resolveTopicIdOrThrow } from './resolveTopicId';
 import { retrieveRelevantChunks } from './retrieval';
 import type { RetrievalChunk } from './retrieval/ranking';
 import { getActiveLearningMode } from '../src/infrastructure/portalContext';
@@ -130,30 +131,27 @@ export const getQuizBatch = async ({
   });
 
   if (generated.length > 0) {
-    setCachedQuiz(key, generated);
-
-    // persist
+    // Persist BEFORE caching: a batch whose canonical FK write fails must
+    // never be served from memory as if it were a durable quiz session.
     if (topicId) {
-      try {
-        const user = await getAuthenticatedUser();
+      const resolvedTopicId = await resolveTopicIdOrThrow(topicId, subjectId);
+      const user = await getAuthenticatedUser();
 
-        await governedWrite('quiz_sessions', user.id, generated.map((q) => ({
-          user_id: user.id,
-          subject_id: subjectId,
-          topic_id: topicId,
-          question_text: q.question,
-          options: q.options,
-          correct_index: q.correctIndex,
-          explanation: q.explanation,
-          ai_generated: true,
-          score: 0,
-          total: 1
-        })), 'insert');
-      } catch (e) {
-        console.warn('[FALLBACK] Could not persist generated questions', e);
-      }
+      await governedWrite('quiz_sessions', user.id, generated.map((q) => ({
+        user_id: user.id,
+        subject_id: subjectId,
+        topic_id: resolvedTopicId,
+        question_text: q.question,
+        options: q.options,
+        correct_index: q.correctIndex,
+        explanation: q.explanation,
+        ai_generated: true,
+        score: 0,
+        total: 1
+      })), 'insert');
     }
-    
+
+    setCachedQuiz(key, generated);
     return generated;
   }
 
@@ -172,6 +170,8 @@ export const preloadNextBatch = (params: {
   count?: number;
 }) => {
   setTimeout(() => {
-    getQuizBatch(params).catch(() => {});
+    getQuizBatch(params).catch((err) => {
+      console.error('[QUIZ PRELOAD] failed to persist next batch', err);
+    });
   }, 0);
 };

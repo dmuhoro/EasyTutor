@@ -278,11 +278,16 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
         topicId,
         subjectId,
         isCorrect
+      }).then(() => {
+        // XP is awarded only after the answer's progress row is durable.
+        if (isCorrect) {
+          void awardXP(userId, 10);
+        }
+      }).catch(() => {
+        // Progress persistence failure is never silent: show an explicit
+        // visible state instead of awarding XP against an unsaved answer.
+        setError('Could not save your progress. Please retry.');
       });
-
-      if (isCorrect) {
-        void awardXP(userId, 10);
-      }
     }
   };
 
@@ -380,13 +385,20 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
       setLoading(true);
 
       const batchSize = getBatchSize(wrongStreak);
-      const batch = await getQuizBatch({
-        topicId: topicId!,
-        topicTitle: topicName,
-        subjectId: subjectId!,
-        difficulty: currentDifficulty,
-        count: batchSize
-      });
+      let batch;
+      try {
+        batch = await getQuizBatch({
+          topicId: topicId!,
+          topicTitle: topicName,
+          subjectId: subjectId!,
+          difficulty: currentDifficulty,
+          count: batchSize
+        });
+      } catch {
+        setError('Failed to load the next quiz batch. Please try again.');
+        setLoading(false);
+        return;
+      }
 
       if (batch && batch.length > 0) {
         const mappedBatch = batch.map(q => ({

@@ -1,3 +1,34 @@
+## [Unreleased — Sprint 126: canonical Mathematics seed + fail-closed writes] — 2026-12-24
+
+- **Fixed (real write boundary):** `lib/resolveTopicId.ts` maps local curriculum
+  IDs (`hs-math:algebra`) to canonical titles before the DB lookup so
+  `resolveTopicIdOrThrow` resolves them to FK-valid UUIDs; `lib/quizProvider.ts`
+  and `lib/progress.ts` call it before every `quiz_sessions` / `user_progress`
+  write, cache only after durable persistence, and throw explicit
+  `[DB WRITE FAILURE]` errors instead of swallowing them. `QuizEngine` shows the
+  failure and awards XP only after the progress row is saved.
+- **Added (data slice D13/D1):** additive, idempotent
+  `supabase/migrations/20261222_hs_math_curriculum_seed.sql` for `hs-math` +
+  6 KCSE topics with deterministic UUIDs, lockstep-checked against
+  `constants/topics.ts` and `canonicalTopicId()`.
+- **Fixed (PR #123 CI, at the real boundary):** `executeGovernedWrite` no longer
+  calls `.single()` on multi-row PostgREST inserts/upserts (406 / PGRST116),
+  which had been hidden by the pre-Sprint-126 fallback catch; `lib/resolveTopicId.ts`
+  dynamically imports `constants/topics.ts` so the 39 KB curriculum table stays
+  out of the web entry chunk (`perf:budget` PASS: gzip 444,839 / 450,000 B);
+  `screens/university/[course]/roadmap.tsx` scopes its delayed feedback modal to
+  the focused screen and clears the timer on blur/unmount so it cannot intercept
+  quiz clicks. `tests/e2e/automotiveFlow.demo.spec.ts` now asserts durable
+  `ai_generated` rows instead of tolerating the old best-effort cache path.
+- **Verified on this branch (`d614de6` + Sprint 126):** red/green controls
+  (`7 failed/1 passed` → `30/30`, `2 failed/2 passed` → `4/4`,
+  `2 failed/2 passed` → `16/16`), full `npm test` 178 files / 961 tests,
+  typecheck/lint/boundaries/secrets/i18n/no-raw-hex/AI boundary/readiness and
+  `perf:budget` PASS. Migration applied to production and verified read-only.
+- **Blocked (owner: Daniel):** PR #123 CI + merge, Gate 5 non-Daniel production
+  test learner, Gate 6 hosted reachability (`*.vercel.app` edge TCP timeout on
+  both hosts), hosted B10 learner proof. No version/tag or hosted claim for this slice.
+
 ## [Unreleased — v1.21.1 release candidate] — 2026-12-11
 
 The GitHub release `v1.21.0` remains the latest published release as of this

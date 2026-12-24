@@ -1,0 +1,211 @@
+
+ RUN  v4.1.12 /home/daniel-muhoro/workspace/projects/easytutor
+
+stderr | tests/flows/quizProgressWriteBoundary.test.ts > quiz_sessions write boundary — no silent drops > refuses quiz persistence when the local topic cannot resolve to a canonical UUID
+[FALLBACK] Could not persist generated questions Error: [DB WRITE FAILURE] [quiz_sessions] quiz_sessions.topic_id must be a UUID
+    at executeGovernedWrite (/home/daniel-muhoro/workspace/projects/easytutor/src/infrastructure/database/governedWrites.ts:113:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at Module.getQuizBatch (/home/daniel-muhoro/workspace/projects/easytutor/lib/quizProvider.ts:140:9)
+    at /home/daniel-muhoro/workspace/projects/easytutor/tests/flows/quizProgressWriteBoundary.test.ts:78:5
+    at async file:///home/daniel-muhoro/workspace/projects/easytutor/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+
+stderr | tests/flows/quizProgressWriteBoundary.test.ts > quiz_sessions write boundary — no silent drops > resolves local topic id to the canonical UUID before writing quiz_sessions
+[FALLBACK] Could not persist generated questions Error: [DB WRITE FAILURE] [quiz_sessions] quiz_sessions.topic_id must be a UUID
+    at executeGovernedWrite (/home/daniel-muhoro/workspace/projects/easytutor/src/infrastructure/database/governedWrites.ts:113:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at Module.getQuizBatch (/home/daniel-muhoro/workspace/projects/easytutor/lib/quizProvider.ts:140:9)
+    at /home/daniel-muhoro/workspace/projects/easytutor/tests/flows/quizProgressWriteBoundary.test.ts:91:19
+    at async file:///home/daniel-muhoro/workspace/projects/easytutor/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+
+stderr | tests/flows/quizProgressWriteBoundary.test.ts > quiz_sessions write boundary — no silent drops > surfaces a governed FK write failure instead of swallowing it as a fallback
+[FALLBACK] Could not persist generated questions Error: [DB WRITE FAILURE] [quiz_sessions] insert or update on table "quiz_sessions" violates foreign key constraint "quiz_sessions_topic_id_fkey"
+    at executeGovernedWrite (/home/daniel-muhoro/workspace/projects/easytutor/src/infrastructure/database/governedWrites.ts:113:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at Module.getQuizBatch (/home/daniel-muhoro/workspace/projects/easytutor/lib/quizProvider.ts:140:9)
+    at /home/daniel-muhoro/workspace/projects/easytutor/tests/flows/quizProgressWriteBoundary.test.ts:108:5
+    at async file:///home/daniel-muhoro/workspace/projects/easytutor/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+
+ ❯ tests/flows/quizProgressWriteBoundary.test.ts (8 tests | 7 failed) 95ms
+     × refuses quiz persistence when the local topic cannot resolve to a canonical UUID 56ms
+     × resolves local topic id to the canonical UUID before writing quiz_sessions 10ms
+     × surfaces a governed FK write failure instead of swallowing it as a fallback 4ms
+     × refuses progress write when the local topic cannot resolve, without reading progress 3ms
+     × writes progress against the canonical topic UUID after resolution 4ms
+     × surfaces an insert failure instead of silently dropping first-attempt progress 3ms
+     × surfaces an upsert failure instead of silently dropping later-attempt progress 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/flows/quizProgressWriteBoundary.test.ts > quiz_sessions write boundary — no silent drops > refuses quiz persistence when the local topic cannot resolve to a canonical UUID
+AssertionError: promise resolved "[ { question: 'Solve 2x = 6', …(3) } ]" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+[
+  {
+    "correctIndex": 2,
+    "explanation": "Divide by 2",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4",
+    ],
+    "question": "Solve 2x = 6",
+  },
+]
+
+ ❯ tests/flows/quizProgressWriteBoundary.test.ts:83:8
+     81|       subjectId: SUBJECT_ID,
+     82|       difficulty: 'medium',
+     83|     })).rejects.toThrow(/DB WRITE FAILURE|not found in the .*curriculu…
+       |        ^
+     84|
+     85|     expect(mockSupabase.db.quiz_sessions).toHaveLength(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  tests/flows/quizProgressWriteBoundary.test.ts > quiz_sessions write boundary — no silent drops > resolves local topic id to the canonical UUID before writing quiz_sessions
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/flows/quizProgressWriteBoundary.test.ts:99:43
+     97|
+     98|     expect(batch).toHaveLength(1);
+     99|     expect(mockSupabase.db.quiz_sessions).toHaveLength(1);
+       |                                           ^
+    100|     expect(mockSupabase.db.quiz_sessions[0].topic_id).toBe(CANONICAL_A…
+    101|     expect(mockSupabase.db.quiz_sessions[0].topic_id).not.toBe(LOCAL_A…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  tests/flows/quizProgressWriteBoundary.test.ts > quiz_sessions write boundary — no silent drops > surfaces a governed FK write failure instead of swallowing it as a fallback
+AssertionError: promise resolved "[ { question: 'Solve 2x = 6', …(3) } ]" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+[
+  {
+    "correctIndex": 2,
+    "explanation": "Divide by 2",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4",
+    ],
+    "question": "Solve 2x = 6",
+  },
+]
+
+ ❯ tests/flows/quizProgressWriteBoundary.test.ts:113:8
+    111|       subjectId: SUBJECT_ID,
+    112|       difficulty: 'medium',
+    113|     })).rejects.toThrow(/DB WRITE FAILURE|quiz_sessions/);
+       |        ^
+    114|
+    115|     expect(mockSupabase.db.quiz_sessions).toHaveLength(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  tests/flows/quizProgressWriteBoundary.test.ts > user_progress write boundary — no silent drops > refuses progress write when the local topic cannot resolve, without reading progress
+AssertionError: promise resolved "undefined" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+undefined
+
+ ❯ tests/flows/quizProgressWriteBoundary.test.ts:128:8
+    126|       subjectId: SUBJECT_ID,
+    127|       isCorrect: true,
+    128|     })).rejects.toThrow(/DB WRITE FAILURE|not found in the .*curriculu…
+       |        ^
+    129|
+    130|     expect(mockSupabase.db.user_progress).toHaveLength(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  tests/flows/quizProgressWriteBoundary.test.ts > user_progress write boundary — no silent drops > writes progress against the canonical topic UUID after resolution
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/flows/quizProgressWriteBoundary.test.ts:144:43
+    142|     });
+    143|
+    144|     expect(mockSupabase.db.user_progress).toHaveLength(1);
+       |                                           ^
+    145|     expect(mockSupabase.db.user_progress[0].topic_id).toBe(CANONICAL_A…
+    146|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  tests/flows/quizProgressWriteBoundary.test.ts > user_progress write boundary — no silent drops > surfaces an insert failure instead of silently dropping first-attempt progress
+AssertionError: promise resolved "undefined" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+undefined
+
+ ❯ tests/flows/quizProgressWriteBoundary.test.ts:157:8
+    155|       subjectId: SUBJECT_ID,
+    156|       isCorrect: true,
+    157|     })).rejects.toThrow(/DB WRITE FAILURE|user_progress/);
+       |        ^
+    158|
+    159|     expect(mockSupabase.db.user_progress).toHaveLength(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  tests/flows/quizProgressWriteBoundary.test.ts > user_progress write boundary — no silent drops > surfaces an upsert failure instead of silently dropping later-attempt progress
+AssertionError: promise resolved "undefined" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+undefined
+
+ ❯ tests/flows/quizProgressWriteBoundary.test.ts:181:8
+    179|       subjectId: SUBJECT_ID,
+    180|       isCorrect: true,
+    181|     })).rejects.toThrow(/DB WRITE FAILURE|user_progress/);
+       |        ^
+    182|
+    183|     expect(mockSupabase.db.user_progress[0].attempts).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 1 passed (8)
+   Start at  19:09:46
+   Duration  1.37s (transform 559ms, setup 251ms, import 510ms, tests 95ms, environment 1ms)
+

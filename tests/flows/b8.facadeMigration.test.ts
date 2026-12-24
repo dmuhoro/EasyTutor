@@ -44,9 +44,13 @@ vi.mock('../../lib/ai/reliability', () => ({
   executeWithReliability,
 }));
 
-vi.mock('../../lib/resolveTopicId', () => ({
-  resolveTopicId: vi.fn(async () => 'resolved-topic-id'),
-}));
+vi.mock('../../lib/resolveTopicId', async () => {
+  const actual = await vi.importActual<typeof import('../../lib/resolveTopicId')>('../../lib/resolveTopicId');
+  return {
+    ...actual,
+    resolveTopicId: vi.fn(async () => 'resolved-topic-id'),
+  };
+});
 
 import { recordProgress } from '../../lib/progress';
 import { fetchCachedFromDB, getQuizBatch } from '../../lib/quizProvider';
@@ -124,7 +128,11 @@ describe('B8 — recordProgress routes through the facade', () => {
       queryBuilder({ data: null, error: { message: 'boom' } }),
     );
 
-    await recordProgress({ userId: TEST_USER_ID, topicId: TOPIC, subjectId: 'hs-math', isCorrect: true });
+    // Sprint 126 strengthened this control: a failed read must both refuse the
+    // write AND surface an explicit [DB WRITE FAILURE] reason to the caller.
+    await expect(
+      recordProgress({ userId: TEST_USER_ID, topicId: TOPIC, subjectId: 'hs-math', isCorrect: true }),
+    ).rejects.toThrow(/\[DB WRITE FAILURE\]/);
 
     expect(governedWrite).not.toHaveBeenCalled();
   });

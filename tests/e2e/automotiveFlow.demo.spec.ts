@@ -325,17 +325,15 @@ test.describe.serial('v1.20.0 web verification — automotive + persistence', ()
         ai_generated: false,
       });
 
-    // The generated question cache is best-effort (getQuizBatch persists with a
-    // warn-and-continue on write failure). The critical persisted outcomes are
-    // the completion row and user_progress asserted above; cache rows, when
-    // present, must be well-formed.
+    // Sprint 126 made the generated question cache fail closed: getQuizBatch
+    // resolves the canonical topic and persists every generated row BEFORE
+    // serving the batch. A failed insert must abort quiz start, never degrade
+    // to an in-memory-only batch. Assert durable rows, not just well-formed ones.
     const cached = await restGet(
       `/rest/v1/quiz_sessions?topic_id=eq.${topicId}&user_id=eq.${userId}&ai_generated=eq.true&select=question_text`,
     );
+    expect(cached.length).toBeGreaterThan(0);
     expect(cached.every((row) => typeof row.question_text === 'string' && row.question_text.length > 0)).toBe(true);
-    if (cached.length === 0) {
-      console.warn('[e2e] ai_generated cache rows not persisted (best-effort path); completion+progress were persisted.');
-    }
 
     const progress = await restGet(
       `/rest/v1/user_progress?topic_id=eq.${topicId}&user_id=eq.${userId}&select=topic_id,subject_id,attempts,correct_answers`,

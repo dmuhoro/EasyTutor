@@ -1,0 +1,9 @@
+
+ RUN  v4.1.12 /home/daniel-muhoro/workspace/projects/easytutor
+
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  19:14:44
+   Duration  1.13s (transform 410ms, setup 269ms, import 279ms, tests 33ms, environment 1ms)
+

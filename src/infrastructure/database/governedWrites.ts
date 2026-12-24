@@ -20,7 +20,11 @@ interface WriteResult<T> {
 }
 
 interface SelectableMutation<T> {
-  select: () => {
+  // PostgREST's select() returns a thenable builder; `.single()` must only be
+  // used for single-row mutations. Calling it on a multi-row insert/upsert
+  // makes PostgREST fail with 406 "Cannot coerce the result to a single JSON
+  // object" (PGRST116), which previously surfaced as a swallowed fallback.
+  select: () => Promise<WriteResult<T>> & {
     single: () => Promise<WriteResult<T>>;
   };
 }
@@ -106,7 +110,9 @@ export const executeGovernedWrite = async <T>(
       ? { onConflict: Object.keys(input.matchFields).join(',') }
       : undefined);
   const result = isSelectableMutation<T>(mutation)
-    ? await mutation.select().single()
+    ? (Array.isArray(payload)
+      ? await mutation.select()
+      : await mutation.select().single())
     : await mutation as WriteResult<T>;
 
   if (result.error) {

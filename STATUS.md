@@ -503,6 +503,37 @@ public-read PostgREST counts return **`subjects` 16 / `topics` 47** (all
 `subjects`/`topics` (not `legacy_*`). **No repair write needed.** Hosted
 quiz-write proof still needs a production test user (owner-gated). Evidence:
 [`docs/evidence/2026-12-07-b1-hosted-verification.md`](docs/evidence/2026-12-07-b1-hosted-verification.md).
+**Sprint 126 canonical Mathematics seed + fail-closed writes (2026-12-22, local
+proof only):** `quiz_sessions` and `user_progress` now resolve local topic IDs
+(`hs-math:algebra`) through `constants/topics.ts` to canonical DB UUIDs via
+`lib/resolveTopicId.ts` before any read/write, and `lib/quizProvider.ts` /
+`lib/progress.ts` propagate `[DB WRITE FAILURE]` instead of swallowing FK/save
+failures (`QuizEngine` shows an explicit error and awards XP only after the
+progress row is durable). Additive migration
+`supabase/migrations/20261222_hs_math_curriculum_seed.sql` seeds `hs-math` +
+6 KCSE topics at deterministic UUIDs in lockstep with `canonicalTopicId()`.
+Red controls: write boundary `7 failed / 1 passed`, seed lockstep
+`2 failed / 2 passed`, multi-row PostgREST fix `2 failed / 2 passed`; green on
+the final CI-fix tree: targeted `30/30`, seed `4/4`, multi-row + neighbours
+`16/16`, `npm test` 178 files / 961 tests, typecheck/lint/boundaries/secrets/
+i18n/no-raw-hex/AI-boundary/readiness PASS, `npm run build` + `perf:budget`
+PASS (gzip 444,839 / 450,000 B), `npm run e2e:full` 13/13 PASS. PR #123
+CI fixes: `executeGovernedWrite` no longer calls `.single()` on array
+payloads; `lib/resolveTopicId.ts` dynamically imports `constants/topics.ts`;
+`screens/university/[course]/roadmap.tsx` focus-scopes its delayed feedback
+modal so it cannot cover the quiz. Evidence:
+[`docs/evidence/S126-write-boundary-and-math-seed.md`](docs/evidence/S126-write-boundary-and-math-seed.md);
+spec: [`sprints/sprint_126_canonical_math_and_fail_closed_writes.md`](sprints/sprint_126_canonical_math_and_fail_closed_writes.md).
+**Applied to production (owner gates 3 & 4 PASS, 2026-12-23):** after the
+Supabase DB password reset, `supabase migration up --remote --yes` applied
+`20261222_hs_math_curriculum_seed.sql`; read-only verification confirmed
+`subjects(id='hs-math') = 1` and all six canonical `topics` UUIDs in order
+1–6 (`Algebra` `525293cf-…`, `Geometry` `efcd8224-…`, `Trigonometry`
+`64bb289b-…`, `Statistics` `16c4a3a5-…`, `Numbers` `f0671145-…`, `Calculus`
+`63fdf56f-…`). **BLOCKED (owner: Daniel):** PR #123 CI checks and merge,
+Gate 5 non-Daniel production test learner, Gate 6 hosted origin reachability
+(`*.vercel.app` edge TCP timeout on both hosts), hosted B10 learner journey.
+
 Product decision (D1): Software Engineering is canonically `UNI-SWE-*` in the
 `university` portal, cross-linked to the `knowledge_explorer` free-form rail;
 its seed is a future migration, not guessed here.

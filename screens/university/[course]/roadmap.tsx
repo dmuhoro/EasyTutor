@@ -1,9 +1,9 @@
 import { t } from '../../../src/locales';
 import { LEGACY_COLORS } from '../../../src/design/legacyPalette';
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { View, Text, TouchableOpacity, ActivityIndicator } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import { RoadmapView } from "../../../components/RoadmapView";
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRoadmapStore, portalFromMode } from "../../../store/roadmapStore";
@@ -23,7 +23,22 @@ export default function UniversityRoadmap() {
   const [statusIndex, setStatusIndex] = useState(0);
   const statusMessages = ["Analyzing your goal...", "Building learning path...", "Structuring roadmap..."];
   const [showFeedback, setShowFeedback] = useState(false);
+  const [isFocused, setIsFocused] = useState(true);
   const [startTime] = useState(Date.now());
+  const feedbackTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // A delayed roadmap feedback prompt must never outlive this screen or cover
+  // a route the learner navigated to (e.g. the quiz tab opened within 4s of
+  // generation). On web the react-native Modal renders a global dialog, so an
+  // unfocused roadmap would otherwise intercept quiz pointer events.
+  useFocusEffect(useCallback(() => {
+    setIsFocused(true);
+    return () => {
+      setIsFocused(false);
+      setShowFeedback(false);
+      if (feedbackTimer.current) clearTimeout(feedbackTimer.current);
+    };
+  }, []));
 
   useEffect(() => {
     let interval: ReturnType<typeof setInterval> | undefined;
@@ -94,7 +109,7 @@ export default function UniversityRoadmap() {
             source: 'university_roadmap',
           });
         }
-        setTimeout(() => setShowFeedback(true), 4000);
+        feedbackTimer.current = setTimeout(() => setShowFeedback(true), 4000);
       } else {
         setError(res.error || "Failed to generate roadmap.");
       }
@@ -198,7 +213,7 @@ export default function UniversityRoadmap() {
         ) : null}
       </View>
       <FeedbackModal
-        isVisible={showFeedback}
+        isVisible={showFeedback && isFocused}
         onClose={() => setShowFeedback(false)}
         source="roadmap_generation_university"
         topic={typeof topic === 'string' ? topic : undefined}
