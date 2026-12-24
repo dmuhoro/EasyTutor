@@ -1,3 +1,21 @@
+## [Unreleased — Sprint 127: CI verification + Gate 5/6 evidence] — 2026-12-24
+
+- **CI-verified (observation, not a merge claim):** PR #123 head `65270f8`
+  passed GitHub Actions run `51537905159` — `build` (2m29s), `Real stack
+  (Supabase CLI + full e2e)` (3m31s), `RLS matrix (251 assertions, fail closed)`
+  (53s), plus Vercel Preview checks. Merge remains blocked on a second
+  approving reviewer (`dmuhoro` authored the PR; protection untouched).
+- **Gate 6 FAIL with hard evidence:** `*.vercel.app` edge IPs `64.29.17.3` /
+  `216.198.79.3` time out from four environments (Daniel's host, agent host,
+  harness `webfetch`, harness Code Mode `fetch`), while `vercel.com` (200) and
+  `*.supabase.co` (401) respond in ~0.6–1.0 s. Production deployment
+  `dpl_H5jZUGieGdMJV9zyrjyfxpXTX7WZ` is READY but built from `d614de6`.
+- **Gate 5 OWNER-BLOCKED:** no non-Daniel production test learner created
+  without a real test email or reachable origin; no fixture user or credential
+  probing. Full to-do, milestones, Muse verdict and honest handover in
+  `sprints/sprint_127_ci_verified_and_gate_evidence.md` and
+  `docs/evidence/2026-12-24-ci-verified-and-gate6-network.md`.
+
 ## [Unreleased — Sprint 126: canonical Mathematics seed + fail-closed writes] — 2026-12-24
 
 - **Fixed (real write boundary):** `lib/resolveTopicId.ts` maps local curriculum
