@@ -19,7 +19,7 @@ layers, no new features or UI polish while the singular hosted learner journey
 | 8 | 4 | Muse `mockSupabase` FK-equivalence `UNVERIFIED` | hosted B10 proof + FK comparison | **BLOCKED** on #6 |
 | 9 | 5 | Tag / release / Linear labels | only after named checks ran + Daniel decision | **OWNER-DECISION** — `CI-verified` observation on run `51537905159` is real; no tag/release/Linear tool action taken |
 | 10 | 6 | Desktop slice canonical base decision | written recommendation, no new desktop code | **PARKED** — owner decision, core journey first |
-| 11 | 7 | Software Factory one real job on `v4.25.1` | governed execution with command/output evidence | See SF evidence record |
+| 11 | 7 | Software Factory one real job on `v4.25.1` | governed execution with command/output evidence | **DONE** — `verify:chamber-intake` 12/0 (real IDEA job `job_c102835aa8af8ac2ad00` through `FactoryJobService`), `npm run verify` 825/825 + Layer 4 42/0, `verify:docs` 7/0; branch `docs/sprint-48-v4251-governed-job-proof` @ `92e605b` pushed |
 | 12 | 8 | On-device proof | executed on Daniel's `@Xecuterr` host | **OWNER-BLOCKED** — device not visible to agent host |
 | 13 | 8 | `~/Documents` third-party PDFs | 0 read or ingested | **OWNER-BLOCKED** — copyright/ownership |
 | 14 | 9 | Muse verdict on the two still-open bundles | written answer | **NO** — see below |
@@ -105,6 +105,38 @@ networks plus the post-merge redeploy.
 `{"ok":false,"error":"No allowlisted AI model is currently available for the configured key.","availableModelCount":11}` (HTTP 503):
 the rotated Groq key is live, but `llama-3.1-8b-instant` / `llama-3.3-70b-versatile`
 are not on it. This is a genuine production blocker for hosted tutor replies.
+
+## Layer 5 — Software Factory `v4.25.1` real governed job (DONE)
+
+Verified on `c01546b` (`v4.25.1` release line), no new gates, no features:
+`npm run verify:chamber-intake` 12/0 with real bounded IDEA intake
+`job_c102835aa8af8ac2ad00` through the existing `FactoryJobService` writer,
+deterministic task document, 8 named fail-closed refusals; `npm run verify`
+825/825 tests + build + Layer 4 42/0; `npm run verify:docs` 7/0;
+`npm run verify:secrets` PASS. Model-driven `ExecutionLoopService.run` remains
+credential-gated (ADR-011); hosted `sf-linux-verify` is offline. Recorded in
+Software Factory `sprints/sprint-48-v4251-governed-job-proof.md`,
+`docs/evidence/2026-12-24-v4251-governed-job.md`, `CHANGELOG.md`, branch
+`docs/sprint-48-v4251-governed-job-proof` @ `92e605b` pushed and remote ref verified.
+
+## What this new operating context changes
+
+- **Authority widened, protection intact:** Daniel authorized merge, Gate 5 and Gate 6
+  execution, but chose a *second reviewer* over weakening `main` protection. Governance
+  holds: no temporary review-count reduction, no `--admin` bypass.
+- **Measurable delivery contract:** every item now has a binary, command-backed outcome;
+  each completed layer gets its own commit, pushed branch, sprint record, CHANGELOG entry,
+  and `AI-Assisted:` footer. Unverified claims are forbidden.
+- **Ecosystem capability after this layer:** green CI on `65270f8` + proven production
+  origin liveness + canonical `hs-math` DB seed + one real SF governed job are in place.
+  Once Daniel (a) gets PR #123's second approval and merges, (b) provides the dedicated
+  non-Daniel learner email and confirms it, (c) rotates Groq to a key with allowlisted
+  models, and (d) confirms normal DNS from another ISP, the ecosystem can execute and
+  prove the complete hosted B10 learner journey → close Muse FK equivalence → earn
+  truthful `CI-verified` / `Hosted-verified` labels, tag/release, and only then open the
+  parked desktop canonical-base decision. It is **not yet capable** of autonomous
+  model-driven SF jobs (no model credential), on-device proof (device only on Daniel's
+  host), or ingesting `~/Documents` third-party PDFs (owner blocked).
 
 ## Honest handover
 

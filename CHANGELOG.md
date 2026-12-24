@@ -24,6 +24,12 @@
   models (`llama-3.1-8b-instant`, `llama-3.3-70b-versatile`) is available. Owner
   decision required on Groq key/plan vs allowlist before hosted tutor replies.
   Evidence: `docs/evidence/2026-12-24-origin-liveness-and-d05.md`.
+- **Software Factory `v4.25.1` governed job PROVEN:** `verify:chamber-intake` 12/0
+  with real IDEA job `job_c102835aa8af8ac2ad00` through `FactoryJobService`,
+  `npm run verify` 825/825 + Layer 4 42/0, `verify:docs` 7/0; pushed on
+  `docs/sprint-48-v4251-governed-job-proof` @ `92e605b`. Owner decisions recorded:
+  second reviewer for PR #123, dedicated non-Daniel learner email, Groq key/plan
+  rotation with allowlisted models, normal-DNS Gate 6 test from another ISP.
 
 ## [Unreleased — Sprint 126: canonical Mathematics seed + fail-closed writes] — 2026-12-24
 
